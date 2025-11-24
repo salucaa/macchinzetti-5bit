@@ -1,5 +1,5 @@
 # Manchizzetti 
-Il progetto Manchizzetti, inizialmente creato da schoolDealer e poi abbandonato, è stato ripreso da noi, l’ “azienda” School4Life, con l’obiettivo di riportarlo in vita e renderlo ancora più grande e strutturato.  
+Il progetto Manchizzetti, inizialmente creato da schoolDealer e poi abbandonato, è stato ripreso da noi, l’ “azienda” School4Life in collaborazione con  , con l’obiettivo di riportarlo in vita e renderlo ancora più grande e strutturato.  
 Di seguito descriveremo le regole, l’organizzazione interna e la struttura del progetto, insieme alla composizione del nostro team.
 
 ## Il nostro Team
