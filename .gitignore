@@ -1,0 +1,11 @@
+#git ignore
+*.o
+*~
+*#*#
+*.out
+*.s
+*.vscode
+*.~lock*    
+*.~lock
+**/latex
+
