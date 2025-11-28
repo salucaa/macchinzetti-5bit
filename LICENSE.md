@@ -2,7 +2,6 @@
 Version 3, 29 June 2007
 
 Copyright (C) 2025 School4Life
-Per contatti: manzetti@acuola.aosta.it
 
 Everyone is permitted to copy and distribute verbatim copies of this
 license document, but changing it is not allowed.
