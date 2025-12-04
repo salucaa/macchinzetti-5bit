@@ -1,8 +1,8 @@
-export default function Vetrina() {
+export default function ChiSiamo() {
   return (
     <main>
-      <h1>titolo</h1>
-      <p>paragrafo</p>
+      <h1>Chi Siamo</h1>
+      <p>Coming soon…</p>
     </main>
   )
 }

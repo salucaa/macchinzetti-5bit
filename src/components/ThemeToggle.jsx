@@ -1,22 +1,35 @@
 import { useEffect } from 'react'
+import SunIcon from '../../immagini/sole.svg'
+import MoonIcon from '../../immagini/luna.svg'
 
 export default function ThemeToggle() {
   useEffect(() => {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
     const body = document.body
-    body.classList.remove('light-mode', 'dark-mode')
-    body.classList.add(prefersDark ? 'dark-mode' : 'light-mode')
+    const saved = localStorage.getItem('darkmode')
+    const prefers = window.matchMedia('(prefers-color-scheme: dark)').matches
+    if (saved === 'active' || (!saved && prefers)) {
+      body.classList.add('darkmode')
+    } else {
+      body.classList.remove('darkmode')
+    }
   }, [])
 
   const toggle = () => {
     const body = document.body
-    body.classList.toggle('dark-mode')
-    body.classList.toggle('light-mode')
+    const isDark = body.classList.contains('darkmode')
+    if (isDark) {
+      body.classList.remove('darkmode')
+      localStorage.removeItem('darkmode')
+    } else {
+      body.classList.add('darkmode')
+      localStorage.setItem('darkmode', 'active')
+    }
   }
 
   return (
-    <button id="toggleTheme" onClick={toggle}>
-      Cambia tema
+    <button id="theme-switch" onClick={toggle} aria-label="Cambia tema">
+      <img src={SunIcon} alt="Tema chiaro" className="icon-sun" />
+      <img src={MoonIcon} alt="Tema scuro" className="icon-moon" />
     </button>
   )
 }
