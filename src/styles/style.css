@@ -1,0 +1,316 @@
+/* ============================
+   SISTEMA TEMI BASATO SU VARIABILI
+   ============================ */
+
+:root {
+  --base-color: white;
+  --base-variant: #e8e9ed;
+  --text-color: #111528;
+  --secondary-text: #232738;
+  --primary-color: #3a435d;
+  --accent-color: #0071ff;
+
+  /* Variabili aggiuntive per componenti */
+  --glass-bg: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.35);
+  --glass-blur: 10px;
+
+  --card-bg: #f9f9fb;
+  --card-border: #d6d7dc;
+}
+
+.darkmode {
+  --base-color: #070b1d;
+  --base-variant: #101425;
+  --text-color: #ffffff;
+  --secondary-text: #a4a5b8;
+
+  --glass-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(0, 255, 255, 0.5);
+
+  --card-bg: #222429;
+  --card-border: rgb(75, 82, 92);
+}
+
+/* ============================
+   RESET
+   ============================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: Poppins, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--base-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ============================
+   LAYOUT BASE
+   ============================ */
+
+header, section {
+  padding: 70px min(50px, 7%);
+}
+
+section {
+  background-color: var(--base-variant);
+}
+
+p {
+  margin: 10px 0 20px 0;
+  color: var(--secondary-text);
+}
+
+h1 {
+  text-align: center;
+  color: var(--text-color);
+  margin: 30px 0;
+}
+
+/* ============================
+   PULSANTI
+   ============================ */
+
+button {
+  border: none;
+  padding: .8em 2em;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 4px;
+  font: inherit;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cta-button {
+  background-color: var(--accent-color);
+}
+
+/* ============================
+   NAVBAR
+   ============================ */
+
+nav ul {
+  list-style: none;
+  background-color: var(--base-variant);
+}
+
+nav ul li {
+  display: inline-block;
+}
+
+nav ul li a {
+  display: block;
+  padding: 10px 20px;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+nav ul li:hover {
+  background-color: #cccccc33;
+}
+
+/* Submenu */
+nav ul ul {
+  display: none;
+  position: absolute;
+  background-color: var(--base-variant);
+}
+
+nav ul li:hover > ul {
+  display: block;
+}
+
+nav ul ul li {
+  display: block;
+}
+
+nav ul ul li a {
+  padding: 10px 30px;
+}
+
+/* ============================
+   LOGO
+   ============================ */
+.logo {
+  height: 50px;
+  width: auto;
+}
+
+/* ============================
+   SWITCH TEMA
+   ============================ */
+
+#theme-switch {
+  height: 50px;
+  width: 50px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--base-variant);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+#theme-switch svg {
+  fill: var(--primary-color);
+}
+
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+.darkmode .icon-sun { display: block; }
+.darkmode .icon-moon { display: none; }
+
+/* ============================
+   SOCIAL ICONS
+   ============================ */
+
+  .socials-container {
+    display: flex;
+    gap: 20px;
+  }
+
+  .socials-container a {
+    background-color: var(--base-color);
+    padding: 1em;
+    border-radius: 50%;
+    height: 64px;
+    width: 64px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+    transition: 0.2s;
+  }
+
+  .socials-container a svg {
+    height: 32px;
+    fill: var(--primary-color);
+  }
+
+  .socials-container a::before {
+    content: attr(data-social);
+    position: absolute;
+    background-color: var(--accent-color);
+    color: white;
+    padding: 0.5em 1em;
+    border-radius: 100px;
+    transform: translateY(-30px) rotate(25deg);
+    opacity: 0;
+    transition: 200ms cubic-bezier(.42,0,.44,1.68);
+  }
+
+  .socials-container a::after {
+    content: '';
+    position: absolute;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 10px solid var(--accent-color);
+    opacity: 0;
+    transform: translateY(0) rotate(25deg);
+    transition: 200ms cubic-bezier(.42,0,.44,1.68);
+  }
+
+  .socials-container a:hover {
+    background-color: var(--accent-color);
+  }
+
+  .socials-container a:hover svg {
+    fill: white;
+  }
+
+  .socials-container a:hover::before {
+    transform: translateY(-65px) rotate(0);
+    opacity: 1;
+  }
+
+  .socials-container a:hover::after {
+    transform: translateY(-42px) rotate(0);
+    opacity: 1;
+  }
+
+  .darkmode .socials-container a img {
+    filter: invert(1) brightness(1.2);
+  }
+
+/* ============================
+   NAVBAR — BOTTONI GLASS + NEON
+   ============================ */
+
+.navbar-btns {
+  display: flex;
+  gap: 18px;
+}
+
+.nav-btn,
+.nav-link-btn {
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur));
+  border-radius: 12px;
+  padding: 10px 22px;
+  color: var(--text-color);
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease-in-out;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 0 6px rgba(0, 255, 255, 0.35);
+}
+
+.nav-btn:hover,
+.nav-link-btn:hover {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 
+    0 0 15px rgba(0, 255, 255, 0.65),
+    0 0 30px rgba(0, 255, 255, 0.45);
+}
+
+/* Icona */
+.btn-icon {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* ============================
+   CARDS
+   ============================ */
+
+.card {
+  padding: 2em;
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  background-color: var(--card-bg);
+  text-align: center;
+  transition: 0.2s;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 15px;
+  justify-content: center;
+}
+nav img {
+  height: clamp(40px, 6vw, 70px);
+  width: auto;
+  object-fit: contain;
+}

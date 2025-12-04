@@ -8,4 +8,6 @@
 *.~lock*    
 *.~lock
 **/latex
+node_modules/
+dist/
 
