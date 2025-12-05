@@ -20,10 +20,10 @@
 }
 
 .darkmode {
-  --base-color: #070b1d;
-  --base-variant: #101425;
-  --text-color: #ffffff;
-  --secondary-text: #a4a5b8;
+  --base-color: #121212;
+  --base-variant: #444444;
+  --text-color: #E0E0E0;
+  --secondary-text: #B0B0B0;
 
   --glass-bg: rgba(255, 255, 255, 0.08);
   --glass-border: rgba(0, 255, 255, 0.5);
