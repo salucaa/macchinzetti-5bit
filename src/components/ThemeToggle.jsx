@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import SunIcon from '../../immagini/sole.svg'
-import MoonIcon from '../../immagini/luna.svg'
+import SunIcon from '../../immagini/navbar/sole.svg'
+import MoonIcon from '../../immagini/navbar/luna.svg'
 
 export default function ThemeToggle() {
   useEffect(() => {

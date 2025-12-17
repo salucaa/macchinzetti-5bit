@@ -3,11 +3,11 @@ import Home from './pages/Home.jsx'
 import Vetrina from './pages/Vetrina.jsx'
 import ChiSiamo from './pages/ChiSiamo.jsx'
 import ThemeToggle from './components/ThemeToggle.jsx'
-import Logo from '../immagini/logo.png'
-import CartIcon from '../immagini/Carello_spesa.svg'
-import DonazioniIcon from '../immagini/donazioni.svg'
-import OminoIcon from '../immagini/omino.png'
-import FaqsIcon from '../immagini/faqs.svg'
+import Logo from '../immagini/navbar/logo.png'
+import CartIcon from '../immagini/navbar/Carello_spesa.svg'
+import DonazioniIcon from '../immagini/navbar/donazioni.svg'
+import OminoIcon from '../immagini/navbar/omino.png'
+import FaqsIcon from '../immagini/navbar/faqs.svg'
 
 export default function App() {
   return (

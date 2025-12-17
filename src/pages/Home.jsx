@@ -1,6 +1,6 @@
-import InstagramIcon from '../../immagini/instagram.svg'
-import PaypalIcon from '../../immagini/paypal.svg'
-import TikTokIcon from '../../immagini/TikTok.svg'
+import InstagramIcon from '../../immagini/social/instagram.svg'
+import PaypalIcon from '../../immagini/social/paypal.svg'
+import TikTokIcon from '../../immagini/social/TikTok.svg'
 
 export default function Home() {
   return (

@@ -1,4 +1,4 @@
-import LogoImg from '../../immagini/logo.png'
+import LogoImg from '../../immagini/navbar/logo.png'
 
 export default function Vetrina() {
   return (
