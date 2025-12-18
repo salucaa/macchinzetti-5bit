@@ -81,7 +81,7 @@ export default function Home() {
               <img
                 src={social.icon}
                 alt={social.name}
-                className="w-8 h-8 relative z-10"
+                className="w-6 h-6 relative z-10"
               />
             </motion.a>
           ))}
