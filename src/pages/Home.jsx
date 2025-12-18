@@ -79,9 +79,13 @@ export default function Home() {
                 style={{ boxShadow: `0 0 25px ${social.color}` }}
               />
               <img
+
                 src={social.icon}
                 alt={social.name}
-                className="w-6 h-6 relative z-10"
+                style={{ width: '22px', height: '22px' }}
+                className="relative z-10 object-contain"
+
+
               />
             </motion.a>
           ))}
