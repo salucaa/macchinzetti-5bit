@@ -2,24 +2,26 @@
 <html lang="it">
 
 <head>
-    <meta charset="UTF-8">
-    <link rel="stylesheet" href="./css/style.css">
-    <script src="./js/scripts.js"></script>
-    <title>Chi siamo</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="./css/style.css">
+  <script src="./js/darkmode.js" defer></script>
+  <script src="./js/accordion.js" defer></script>
+  <title>Chi siamo</title>
 </head>
 
 <body>
-    <!-- Bottone cambio tema -->
+  <!-- Cambio tema -->
   <button id="theme-switch">
     <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
     <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
   </button>
-    <!-- Navbar -->
- <nav>
+
+  <!-- Navbar -->
+  <nav>
     <ul>
       <li>
-        <a href="School4lLife.html">
-          <img src="./../immagini/navbar/logo.png" alt="logo S4L">
+        <a href="index.html">
+          <img src="../immagini/navbar/logo2.png" alt="logo S4L">
         </a>
       </li>
       <li>
@@ -28,21 +30,18 @@
           <span>Vetrina</span>
         </a>
       </li>
-
       <li>
         <a href="./sostieni.html" class="nav-link-btn">
           <img src="../immagini/navbar/donazioni.svg" alt="Donazioni" class="btn-icon">
           <span>Sostieni</span>
         </a>
       </li>
-
       <li>
         <a href="chi_siamo.html" class="nav-link-btn">
           <img src="../immagini/navbar/omino.png" alt="Chi siamo" class="btn-icon">
           <span>Chi Siamo</span>
         </a>
       </li>
-
       <li>
         <a href="faqs.html" class="nav-link-btn">
           <img src="../immagini/navbar/faqs.svg" alt="FAQS" class="btn-icon">
@@ -51,83 +50,124 @@
       </li>
     </ul>
   </nav>
+
+  <h1>L'organizzazione</h1>
+
+  <section class="organigramma-section">
+    <div class="org-container">
+
+      <!-- DIREZIONE -->
+      <div class="org-level level-1">
+        <div class="org-card leader">
+          <h4>Presidente</h4>
+          <p>Hervé Lillaz</p>
+        </div>
+        <div class="org-card leader">
+          <h4>Vice Presidente</h4>
+          <p>Lorenzo Baleani</p>
+        </div>
+      </div>
+
+      <div class="org-connector"></div>
+
+      <!-- REPARTI -->
+      <div class="org-level level-2">
+
+        <!-- WEB DEVELOPMENT -->
+        <div class="org-dept">
+          <div class="dept-header">
+            <img src="../immagini/organigramma/web-development.svg" alt="" class="dept-icon">
+            <span>Web Development</span>
+            <span class="toggle-icon">+</span>
+          </div>
+          <ul class="dept-list">
+            <li>Jorge Alejandro Ramos Ramos</li>
+            <li>Andrea Luca</li>
+            <li>Samuele Viviano</li>
+          </ul>
+        </div>
+
+        <!-- LOGISTICA -->
+        <div class="design-tree">
+          <div class="dept-header main-design">
+            <img src="../immagini/organigramma/logistica.svg" alt="" class="dept-icon">
+            <span>Logistica</span>
+            <span class="toggle-icon">+</span>
+          </div>
+
+          <div class="design-children">
+            <!-- MARKETING -->
+            <div class="sub-dept">
+              <div class="sub-header">
+                Marketing
+                <span class="toggle-icon">+</span>
+              </div>
+                <ul class="dept-list">
+                  <li>Gabriele Pierucci</li>
+                  <li>Jorge Alejandro Ramos Ramos</li>
+                  <li>Hervé Lillaz</li>
+                  <li>Alex Franchi</li>
+                  <li>Oussama Mouthaj</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ECONOMIA -->
+            <div class="sub-dept">
+              <div class="sub-header">
+                Economia
+                <span class="toggle-icon">+</span>
+              </div>
+              <ul class="dept-list">
+                <li>Oussama Mouthaj</li>
+                <li>Lorenzo Baleani</li>
+                <li>Yannis Quendoz</li>
+                <li>Christian Menegazzi</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESIGN -->
+        <div class="design-tree">
+          <div class="dept-header main-design">
+            <img src="../immagini/organigramma/design.svg" alt="" class="dept-icon">
+            <span>Design</span>
+            <span class="toggle-icon">+</span>
+          </div>
+
+          <div class="design-children">
+            <div class="sub-dept">
+              <div class="sub-header">
+                Design Fisico
+                <span class="toggle-icon">+</span>
+              </div>
+              <ul class="dept-list">
+                <li>Marta Raffa</li>
+                <li>Davide Nicotera</li>
+                <li>Matteo Casella</li>
+                <li>Samuele Viviano</li>
+              </ul>
+            </div>
+
+            <div class="sub-dept">
+              <div class="sub-header">
+                Design Digitale
+                <span class="toggle-icon">+</span>
+              </div>
+              <ul class="dept-list">
+                <li>Davide Nicotera</li>
+                <li>Gabriele Pierucci</li>
+                <li>Christian Menegazzi</li>
+                <li>Matteo Casella</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
 </body>
-<h1>L'orgnaizzazione</h1>
-
-  
-<section class="organigramma-section">
-  <div class="org-container">
-    <div class="org-level level-1">
-      <div class="org-card leader">
-        <h4>Presidente</h4>
-        <p>Hervé Lillaz</p>
-      </div>
-      <div class="org-card leader">
-        <h4>Vice Presidente</h4>
-        <p>Lorenzo Baleani</p>
-      </div>
-    </div>
-
-    <div class="org-connector"></div>
-<div class="org-level level-2">
-  
-  <div class="org-dept">
-    <div class="dept-header">
-      <img src="../immagini/organigramma/web-development.svg" alt="" class="dept-icon">
-      <span>Web Development</span>
-    </div>
-    <ul class="dept-list">
-      <li>Jorge Alejandro Ramos</li>
-      <li>Andrea Luca</li>
-      <li>Samuele Viviano</li>
-    </ul>
-  </div>
-
-  <div class="org-dept">
-    <div class="dept-header">
-      <img src="../immagini/organigramma/marketing.svg" alt="" class="dept-icon">
-      <span>Marketing</span>
-    </div>
-    <ul class="dept-list">
-      <li>Gabriele Pierucci</li>
-      <li>Hervé Lillaz</li>
-      <li>Alex Franchi</li>
-      <li>Oussama Mouthaj</li>
-    </ul>
-  </div>
-
-  <div class="design-tree">
-    <div class="dept-header main-design">
-      <img src="../immagini/organigramma/design.svg" alt="" class="dept-icon">
-      <span>Design</span>
-    </div>
-    
-    <div class="design-children">
-      <div class="sub-dept">
-        <div class="sub-header">Design Fisico</div>
-        <ul class="dept-list">
-          <li>Marta Raffa</li>
-          <li>Davide Nicotera</li>
-          <li>Matteo Casella</li>
-          <li>Samuele Viviano</li>
-        </ul>
-      </div>
-
-      <div class="sub-dept">
-        <div class="sub-header">Design Digitale</div>
-        <ul class="dept-list">
-          <li>Davide Nicotera</li>
-          <li>Gabriele Pierucci</li>
-          <li>Christian Menegazzi</li>
-          <li>Matteo Casella</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-</div>
-  </div>
-</section>
-<!-- TODO:CORREGER -->
-<p>ciao mondo</p>
 </html>

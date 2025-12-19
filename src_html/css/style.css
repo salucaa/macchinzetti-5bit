@@ -26,7 +26,7 @@
   --secondary-text: #B0B0B0;
 
   --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(0, 255, 255, 0.5);
+  --glass-border: rgba(255, 251, 0, 0.89);
 
   --card-bg: #222429;
   --card-border: rgb(75, 82, 92);
@@ -143,8 +143,8 @@ nav ul ul li a {
    LOGO
    ============================ */
 .logo {
-  height: 50px;
-  width: auto;
+  height: 10px;
+  width: 25px;
 }
 
 /* ============================
@@ -176,6 +176,36 @@ nav ul ul li a {
 
 .darkmode .icon-sun { display: block; }
 .darkmode .icon-moon { display: none; }
+.form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: var(--base-color);
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  padding-inline: 0.8em;
+  width: 200px;
+  height: 40px;
+  z-index: 101; /* Sopra al resto per essere cliccabile */
+}
+
+.input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-color); /* Assicura che il testo si veda */
+  outline: none;
+  font-family: inherit;
+  cursor: text; /* Forza il cursore di testo */
+}
+
+/* Fix per Darkmode: l'input deve cambiare colore */
+.darkmode .form {
+  background: #333;
+}
+.darkmode .input {
+  color: #fff;
+}
 
 /* ============================
    SOCIAL ICONS
@@ -272,15 +302,15 @@ nav ul ul li a {
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 0 6px rgba(0, 255, 255, 0.35);
+  box-shadow: 0 0 6px rgba(238, 255, 0, 0.897);
 }
 
 .nav-btn:hover,
 .nav-link-btn:hover {
   transform: translateY(-4px) scale(1.06);
   box-shadow: 
-    0 0 15px rgba(0, 255, 255, 0.65),
-    0 0 30px rgba(0, 255, 255, 0.45);
+    0 0 15px rgba(255, 251, 0, 0.918),
+    0 0 30px rgba(255, 208, 0, 0.822);
 }
 
 /* Icona */
@@ -313,7 +343,7 @@ nav ul ul li a {
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  box-shadow: 0 10px 20px rgba(224, 209, 2, 0.637);
 }
 
 .card-img {
@@ -507,7 +537,7 @@ input:not(:placeholder-shown) ~ .reset {
   padding: 15px 30px;
   border-radius: 12px;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 15px rgba(8, 144, 207, 0.589);
 }
 
 .org-card h4 {
@@ -694,4 +724,79 @@ input:not(:placeholder-shown) ~ .reset {
 @media (max-width: 1000px) {
   .design-tree { min-width: 100%; }
   .level-2 { flex-direction: column; align-items: center; }
+}
+/* ============================
+   BADGE DISPONIBILITÀ
+   ============================ */
+
+/* Assicurati che la card permetta il posizionamento assoluto del badge */
+.card {
+  position: relative; 
+  overflow: hidden; /* Evita che il badge esca dai bordi arrotondati */
+}
+
+.badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 6px;
+  text-transform: uppercase;
+  z-index: 5;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  pointer-events: none; /* Il badge non interferisce con i click */
+}
+
+/* Varianti Colore */
+.disponibile {
+  background-color: #28a745; /* Verde */
+}
+
+.non-disponibile {
+  background-color: #dc3545; /* Rosso */
+}
+
+.pochi-rimasti {
+  background-color: #ffc107; /* Giallo */
+  color: #111528; /* Testo scuro per leggibilità sul giallo */
+}
+
+/* Effetto al passaggio del mouse sulla card */
+.card:hover .badge {
+  transform: scale(1.1);
+  transition: transform 0.3s ease;
+}
+.top-actions {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 2000;
+}
+
+/* search più compatta */
+.top-actions .form {
+  --width-of-input: 180px;
+  --height-of-input: 40px;
+}
+
+/* il bottone tema non è più fixed */
+#theme-switch {
+  position: static;
+}
+.toggle-icon {
+  margin-left: 8px;
+  font-weight: bold;
+  transition: transform 0.3s ease;
+  user-select: none;
+}
+
+.toggle-icon.open {
+  transform: rotate(45deg); /* il + diventa × */
 }
