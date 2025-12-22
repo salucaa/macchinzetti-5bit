@@ -214,6 +214,7 @@ nav ul ul li a {
   .socials-container {
     display: flex;
     gap: 20px;
+
   }
 
   .socials-container a {
@@ -800,3 +801,20 @@ input:not(:placeholder-shown) ~ .reset {
 .toggle-icon.open {
   transform: rotate(45deg); /* il + diventa × */
 }
+footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  text-align: center;
+}
+
+/* Centra i social */
+.socials-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+

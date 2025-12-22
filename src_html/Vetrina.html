@@ -2,139 +2,165 @@
 <html lang="it">
 
 <head>
+  <link rel="icon" href="../immagini/navbar/logo.png" type="image/svg+xml">
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="./css/style.css">  
+  <link rel="stylesheet" href="./css/style.css">
   <script src="./js/scripts.js" defer></script>
   <title>Vetrina</title>
 </head>
 
 <body>
 
-<!-- AZIONI TOP DESTRA -->
-<div class="top-actions">
+  <!-- AZIONI TOP DESTRA -->
+  <div class="top-actions">
 
-  <!-- SEARCH BAR -->
-  <form class="form">
-    <button type="submit">
-      <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
-              stroke="currentColor" stroke-width="1.333"
-              stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
+    <!-- SEARCH BAR -->
+    <form class="form">
+      <button type="submit">
+        <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
+            stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <input class="input" placeholder="Cerca..." type="text">
+
+      <button class="reset" type="reset">
+        ✕
+      </button>
+    </form>
+
+    <!-- SWITCH TEMA -->
+    <button id="theme-switch">
+      <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
+      <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
     </button>
 
-    <input class="input" placeholder="Cerca..." type="text">
+  </div>
 
-    <button class="reset" type="reset">
-      ✕
-    </button>
-  </form>
+  <!-- NAVBAR -->
+  <nav>
+    <ul>
+      <li>
+        <a href="index.html">
+          <img src="./../immagini/navbar/logo2.png" alt="logo S4L">
+        </a>
+      </li>
 
-  <!-- SWITCH TEMA -->
-  <button id="theme-switch">
-    <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
-    <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
-  </button>
+      <li>
+        <a href="Vetrina.html" class="nav-link-btn">
+          <img src="../immagini/navbar/Carello_spesa.svg" alt="Carrello" class="btn-icon">
+          <span>Vetrina</span>
+        </a>
+      </li>
 
-</div>
+      <li>
+        <a href="./sostieni.html" class="nav-link-btn">
+          <img src="../immagini/navbar/donazioni.svg" alt="Donazioni" class="btn-icon">
+          <span>Sostieni</span>
+        </a>
+      </li>
 
-<!-- NAVBAR -->
-<nav>
-  <ul>
- <li>
-          <a href="index.html">
-            <img src="./../immagini/navbar/logo2.png" alt="logo S4L">
-          </a>
-        </li>
+      <li>
+        <a href="chi_siamo.html" class="nav-link-btn">
+          <img src="../immagini/navbar/omino.png" alt="Chi siamo" class="btn-icon">
+          <span>Chi Siamo</span>
+        </a>
+      </li>
 
-        <li>
-          <a href="Vetrina.html" class="nav-link-btn">
-            <img src="../immagini/navbar/Carello_spesa.svg" alt="Carrello" class="btn-icon">
-            <span>Vetrina</span>
-          </a>
-        </li>
+      <li>
+        <a href="faqs.html" class="nav-link-btn">
+          <img src="../immagini/navbar/faqs.svg" alt="FAQS" class="btn-icon">
+          <span>FAQS</span>
+        </a>
+      </li>
+      <li>
+        <a href="conttataci.html" class="nav-link-btn">
+          <img src="../immagini/navbar/conttataci.svg" alt="contattaci" class="btn-icon">
+          <span>contattaci</span>
+        </a>
 
-        <li>
-          <a href="./sostieni.html" class="nav-link-btn">
-            <img src="../immagini/navbar/donazioni.svg" alt="Donazioni" class="btn-icon">
-            <span>Sostieni</span>
-          </a>
-        </li>
+      </li>
+    </ul>
 
-        <li>
-          <a href="chi_siamo.html" class="nav-link-btn">
-            <img src="../immagini/navbar/omino.png" alt="Chi siamo" class="btn-icon">
-            <span>Chi Siamo</span>
-          </a>
-        </li>
 
-        <li>
-          <a href="faqs.html" class="nav-link-btn">
-            <img src="../immagini/navbar/faqs.svg" alt="FAQS" class="btn-icon">
-            <span>FAQS</span>
-          </a>
-        </li>
-      </ul>
-    
-    
 
-</nav>
+  </nav>
 
 
   <!-- CONTENUTO PAGINA -->
   <h1>Vetrina</h1>
 
   <div class="grid-container">
-<div class="card">
-  <span class="badge disponibile">Disponibile</span>
-  <img src="../immagini/articolo.jpg" alt="penna" class="card-img">
-  <h3 class="card-title">penna</h3>
-  <p class="card-price">€ 24,99</p>
-</div>
+    <div class="card">
+      <span class="badge disponibile">Disponibile</span>
+      <img src="../immagini/articolo.jpg" alt="penna" class="card-img">
+      <h3 class="card-title">penna</h3>
+      <p class="card-price">€ 24,99</p>
+    </div>
 
-<div class="card">
-  <span class="badge non-disponibile">Esaurito</span>
-  <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
-  <h3 class="card-title">gomma</h3>
-  <p class="card-price">€ 5,00</p>
-</div>
+    <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <h3 class="card-title">gomma</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
 
-<div class="card">
-  <span class="badge pochi-rimasti">Pochi rimasti</span>
-  <img src="../immagini/articolo.jpg" alt="chiavetta" class="card-img">
-  <h3 class="card-title">chiavetta</h3>
-  <p class="card-price">€ 15,00</p>
-</div>
+    <div class="card">
+      <span class="badge pochi-rimasti">Pochi rimasti</span>
+      <img src="../immagini/articolo.jpg" alt="chiavetta" class="card-img">
+      <h3 class="card-title">chiavetta</h3>
+      <p class="card-price">€ 15,00</p>
+    </div>
 
-<div class="card">
-  <span class="badge non-disponibile">Esaurito</span>
-  <img src="../immagini/articolo2.jpeg" alt="matita" class="card-img">
-  <h3 class="card-title">matita</h3>
-  <p class="card-price">€ 5,00</p>
-</div>
-  <div class="card">
-  <span class="badge non-disponibile">Esaurito</span>
-  <img src="../immagini/articolo2.jpeg" alt="fazzoletti" class="card-img">
-  <h3 class="card-title">fazzoletti</h3>
-  <p class="card-price">€ 5,00</p>
+    <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="matita" class="card-img">
+      <h3 class="card-title">matita</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+    <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="fazzoletti" class="card-img">
+      <h3 class="card-title">fazzoletti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+    <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
   </div>
-  <div class="card">
-  <span class="badge non-disponibile">Esaurito</span>
-  <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
-  <h3 class="card-title">protocollo righr / quadretti</h3>
-  <p class="card-price">€ 5,00</p>
-</div>
-</div>
-</div>
+  </div>
   </div>
   </div>
 
 </body>
+<footer>
+  <!-- SOCIALS -->
+  <div class="socials-container">
 
-  <footer>
-  <a href="privacy.html">Privacy Policy</a> |
+
+    <a data-social="PayPal" href="https://www.paypal.com/" style="--accent-color: #1e1ef6;">
+      <img src="../immagini/social/paypal.svg" alt="PayPal">
+    </a>
+
+    <a data-social="TikTok" href="https://www.tiktok.com/" style="--accent-color: #d62492;">
+      <img src="../immagini/social/TikTok.svg" alt="TikTok">
+    </a>
+
+    <a data-social="Instagram" href="https://www.instagram.com/s4l_studiomatic?igsh=M3lrN3Nkb3Zibmk1"
+      style="--accent-color: #9316bd;">
+      <img src="../immagini/social/instagram.svg" alt="instagram">
+    </a>
+
+  </div>
+  <!-- pagine allegate -->
+  <a href="privacy.html">Privacy Policy</a>
   <a href="cookie.html">Cookie Policy</a>
 </footer>
+
 
 
 </html>

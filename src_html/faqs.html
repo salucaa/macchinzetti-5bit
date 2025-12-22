@@ -2,6 +2,7 @@
 <html lang="it">
 
 <head>
+    <link rel="icon" href="../immagini/navbar/logo.png" type="image/svg+xml">
   <meta charset="UTF-8">
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/scripts.js" defer></script>
@@ -10,13 +11,14 @@
 
 <body>
 
-  <!-- Bottone cambio tema -->
-  <button id="theme-switch">
-    <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
-    <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
-  </button>
-
-  <!-- NAVBAR -->
+  <!-- AZIONI TOP DESTRA -->
+  <div class="top-actions">
+    <!-- Bottone cambio tema -->
+    <button id="theme-switch">
+      <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
+      <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
+    </button>
+  </div>
   <nav>
     <ul>
       <li>
@@ -52,6 +54,13 @@
           <span>FAQS</span>
         </a>
       </li>
+      <li>
+        <a href="conttataci.html" class="nav-link-btn">
+          <img src="../immagini/navbar/conttataci.svg" alt="contattaci" class="btn-icon">
+          <span>contattaci</span>
+        </a>
+
+      </li>
     </ul>
   </nav>
 
@@ -64,4 +73,28 @@
   <p>Si trova al piano terra.</p>
 
 </body>
+<footer>
+  <!-- SOCIALS -->
+  <div class="socials-container">
+
+
+    <a data-social="PayPal" href="https://www.paypal.com/" style="--accent-color: #1e1ef6;">
+      <img src="../immagini/social/paypal.svg" alt="PayPal">
+    </a>
+
+    <a data-social="TikTok" href="https://www.tiktok.com/" style="--accent-color: #d62492;">
+      <img src="../immagini/social/TikTok.svg" alt="TikTok">
+    </a>
+
+    <a data-social="Instagram" href="https://www.instagram.com/s4l_studiomatic?igsh=M3lrN3Nkb3Zibmk1"
+      style="--accent-color: #9316bd;">
+      <img src="../immagini/social/instagram.svg" alt="instagram">
+    </a>
+
+  </div>
+  <!-- pagine allegate -->
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="cookie.html">Cookie Policy</a>
+</footer>
+
 </html>
