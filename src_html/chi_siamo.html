@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/scripts.js" defer></script>
   <script src="./js/accordion.js" defer></script>
+  <script src="./js/hambouger.js"defer></script>
   <title>Chi siamo</title>
 </head>
 
@@ -19,7 +20,7 @@
       <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
     </button>
   </div>
-  <nav>
+<nav id="myNavbar" class="navbar">
     <ul>
       <li>
         <a href="index.html">
@@ -58,7 +59,10 @@
 
       </li>
     </ul>
-  </nav>
+    <button class="hambourger_menu" aria-label="Apri menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+</nav>
 
   <h1>L'organizzazione</h1>
 
@@ -201,6 +205,7 @@
   <!-- pagine allegate -->
   <a href="privacy.html">Privacy Policy</a>
   <a href="cookie.html">Cookie Policy</a>
+  
 </footer>
 
 </html>
