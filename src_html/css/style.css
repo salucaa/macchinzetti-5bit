@@ -21,15 +21,27 @@
 
 .darkmode {
   --base-color: #121212;
-  --base-variant: #444444;
+  --base-variant: #222429; /* Un grigio leggermente più morbido */
   --text-color: #E0E0E0;
   --secondary-text: #B0B0B0;
 
   --glass-bg: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 251, 0, 0.89);
+  /* CAMBIATO: Bordo blu scuro o trasparente invece di giallo */
+  --glass-border: rgba(0, 113, 255, 0.4);
 
-  --card-bg: #222429;
-  --card-border: rgb(75, 82, 92);
+  --card-bg: #1e2025;
+  --card-border: #3a435d;
+}
+
+/* Fix per le sezioni modernizzate */
+.organigramma-section {
+  background-image: radial-gradient(var(--card-border) 1px, transparent 1px);
+}
+
+.org-dept:hover, .sub-dept:hover {
+  transform: translateY(-10px);
+  /* CAMBIATO: Bagliore blu professionale */
+  box-shadow: 0 15px 45px rgba(0, 113, 255, 0.2);
 }
 
 /* ============================
@@ -283,11 +295,6 @@ nav ul ul li a {
    NAVBAR — BOTTONI GLASS + NEON
    ============================ */
 
-.navbar-btns {
-  display: flex;
-  gap: 18px;
-}
-
 .nav-btn,
 .nav-link-btn {
   background: var(--glass-bg);
@@ -303,15 +310,17 @@ nav ul ul li a {
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 0 6px rgba(238, 255, 0, 0.897);
+  /* CAMBIATO: Bagliore blu soft */
+  box-shadow: 0 0 6px rgba(0, 113, 255, 0.4);
 }
 
 .nav-btn:hover,
 .nav-link-btn:hover {
   transform: translateY(-4px) scale(1.06);
+  /* CAMBIATO: Neon blu intenso */
   box-shadow: 
-    0 0 15px rgba(255, 251, 0, 0.918),
-    0 0 30px rgba(255, 208, 0, 0.822);
+    0 0 15px rgba(0, 113, 255, 0.6),
+    0 0 30px rgba(0, 113, 255, 0.4);
 }
 
 /* Icona */
@@ -344,7 +353,8 @@ nav ul ul li a {
 
 .card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(224, 209, 2, 0.637);
+  /* CAMBIATO: Ombra blu invece di giallo */
+  box-shadow: 0 10px 25px rgba(0, 113, 255, 0.3);
 }
 
 .card-img {
@@ -960,4 +970,384 @@ footer {
   .top-actions .form {
     display: none; /* Nascondi ricerca su mobile per spazio */
   }
+}
+/* ============================
+   ORGANIGRAMMA MODERNIZZATO
+   ============================ */
+
+.organigramma-section {
+  padding: 80px 20px;
+  background-color: var(--base-color);
+  background-image: radial-gradient(var(--base-variant) 1px, transparent 1px);
+  background-size: 30px 30px; /* Effetto puntinato professionale sullo sfondo */
+}
+
+.org-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* CARDS STILE GLASS */
+.org-card, .org-dept, .sub-dept {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* DIREZIONE (LEVEL 1) */
+.level-1 {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 50px;
+  perspective: 1000px;
+}
+
+.org-card.leader {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  color: white;
+  padding: 25px 40px;
+  min-width: 220px;
+  border: none;
+}
+
+.org-card.leader p {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0;
+}
+
+.org-card.leader h4 {
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+/* CONNETTORE */
+.org-connector {
+  width: 2px;
+  height: 60px;
+  background: linear-gradient(to bottom, var(--accent-color), var(--card-border));
+  margin-bottom: 30px;
+}
+
+/* REPARTI (LEVEL 2) */
+.level-2 {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  width: 100%;
+}
+
+.org-dept, .sub-dept {
+  flex: 1;
+  min-width: 260px;
+}
+
+.dept-header {
+  border-radius: 16px 16px 0 0;
+  padding: 18px;
+  font-size: 1.1rem;
+  background: var(--base-variant);
+  color: var(--text-color);
+  border-bottom: 2px solid var(--accent-color);
+}
+
+.dept-list {
+  padding: 20px;
+  list-style: none;
+}
+
+.dept-list li {
+  padding: 10px 15px;
+  margin-bottom: 8px;
+  background: var(--base-color);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  border-left: 3px solid transparent;
+  transition: 0.3s;
+}
+
+.dept-list li:hover {
+  border-left: 3px solid var(--accent-color);
+  background: var(--base-variant);
+  transform: translateX(5px);
+}
+
+/* HOVER EFFECTS */
+.org-dept:hover, .sub-dept:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 45px rgba(0, 113, 255, 0.15);
+}
+
+/* ============================
+   RESPONSIVE (MOBILE FIRST)
+   ============================ */
+
+@media (max-width: 1024px) {
+  .level-2 {
+    flex-wrap: wrap;
+    gap: 40px;
+  }
+  
+  .design-tree {
+    flex: 1 1 100%; /* Design prende tutta la larghezza su tablet */
+  }
+}
+
+@media (max-width: 768px) {
+  .level-1 {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .org-card.leader {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .level-2 {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .org-dept, .sub-dept, .design-tree {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .design-children {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Rimuoviamo le linee orizzontali su mobile per pulizia */
+  .design-children::before {
+    display: none;
+  }
+}
+/* Griglia Donazioni */
+.donation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.donation-card {
+    background: var(--base-color);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid var(--card-border);
+    text-align: center;
+    transition: 0.3s ease;
+}
+
+.donation-card.featured {
+    border: 2px solid var(--accent-color);
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0, 113, 255, 0.1);
+}
+
+.donation-card h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+}
+
+.donation-card .price {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent-color);
+    margin-bottom: 15px;
+}
+
+.donor-btn {
+    font-size: 0.8rem;
+    padding: 8px 15px !important;
+    justify-content: center;
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background: var(--card-border);
+    margin: 40px 0;
+}
+
+/* Mobile Fix */
+@media (max-width: 480px) {
+    .donation-card.featured {
+        transform: scale(1);
+    }
+}
+.custom-input-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 15px;
+}
+
+.custom-input-wrapper input {
+    width: 70px;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--card-border);
+    background: var(--base-color);
+    color: var(--text-color);
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Rimuove le freccette standard del numero */
+.custom-input-wrapper input::-webkit-inner-spin-button,
+.custom-input-wrapper input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.donation-card.custom-amount {
+    border-style: dashed; /* Per distinguerla graficamente */
+}
+/* ============================
+   INFINITE CAROUSEL
+   ============================ */
+
+.slider-container {
+  padding: 50px 0;
+  overflow: hidden;
+  background: var(--base-color);
+}
+
+.slider {
+  margin: auto;
+  position: relative;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.slide-track {
+  display: flex;
+  /* Calcola la larghezza totale: (numero slide totali * larghezza singola slide) */
+  width: calc(250px * 10); 
+  animation: scroll 40s linear infinite;
+}
+
+.slide-track:hover {
+  animation-play-state: paused; /* Si ferma quando passi il mouse */
+}
+
+.slide {
+  width: 250px;
+  height: 350px;
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  perspective: 100px;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0, 113, 255, 0.2);
+  transition: transform 0.5s;
+}
+
+.slide img:hover {
+  transform: scale(1.05);
+  border: 2px solid var(--accent-color);
+}
+
+/* Animazione dello scorrimento */
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    /* Deve scorrere esattamente della metà della larghezza totale del track */
+    transform: translateX(calc(-250px * 5));
+  }
+}
+
+/* Responsive: rimpicciolisce le slide su mobile */
+@media (max-width: 768px) {
+  .slide {
+    width: 200px;
+    height: 280px;
+  }
+  .slide-track {
+    width: calc(200px * 10);
+  }
+  @keyframes scroll {
+    100% { transform: translateX(calc(-200px * 5)); }
+  }
+}
+.faq-section {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.faq-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.faq-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: none; /* Rimuove l'uppercase dai bottoni se ereditato */
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-question:hover {
+  background: rgba(0, 113, 255, 0.05);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease;
+  background: var(--base-color);
+  padding: 0 20px;
+}
+
+.faq-item.active .faq-answer {
+  max-height: 200px; /* Altezza massima variabile */
+  padding: 20px;
+  border-top: 1px solid var(--card-border);
+}
+
+.faq-item.active .toggle-icon {
+  transform: rotate(45deg);
+  color: var(--accent-color);
 }
