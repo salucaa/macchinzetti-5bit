@@ -132,3 +132,23 @@ navbar.addEventListener('mouseleave', () => {
         topActions.classList.add('hidden');
     }
 });
+
+ 
+
+
+function setView(viewType) {
+    const container = document.querySelector('.grid-container');
+    const btnGrid = document.getElementById('btn-grid');
+    const btnList = document.getElementById('btn-list');
+
+    if (viewType === 'list') {
+        container.classList.add('list-view'); // Attiva lo stile verticale
+        btnList.classList.add('active');
+        btnGrid.classList.remove('active');
+    } else {
+        container.classList.remove('list-view'); // Torna alla griglia 3x3
+        btnGrid.classList.add('active');
+        btnList.classList.remove('active');
+    }
+}
+// TODO:separare in file diversi
