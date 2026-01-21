@@ -14,26 +14,34 @@
 </head>
 
 <body>
-    <div class="top-actions">
-        <button id="theme-switch" aria-label="Cambia tema">
-            <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
-            <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
+      <div class="top-actions">
+    <!-- Bottone cambio tema -->
+    <button id="theme-switch">
+      <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
+      <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
+    </button>
+  </div>
+<nav id="myNavbar" class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <img src="../immagini/navbar/logo2.png" alt="logo S4L">
+        </a>
+
+        <div class="nav-menu">
+            <ul>
+                <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+                <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+                <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+                <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+            </ul>
+        </div>
+
+
+        <button class="hambourger_menu" aria-label="Apri menu">
+            <i class="fa-solid fa-bars-staggered"></i>
         </button>
     </div>
-
-    <nav id="myNavbar" class="navbar">
-        <ul>
-            <li><a href="index.html"><img src="../immagini/navbar/logo2.png" alt="logo S4L"></a></li>
-            <li><a href="Vetrina.html" class="nav-link-btn"><img src="../immagini/navbar/Carello_spesa.svg" alt="" class="btn-icon"><span>Vetrina</span></a></li>
-            <li><a href="./sostieni.html" class="nav-link-btn"><img src="../immagini/navbar/donazioni.svg" alt="" class="btn-icon"><span>Sostieni</span></a></li>
-            <li><a href="chi_siamo.html" class="nav-link-btn"> <img src="../immagini/navbar/omino.png" alt="" class="btn-icon"><span>Chi Siamo</span></a></li>
-            <li><a href="faqs.html" class="nav-link-btn"><img src="../immagini/navbar/faqs.svg" alt="" class="btn-icon"><span>FAQS</span></a></li>
-            <li><a href="conttataci.html" class="nav-link-btn"><img src="../immagini/navbar/conttataci.svg" alt="" class="btn-icon"><span>Contattaci</span></a></li>
-        </ul>
-        <button class="hambourger_menu" aria-label="Apri menu">
-            <i class="fa-solid fa-bars"></i>
-        </button>
-    </nav>
+</nav>
 
     <main>
         <h1>L'organizzazione</h1>

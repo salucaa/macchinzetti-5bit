@@ -8,6 +8,10 @@
   <link rel="stylesheet" href="./css/style.css">
   <script src="./js/scripts.js" defer></script>
 
+</head>
+
+<body>
+  <div id="nav-trigger"></div>
   <!-- AZIONI TOP DESTRA -->
   <div class="top-actions">
     <!-- Bottone cambio tema -->
@@ -16,75 +20,47 @@
       <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
     </button>
   </div>
-  <nav>
-    <ul>
-      <li>
-        <a href="index.html">
-          <img src="./../immagini/navbar/logo2.png" alt="logo S4L">
-        </a>
-      </li>
-      <li>
-        <a href="Vetrina.html" class="nav-link-btn">
-          <img src="../immagini/navbar/Carello_spesa.svg" alt="Carrello" class="btn-icon">
-          <span>Vetrina</span>
-        </a>
-      </li>
+  <nav id="myNavbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="../immagini/navbar/logo2.png" alt="logo S4L">
+      </a>
 
-      <li>
-        <a href="./sostieni.html" class="nav-link-btn">
-          <img src="../immagini/navbar/donazioni.svg" alt="Donazioni" class="btn-icon">
-          <span>Sostieni</span>
-        </a>
-      </li>
+      <div class="nav-menu">
+        <ul>
+          <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+          <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+          <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+          <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+        </ul>
+      </div>
 
-      <li>
-        <a href="chi_siamo.html" class="nav-link-btn">
-          <img src="../immagini/navbar/omino.png" alt="Chi siamo" class="btn-icon">
-          <span>Chi Siamo</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="faqs.html" class="nav-link-btn">
-          <img src="../immagini/navbar/faqs.svg" alt="FAQS" class="btn-icon">
-          <span>FAQS</span>
-        </a>
-      </li>
-      <li>
-        <a href="conttataci.html" class="nav-link-btn">
-          <img src="../immagini/navbar/conttataci.svg" alt="contattaci" class="btn-icon">
-          <span>contattaci</span>
-        </a>
-
-      </li>
-    </ul>
+      <button class="hambourger_menu" aria-label="Apri menu">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+    </div>
   </nav>
-</head>
-
-<body>
-
 
 
   <h1>School 4 Life</h1>
-  <p>Paragrafo</p>
- <section class="slider-container">
-  <div class="slider">
-    <div class="slide-track">
-      <div class="slide"><img src="../immagini/volantini/volantino1.jpg" alt="Volantino 1"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino2.jpg" alt="Volantino 2"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino3.jpg" alt="Volantino 3"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino4.jpg" alt="Volantino 4"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino5.jpg" alt="Volantino 5"></div>
+  <section class="slider-container">
+    <div class="slider">
+      <div class="slide-track">
+        <div class="slide"><img src="../immagini/volantini/volantino1.jpg" alt="Volantino 1"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino2.jpg" alt="Volantino 2"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino3.jpg" alt="Volantino 3"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino4.jpg" alt="Volantino 4"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino5.jpg" alt="Volantino 5"></div>
 
-      <div class="slide"><img src="../immagini/volantini/volantino1.jpg" alt="Volantino 1"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino2.jpg" alt="Volantino 2"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino3.jpg" alt="Volantino 3"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino4.jpg" alt="Volantino 4"></div>
-      <div class="slide"><img src="../immagini/volantini/volantino5.jpg" alt="Volantino 5"></div>
+        <div class="slide"><img src="../immagini/articoli/articolo4.jpg" alt="Volantino 1"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino2.jpg" alt="Volantino 2"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino3.jpg" alt="Volantino 3"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino4.jpg" alt="Volantino 4"></div>
+        <div class="slide"><img src="../immagini/volantini/volantino5.jpg" alt="Volantino 5"></div>
+      </div>
     </div>
-  </div>
-</section>
-
+  </section>
+  <p>Paragrafo</p>
 </body>
 <footer>
   <!-- SOCIALS -->

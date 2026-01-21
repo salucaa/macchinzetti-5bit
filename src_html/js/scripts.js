@@ -1,59 +1,134 @@
-/*
- * Funzione per il cambio Colore (Darkmode)
- */
-let darkmode = localStorage.getItem('darkmode');
-const themeSwitch = document.getElementById('theme-switch');
-
-const enableDarkmode = () => {
-  document.body.classList.add('darkmode');
-  localStorage.setItem('darkmode', 'active');
-}
-
-const disableDarkmode = () => {
-  document.body.classList.remove('darkmode');
-  localStorage.setItem('darkmode', null);
-}
-
-// Applica darkmode se era attivo
-if (darkmode === "active") {
-  enableDarkmode();
-}
-
-// Toggle darkmode
-themeSwitch.addEventListener("click", () => {
-  darkmode = localStorage.getItem('darkmode');
-  darkmode !== "active" ? enableDarkmode() : disableDarkmode();
-});
-
 document.addEventListener("DOMContentLoaded", () => {
-    const customInput = document.getElementById('custom-price');
-    const customLink = document.getElementById('custom-donor-link');
-    const basePaypalUrl = "https://www.paypal.me/tuolink"; // Sostituisci con il tuo username
+    /* --- 1. GESTIONE DARK MODE --- */
+    const themeSwitch = document.getElementById('theme-switch');
+    const body = document.body;
 
-    customInput.addEventListener('input', () => {
-        const val = customInput.value;
-        if (val > 0) {
-            customLink.href = `${basePaypalUrl}/${val}`;
+    const enableDarkmode = () => {
+        body.classList.add('darkmode');
+        localStorage.setItem('theme', 'dark');
+    };
+
+    const disableDarkmode = () => {
+        body.classList.remove('darkmode');
+        localStorage.setItem('theme', 'light');
+    };
+
+    // Inizializzazione Tema
+    if (localStorage.getItem('theme') === 'dark') enableDarkmode();
+
+    if (themeSwitch) {
+        themeSwitch.addEventListener("click", () => {
+            body.classList.contains('darkmode') ? disableDarkmode() : enableDarkmode();
+        });
+    }
+
+    /* --- 2. NAVBAR & SCROLL EFFECT --- */
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.classList.add('scrolled');
         } else {
-            customLink.href = basePaypalUrl;
+            navbar.classList.remove('scrolled');
         }
     });
-});
 
-document.addEventListener("DOMContentLoaded", () => {
+    /* --- 3. LOGICA RICERCA (Vetrina) --- */
+    const searchInput = document.querySelector('.input'); // Selettore aggiornato
+    const cards = document.querySelectorAll('.grid-container .card');
+    const noResultsMsg = document.getElementById('no-results');
+
+    if (searchInput && cards.length > 0) {
+        searchInput.addEventListener('input', () => {
+            const searchText = searchInput.value.toLowerCase().trim();
+            let hasResults = false;
+
+            cards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                const content = card.innerText.toLowerCase();
+
+                if (title.includes(searchText) || content.includes(searchText)) {
+                    card.style.display = "flex";
+                    hasResults = true;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            if (noResultsMsg) noResultsMsg.style.display = hasResults ? "none" : "block";
+        });
+    }
+
+    /* --- 4. ACCORDEON (FAQ) --- */
     const faqQuestions = document.querySelectorAll(".faq-question");
-
     faqQuestions.forEach(question => {
         question.addEventListener("click", () => {
             const item = question.parentElement;
+            const icon = question.querySelector('.toggle-icon');
             
-            // Chiude le altre FAQ aperte (opzionale, per focus singolo)
-            document.querySelectorAll(".faq-item").forEach(otherItem => {
-                if (otherItem !== item) otherItem.classList.remove("active");
+            // Chiudi gli altri
+            document.querySelectorAll(".faq-item").forEach(other => {
+                if (other !== item) {
+                    other.classList.remove("active");
+                    const otherIcon = other.querySelector('.toggle-icon');
+                    if(otherIcon) otherIcon.classList.remove('open');
+                }
             });
 
-            // Apre/Chiude quella cliccata
             item.classList.toggle("active");
+            if(icon) icon.classList.toggle('open');
         });
     });
+
+    /* --- 5. DONAZIONI --- */
+    const customInput = document.getElementById('custom-price');
+    const customLink = document.getElementById('custom-donor-link');
+    const basePaypalUrl = "https://www.paypal.me/tuolink";
+
+    if (customInput && customLink) {
+        customInput.addEventListener('input', () => {
+            const val = customInput.value;
+            customLink.href = val > 0 ? `${basePaypalUrl}/${val}` : basePaypalUrl;
+        });
+    }
+});
+// NAVBAR
+const navbar = document.getElementById('myNavbar');
+const topActions = document.querySelector('.top-actions');
+const trigger = document.getElementById('nav-trigger');
+
+let lastScrollTop = 0;
+const scrollThreshold = 100; // Pixel dopo i quali la nav sparisce
+
+// 1. Nascondi al caricamento o allo scroll
+window.addEventListener('scroll', () => {
+    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    if (scrollTop > scrollThreshold) {
+        navbar.classList.add('hidden');
+        topActions.classList.add('hidden');
+    } else {
+        navbar.classList.remove('hidden');
+        topActions.classList.remove('hidden');
+    }
+    lastScrollTop = scrollTop;
+});
+
+// 2. Mostra quando il mouse entra nell'area trigger
+trigger.addEventListener('mouseenter', () => {
+    navbar.classList.remove('hidden');
+    topActions.classList.remove('hidden');
+});
+
+// 3. Mantieni visibile se il mouse è sopra la navbar stessa
+navbar.addEventListener('mouseenter', () => {
+    navbar.classList.remove('hidden');
+    topActions.classList.remove('hidden');
+});
+
+// 4. (Opzionale) Nascondi di nuovo se il mouse esce e siamo a metà pagina
+navbar.addEventListener('mouseleave', () => {
+    if (window.pageYOffset > scrollThreshold) {
+        navbar.classList.add('hidden');
+        topActions.classList.add('hidden');
+    }
 });

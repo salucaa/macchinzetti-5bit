@@ -12,11 +12,12 @@
 
   /* Variabili aggiuntive per componenti */
   --glass-bg: rgba(255, 255, 255, 0.12);
-  --glass-border: rgba(255, 255, 255, 0.35);
+--glass-border: rgba(0, 0, 0, 0.1);
   --glass-blur: 10px;
 
   --card-bg: #f9f9fb;
   --card-border: #d6d7dc;
+  --nav-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 .darkmode {
@@ -28,7 +29,7 @@
   --glass-bg: rgba(255, 255, 255, 0.08);
   /* CAMBIATO: Bordo blu scuro o trasparente invece di giallo */
   --glass-border: rgba(0, 113, 255, 0.4);
-
+--nav-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   --card-bg: #1e2025;
   --card-border: #3a435d;
 }
@@ -85,7 +86,7 @@ p {
 h1 {
   text-align: center;
   color: var(--text-color);
-  margin: 30px 0;
+  margin: 90px 0;
 }
 
 /* ============================
@@ -109,46 +110,135 @@ button {
 }
 
 /* ============================
-   NAVBAR
+   NAVBAR MODERN FLOATING DESIGN
    ============================ */
 
-nav ul {
-  list-style: none;
-  background-color: var(--base-variant);
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  height: 70px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  padding: 0 25px;
+  
 }
 
-nav ul li {
-  display: inline-block;
+/* Effetto scroll: si restringe e diventa più opaca */
+.navbar.scrolled {
+  top: 10px;
+  width: 95%;
+  height: 60px;
+  background: var(--card-bg);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-nav ul li a {
-  display: block;
-  padding: 10px 20px;
-  color: var(--text-color);
+.nav-container {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   text-decoration: none;
 }
 
-nav ul li:hover {
-  background-color: #cccccc33;
+.nav-logo img {
+  height: 40px;
+  width: auto;
+  transition: 0.3s;
 }
 
-/* Submenu */
-nav ul ul {
-  display: none;
+.logo-text {
+  font-weight: 800;
+  font-size: 1.4rem;
+  letter-spacing: 1px;
+  color: var(--text-color);
+}
+
+/* Menu Links */
+.nav-menu ul {
+  display: flex;
+  gap: 10px;
+  background: transparent;
+  list-style: none;
+}
+
+.nav-link {
+  position: relative;
+  padding: 10px 18px;
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.nav-link i {
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  transition: 0.3s;
+}
+
+/* Hover Effect "Pill" */
+.nav-link:hover {
+  background: rgba(0, 113, 255, 0.1);
+  color: var(--accent-color);
+}
+
+.nav-link::after {
+  content: '';
   position: absolute;
-  background-color: var(--base-variant);
+  bottom: 5px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent-color);
+  transition: 0.3s;
+  transform: translateX(-50%);
 }
 
-nav ul li:hover > ul {
-  display: block;
+.nav-link:hover::after {
+  width: 40%;
 }
 
-nav ul ul li {
-  display: block;
+/* Mobile Toggle */
+.hambourger_menu {
+  display: none;
+  background: var(--accent-color);
+  color: white;
+  width: 45px;
+  height: 45px;
+  padding: 0;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  box-shadow: 0 4px 15px rgba(0, 113, 255, 0.3);
 }
 
-nav ul ul li a {
-  padding: 10px 30px;
+/* Responsive */
+@media (max-width: 992px) {
+  .nav-menu { display: none; }
+  .hambourger_menu { display: grid; place-items: center; }
+  .logo-text { display: none; }
 }
 
 /* ============================
@@ -1350,4 +1440,123 @@ footer {
 .faq-item.active .toggle-icon {
   transform: rotate(45deg);
   color: var(--accent-color);
+}
+/* ============================
+   SEARCH BAR IN NAVBAR
+   ============================ */
+
+.nav-search {
+  flex: 1; /* Prende lo spazio disponibile tra logo e menu */
+  max-width: 400px;
+  margin: 0 30px;
+  position: relative;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  background: var(--base-color);
+  border: 1px solid var(--card-border);
+  border-radius: 50px; /* Molto arrotondata */
+  padding: 5px 15px;
+  height: 40px;
+  transition: all 0.3s ease;
+}
+
+.search-form:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 10px rgba(0, 113, 255, 0.2);
+  max-width: 450px; /* Si allarga leggermente al click */
+}
+
+.search-icon {
+  color: var(--secondary-text);
+  font-size: 0.9rem;
+  margin-right: 10px;
+}
+
+.search-input {
+  width: 100%;
+  border: none !important;
+  background: transparent !important;
+  color: var(--text-color) !important;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.darkmode .search-form {
+  background: var(--base-variant);
+}
+
+/* Nascondi ricerca su schermi molto piccoli per non affollare la nav */
+@media (max-width: 600px) {
+  .nav-search {
+    display: none;
+  }
+}
+
+/* Layout della navbar per distanziare gli elementi */
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Stile del bottone switch */
+#theme-switch {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#theme-switch img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+/* Logica per mostrare/nascondere le icone in base al tema */
+/* Esempio: quando il body ha la classe .dark-mode */
+body.dark-mode .icon-sun {
+    display: block;
+}
+body.dark-mode .icon-moon {
+    display: none;
+}
+
+body:not(.dark-mode) .icon-sun {
+    display: none;
+}
+body:not(.dark-mode) .icon-moon {
+    display: block;
+}
+/* La navbar e le top-actions devono avere una transizione fluida */
+.navbar, .top-actions {
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s;
+}
+
+/* Classe che nasconde gli elementi spostandoli verso l'alto */
+.navbar.hidden, .top-actions.hidden {
+  transform: translate(-50%, -150%); /* La nav è già traslata del -50% in X, quindi aggiungiamo Y */
+  opacity: 0;
+  pointer-events: none; /* Evita click accidentali mentre è nascosta */
+}
+
+/* Per il bottone tema che non è dentro la navbar ma in top-actions */
+.top-actions.hidden {
+  transform: translateY(-150%);
+}
+
+/* AREA DI ATTIVAZIONE: Un rettangolo invisibile in alto che riattiva la nav */
+#nav-trigger {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px; /* Altezza della zona sensibile al mouse */
+  z-index: 1500; /* Sopra tutto */
 }

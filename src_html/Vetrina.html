@@ -10,82 +10,44 @@
 </head>
 
 <body>
-
-  <!-- AZIONI TOP DESTRA -->
-  <div class="top-actions">
-
-    <!-- SEARCH BAR -->
-    <form class="form">
-      <button type="submit">
-        <svg width="17" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M7.667 12.667A5.333 5.333 0 107.667 2a5.333 5.333 0 000 10.667zM14.334 14l-2.9-2.9"
-            stroke="currentColor" stroke-width="1.333" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </button>
-
-      <input class="input" placeholder="Cerca..." type="text">
-
-      <button class="reset" type="reset">
-        ✕
-      </button>
-    </form>
-
-    <!-- SWITCH TEMA -->
+  <div id="nav-trigger"></div>
+    <div class="top-actions">
+    <!-- Bottone cambio tema -->
     <button id="theme-switch">
       <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
       <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
     </button>
-
   </div>
 
-  <!-- NAVBAR -->
-  <nav>
-    <ul>
-      <li>
-        <a href="index.html">
-          <img src="./../immagini/navbar/logo2.png" alt="logo S4L">
-        </a>
-      </li>
-
-      <li>
-        <a href="Vetrina.html" class="nav-link-btn">
-          <img src="../immagini/navbar/Carello_spesa.svg" alt="Carrello" class="btn-icon">
-          <span>Vetrina</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="./sostieni.html" class="nav-link-btn">
-          <img src="../immagini/navbar/donazioni.svg" alt="Donazioni" class="btn-icon">
-          <span>Sostieni</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="chi_siamo.html" class="nav-link-btn">
-          <img src="../immagini/navbar/omino.png" alt="Chi siamo" class="btn-icon">
-          <span>Chi Siamo</span>
-        </a>
-      </li>
-
-      <li>
-        <a href="faqs.html" class="nav-link-btn">
-          <img src="../immagini/navbar/faqs.svg" alt="FAQS" class="btn-icon">
-          <span>FAQS</span>
-        </a>
-      </li>
-      <li>
-        <a href="conttataci.html" class="nav-link-btn">
-          <img src="../immagini/navbar/conttataci.svg" alt="contattaci" class="btn-icon">
-          <span>contattaci</span>
+<nav id="myNavbar" class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <img src="../immagini/navbar/logo2.png" alt="logo S4L">
+            <span class="logo-text"></span>
         </a>
 
-      </li>
-    </ul>
+        <div class="nav-search">
+            <form class="search-form" onsubmit="return false;">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input class="input search-input" placeholder="Cerca prodotti..." type="text">
+                <button class="reset" type="reset">✕</button>
+            </form>
+        </div>
 
+        <div class="nav-menu">
+            <ul>
+                <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+                <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+                <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+                <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+            </ul>
+        </div>
 
-
-  </nav>
+        <button class="hambourger_menu" aria-label="Apri menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+    </div>
+</nav>
 
 
   <!-- CONTENUTO PAGINA -->
@@ -134,6 +96,12 @@
       <h3 class="card-title">protocollo righr / quadretti</h3>
       <p class="card-price">€ 5,00</p>
     </div>
+  </div>
+  
+  <div id="no-results" style="display: none; text-align: center; padding: 50px; color: var(--secondary-text);">
+    <i class="fa-solid fa-magnifying-glass"
+      style="font-size: 3rem; margin-bottom: 20px; color: var(--accent-color);"></i>
+    <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
   </div>
   </div>
   </div>
