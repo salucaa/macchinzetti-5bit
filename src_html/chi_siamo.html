@@ -14,101 +14,109 @@
 </head>
 
 <body>
-      <div class="top-actions">
-    <!-- Bottone cambio tema -->
-    <button id="theme-switch">
-      <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
-      <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
-    </button>
-  </div>
-<nav id="myNavbar" class="navbar">
-    <div class="nav-container">
-        <a href="index.html" class="nav-logo">
-            <img src="../immagini/navbar/logo2.png" alt="logo S4L">
-        </a>
-
-        <div class="nav-menu">
-            <ul>
-                <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
-                <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
-                <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
-                <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
-            </ul>
-        </div>
-
-
-        <button class="hambourger_menu" aria-label="Apri menu">
-            <i class="fa-solid fa-bars-staggered"></i>
+    <div class="top-actions">
+        <button id="theme-switch">
+            <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
+            <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
         </button>
     </div>
-</nav>
 
-    <main>
-        <h1>L'organizzazione</h1>
-<div class="org-level level-2">
-    <div class="org-dept">
-        <div class="dept-header">
-            <img src="../immagini/organigramma/web-development.svg" alt="" class="dept-icon">
-            <span>Web Development</span>
-            <span class="toggle-icon">+</span>
-        </div>
-        <ul class="dept-list">
-            <li>Jorge Alejandro Ramos Ramos</li>
-            <li>Andrea Luca</li>
-            <li>Samuele Viviano</li>
-        </ul>
-    </div>
+    <nav id="myNavbar" class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <img src="../immagini/navbar/logo2.png" alt="logo S4L">
+            </a>
 
-    <div class="org-dept">
-        <div class="dept-header">
-            <img src="../immagini/organigramma/logistica.svg" alt="" class="dept-icon">
-            <span>Marketing</span>
-            <span class="toggle-icon">+</span>
-        </div>
-        <ul class="dept-list">
-            <li>Gabriele Pierucci</li>
-            <li>Hervé Lillaz</li>
-            <li>Alex Franchi</li>
-        </ul>
-    </div>
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+                    <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+                    <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+                    <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+                </ul>
+            </div>
 
-    <div class="org-dept">
-        <div class="dept-header">
-            <img src="../immagini/organigramma/logistica.svg" alt="" class="dept-icon">
-            <span>Economia</span>
-            <span class="toggle-icon">+</span>
+            <button class="hambourger_menu" aria-label="Apri menu">
+                <i class="fa-solid fa-bars-staggered"></i>
+            </button>
         </div>
-        <ul class="dept-list">
-            <li>Oussama Mouthaj</li>
-            <li>Yannis Quendoz</li>
-        </ul>
-    </div>
+    </nav>
+<main>
+    <h1>L'organizzazione</h1>
+    
+    <div class="split-container">
+        <div class="left-content">
+            <section class="infographic-section">
+                <div class="main-node-wrapper">
+                    <div class="main-node">
+                        <h2>S4L</h2>
+                        <p>L'ORGANIZZAZIONE</p>
+                        <div class="node-dots">
+                            <span class="dot" style="background:#5c78d3"></span>
+                            <span class="dot" style="background:#4dbbc4"></span>
+                            <span class="dot" style="background:#9b59b6"></span>
+                            <span class="dot" style="background:#e91e63"></span>
+                            <span class="dot" style="background:#ff9800"></span>
+                        </div>
+                    </div>
+                </div>
 
-    <div class="org-dept">
-        <div class="dept-header">
-            <img src="../immagini/organigramma/design.svg" alt="" class="dept-icon">
-            <span>Design Fisico</span>
-            <span class="toggle-icon">+</span>
+                <div class="infographic-list">
+                    <div class="infographic-item item-web">
+                        <div class="info-icon-wrapper"><i class="fa-solid fa-code"></i></div>
+                        <div class="info-content-box">
+                            <h4>Web Development</h4>
+                            <p>Jorge Alejandro Ramos Ramos, Andrea Luca, Samuele Viviano</p>
+                        </div>
+                    </div>
+                    <div class="infographic-item item-mkt">
+                        <div class="info-icon-wrapper"><i class="fa-solid fa-bullhorn"></i></div>
+                        <div class="info-content-box">
+                            <h4>Marketing</h4>
+                            <p>Gabriele Pierucci, Hervé Lillaz, Alex Franchi</p>
+                        </div>
+                    </div>
+                    <div class="infographic-item item-eco">
+                        <div class="info-icon-wrapper"><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="info-content-box">
+                            <h4>Economia</h4>
+                            <p>Oussama Mouthaj, Yannis Quendoz</p>
+                        </div>
+                    </div>
+                    <div class="infographic-item item-dfis">
+                        <div class="info-icon-wrapper"><i class="fa-solid fa-compass-drafting"></i></div>
+                        <div class="info-content-box">
+                            <h4>Design Fisico</h4>
+                            <p>Marta Raffa, Davide Nicotera</p>
+                        </div>
+                    </div>
+                    <div class="infographic-item item-ddig">
+                        <div class="info-icon-wrapper"><i class="fa-solid fa-pen-nib"></i></div>
+                        <div class="info-content-box">
+                            <h4>Design Digitale</h4>
+                            <p>Christian Menegazzi, Matteo Casella</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-        <ul class="dept-list">
-            <li>Marta Raffa</li>
-            <li>Davide Nicotera</li>
-        </ul>
-    </div>
 
-    <div class="org-dept">
-        <div class="dept-header">
-            <img src="../immagini/organigramma/design-digitale.svg" alt="" class="dept-icon">
-            <span>Design Digitale</span>
-            <span class="toggle-icon">+</span>
+        <div class="vertical-separator"></div>
+
+        <div class="right-text-content">
+            <div class="text-card">
+                <h2>Chi Siamo</h2>
+                <p>Benvenuti in <strong>School4Life (S4L)</strong>. La nostra organizzazione è suddivisa in team specializzati che collaborano per offrire le migliori soluzioni digitali e fisiche.</p>
+                <p>Ogni membro porta competenze uniche per far crescere il progetto, garantendo un'integrazione fluida tra sviluppo tecnico e visione creativa.</p>
+                
+                <hr class="text-divider">
+                
+                <h3>La nostra Mission</h3>
+                <p>Lavoriamo costantemente per integrare tecnologia e design, garantendo un impatto positivo nel settore educativo e professionale attraverso l'innovazione continua.</p>
+            </div>
         </div>
-        <ul class="dept-list">
-            <li>Christian Menegazzi</li>
-            <li>Matteo Casella</li>
-        </ul>
     </div>
-</div>
-    </main>
+</main>
 
     <footer>
         <div class="socials-container">
