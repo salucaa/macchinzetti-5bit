@@ -18,33 +18,54 @@ Il progetto, inizialmente creato da **schoolDealer** e poi abbandonato, è stato
 
 ## 🗂 Struttura del progetto
 
+Il progetto utilizza **React** con **Vite** come bundler.
+
 ```bash
 macchinzetti-5bit/
-├── **CHANGELOG.md**
-├── **code/**
-├── **CONTRIBUTING.md**
-├── **database/**
-├── **etc/**
+├── index.html              # Entry point HTML
+├── package.json            # Dipendenze e script npm
+├── vite.config.js          # Configurazione Vite
+├── src/                    # Codice sorgente React
+│   ├── main.jsx            # Entry point React
+│   ├── App.jsx             # Componente principale con routing
+│   ├── components/         # Componenti riutilizzabili
+│   │   ├── Navbar.jsx
+│   │   └── ThemeToggle.jsx
+│   ├── pages/              # Pagine dell'applicazione
+│   │   ├── Home.jsx
+│   │   ├── ChiSiamo.jsx
+│   │   ├── Vetrina.jsx
+│   │   ├── FAQs.jsx
+│   │   ├── Privacy.jsx
+│   │   ├── Cookies.jsx
+│   │   └── Sostieni.jsx
+│   └── styles/             # Fogli di stile CSS
+│       ├── style.css
+│       ├── carusell.css
+│       ├── searchbar.css
+│       └── vetrina.css
+├── etc/                    # Risorse aggiuntive
 │   └── organigramma.jpeg
-├── **INSTALL.md**
-├── **LICENSE.md**
-├── **README.md**
-└── **src_html/**
-    ├── chi_siamo.html
-    ├── css/
-    │   └── style.css
-    ├── js/
-    │   └── scrpits.js
-    ├── School4lLife.html
-    └── Vetrina.html
+├── immagini/               # Immagini del progetto
+├── code/                   # Directory di supporto
+├── database/               # Directory database
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── INSTALL.md
+├── LICENSE.md
+└── README.md
 ```
 
-* `School4Life.html` → pagina principale
-* `scripts.js` → logica JavaScript
-* `style.css` → stili CSS
-* `/src_html` → pagine secondarie
-* `/code, /database` → directory di supporto
-* `/etc/organigramma.jpeg` → organigramma del team
+### Descrizione delle cartelle principali
+
+* `src/` → codice sorgente React (componenti, pagine, stili)
+* `src/components/` → componenti riutilizzabili (Navbar, ThemeToggle)
+* `src/pages/` → pagine dell'applicazione
+* `src/styles/` → fogli di stile CSS
+* `etc/` → risorse aggiuntive (organigramma del team)
+* `immagini/` → immagini utilizzate nel sito
+* `code/`, `database/` → directory di supporto
+
 ---
 
 ##  Il nostro Team 👥
