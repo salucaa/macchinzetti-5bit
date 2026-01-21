@@ -1,4 +1,4 @@
-# Manchizzetti - Progetto School4Life
+# Macchinzetti - Progetto School4Life
 
 Benvenuti nel progetto **Manchizzetti**!  
 Il progetto, inizialmente creato da **schoolDealer** e poi abbandonato, è stato ripreso da noi, l’“azienda” **School4Life**, con l’obiettivo di riportarlo in vita e renderlo più grande e strutturato.
@@ -7,12 +7,21 @@ Il progetto, inizialmente creato da **schoolDealer** e poi abbandonato, è stato
 
 ## 📑 Indice
 
-- [Struttura del progetto](#-struttura-del-progetto)  
-- [Il nostro Team](#-il-nostro-team)  
-- [Come contribuire](#-come-contribuire)  
-- [Cronologia modifiche](#-cronologia-modifiche)  
-- [Installazione e utilizzo](#-installazione-e-utilizzo)  
-- [Licenza](#-licenza)
+- [Macchinzetti - Progetto School4Life](#macchinzetti---progetto-school4life)
+  - [📑 Indice](#-indice)
+  - [🗂 Struttura del progetto](#-struttura-del-progetto)
+    - [Descrizione delle cartelle principali](#descrizione-delle-cartelle-principali)
+  - [Il nostro Team 👥](#il-nostro-team-)
+    - [Web Development 👨‍💻​](#web-development-)
+    - [Marketing 📈](#marketing-)
+    - [Economia  💸​](#economia--)
+    - [Logistica 🚚](#logistica-)
+    - [Design 🎨](#design-)
+    - [Direzione ​👮‍♂️​](#direzione-️)
+  - [📌 Come contribuire](#-come-contribuire)
+  - [📝 Cronologia modifiche](#-cronologia-modifiche)
+  - [⚙️ Installazione e utilizzo](#️-installazione-e-utilizzo)
+  - [📜 Licenza](#-licenza)
 
 ---
 
@@ -47,8 +56,7 @@ macchinzetti-5bit/
 ├── etc/                    # Risorse aggiuntive
 │   └── organigramma.jpeg
 ├── immagini/               # Immagini del progetto
-├── code/                   # Directory di supporto
-├── database/               # Directory database
+├── php-backend/            # Directory per collegamento PHP
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── INSTALL.md
