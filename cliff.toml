@@ -1,0 +1,19 @@
+[changelog]
+header = """
+# Changelog
+Tutti i cambiamenti degni di nota a questo progetto saranno documentati in questo file.
+"""
+
+body = """
+{% if version %}\
+    ## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%Y-%m-%d") }}
+{% else %}\
+    ## [unreleased] - {{ commits.0.committer.timestamp | date(format="%Y-%m-%d") }}
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+    ### {{ group | upper_first }}
+    {% for commit in commits %}
+        - **{{ commit.committer.timestamp | date(format="%Y-%m-%d") }}**: {{ commit.message | upper_first }} ({{ commit.id | truncate(length=7, end="") }})\
+    {% endfor %}
+{% endfor %}
+"""
