@@ -1560,3 +1560,477 @@ body:not(.dark-mode) .icon-moon {
   height: 20px; /* Altezza della zona sensibile al mouse */
   z-index: 1500; /* Sopra tutto */
 }
+/* ============================
+   INFOGRAFICA A FRECCE (CHI SIAMO)
+   ============================ */
+
+/* Container generale per allineamento */
+.infographic-container {
+    background-color: var(--base-color);
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.infographic-section {
+    display: flex;
+    align-items: center;
+    gap: 100px; /* Spazio per le frecce */
+    max-width: 1100px;
+    width: 100%;
+    padding: 0 40px;
+}
+
+/* Nodo Centrale a Sinistra */
+.main-node-wrapper {
+    flex: 0 0 250px;
+    display: flex;
+    justify-content: center;
+}
+
+.main-node {
+    width: 200px;
+    height: 200px;
+    background: var(--card-bg);
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0, 113, 255, 0.2);
+    z-index: 10;
+}
+
+/* Frecce Migliorate (Curve) */
+.infographic-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+
+.infographic-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Creazione della curva con pseudo-elementi */
+.infographic-item::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    width: 80px;
+    height: 100px; /* Altezza della curva */
+    border-left: 2px solid var(--accent-color);
+    z-index: -1;
+}
+
+/* Regolazione curve per ogni posizione */
+.item-web::before {
+    border-top: 2px solid var(--accent-color);
+    border-top-left-radius: 40px;
+    top: 50%;
+    height: 120px;
+}
+
+.item-mkt::before {
+    border-top: 2px solid var(--accent-color);
+    border-top-left-radius: 40px;
+    top: 50%;
+    height: 60px;
+}
+
+.item-eco::before {
+    width: 60px;
+    height: 2px;
+    background: var(--accent-color);
+    top: 50%;
+    right: 100%;
+}
+
+.item-dfis::before {
+    border-bottom: 2px solid var(--accent-color);
+    border-bottom-left-radius: 40px;
+    bottom: 50%;
+    height: 60px;
+}
+
+.item-ddig::before {
+    border-bottom: 2px solid var(--accent-color);
+    border-bottom-left-radius: 40px;
+    bottom: 50%;
+    height: 120px;
+}
+
+/* Box Contenuto */
+.info-content-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 15px 30px;
+    border-radius: 0 15px 15px 0;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    clip-path: polygon(10px 0%, 100% 0%, 100% 100%, 10px 100%, 0% 50%);
+    margin-left: -5px;
+}
+
+.info-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Colori dinamici per le curve e le icone */
+.item-web .info-icon-wrapper { background: #5c78d3; }
+.item-mkt .info-icon-wrapper { background: #4dbbc4; }
+.item-eco .info-icon-wrapper { background: #9b59b6; }
+.item-dfis .info-icon-wrapper { background: #e91e63; }
+.item-ddig .info-icon-wrapper { background: #ff9800; }
+
+/* Responsive mobile */
+/* Container generale per allineamento */
+.infographic-container {
+    background-color: var(--base-color);
+    padding: 80px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.infographic-section {
+    display: flex;
+    align-items: center;
+    gap: 100px; /* Spazio per le frecce */
+    max-width: 1100px;
+    width: 100%;
+    padding: 0 40px;
+}
+
+/* Nodo Centrale a Sinistra */
+.main-node-wrapper {
+    flex: 0 0 250px;
+    display: flex;
+    justify-content: center;
+}
+
+.main-node {
+    width: 200px;
+    height: 200px;
+    background: var(--card-bg);
+    border: 3px solid var(--accent-color);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 30px rgba(0, 113, 255, 0.2);
+    z-index: 10;
+}
+
+/* Frecce Migliorate (Curve) */
+.infographic-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    position: relative;
+}
+
+.infographic-item {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Creazione della curva con pseudo-elementi */
+.infographic-item::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    width: 80px;
+    height: 100px; /* Altezza della curva */
+    border-left: 2px solid var(--accent-color);
+    z-index: -1;
+}
+
+/* Regolazione curve per ogni posizione */
+.item-web::before {
+    border-top: 2px solid var(--accent-color);
+    border-top-left-radius: 40px;
+    top: 50%;
+    height: 120px;
+}
+
+.item-mkt::before {
+    border-top: 2px solid var(--accent-color);
+    border-top-left-radius: 40px;
+    top: 50%;
+    height: 60px;
+}
+
+.item-eco::before {
+    width: 60px;
+    height: 2px;
+    background: var(--accent-color);
+    top: 50%;
+    right: 100%;
+}
+
+.item-dfis::before {
+    border-bottom: 2px solid var(--accent-color);
+    border-bottom-left-radius: 40px;
+    bottom: 50%;
+    height: 60px;
+}
+
+.item-ddig::before {
+    border-bottom: 2px solid var(--accent-color);
+    border-bottom-left-radius: 40px;
+    bottom: 50%;
+    height: 120px;
+}
+
+/* Box Contenuto */
+.info-content-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 15px 30px;
+    border-radius: 0 15px 15px 0;
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    clip-path: polygon(10px 0%, 100% 0%, 100% 100%, 10px 100%, 0% 50%);
+    margin-left: -5px;
+}
+
+.info-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* Colori dinamici per le curve e le icone */
+.item-web .info-icon-wrapper { background: #5c78d3; }
+.item-mkt .info-icon-wrapper { background: #4dbbc4; }
+.item-eco .info-icon-wrapper { background: #9b59b6; }
+.item-dfis .info-icon-wrapper { background: #e91e63; }
+.item-ddig .info-icon-wrapper { background: #ff9800; }
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+    .infographic-section {
+        flex-direction: column;
+        gap: 50px;
+    }
+    .infographic-item::before {
+        display: none;
+    }
+}
+@media (max-width: 768px) {
+    .infographic-section {
+        flex-direction: column;
+        gap: 50px;
+    }
+    .infographic-item::before {
+        display: none;
+    }
+}
+/* Layout a due colonne */
+.split-container {
+    display: flex;
+    align-items: stretch; /* Fa sì che la barra separatrice sia alta quanto il contenuto */
+    justify-content: center;
+    gap: 40px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Lato Organigramma */
+.left-content {
+    flex: 1.5; /* Diamo un po' più di spazio all'organigramma */
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Barra Separazione Verticale */
+.vertical-separator {
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+    opacity: 0.5;
+}
+
+/* Lato Testo */
+.right-text-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.right-text-content h2 {
+    color: var(--accent-color);
+    margin-bottom: 20px;
+}
+
+.right-text-content p {
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Responsive per Mobile: torna a colonna singola */
+@media (max-width: 992px) {
+    .split-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .vertical-separator {
+        width: 80%;
+        height: 2px;
+        background: linear-gradient(to right, transparent, var(--accent-color), transparent);
+        margin: 20px 0;
+    }
+    
+    .left-content, .right-text-content {
+        flex: none;
+        width: 100%;
+        text-align: center;
+    }
+}
+/* Layout split */
+.split-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.left-content { flex: 1.4; }
+.right-text-content { flex: 1; }
+
+/* Barra verticale */
+.vertical-separator {
+    width: 2px;
+    align-self: stretch;
+    background: linear-gradient(to bottom, transparent, var(--accent-color), transparent);
+    opacity: 0.3;
+}
+
+/* Stile Infografica (Frecce e Nodi) */
+.infographic-section {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+
+.main-node {
+    width: 220px;
+    height: 220px;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+.node-dots { display: flex; gap: 5px; margin-top: 10px; }
+.dot { width: 8px; height: 8px; border-radius: 2px; }
+
+/* Frecce dinamiche con pseudo-elementi */
+.infographic-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    position: relative;
+}
+
+/* Linea di connessione orizzontale */
+.infographic-item::before {
+    content: "";
+    position: absolute;
+    right: 100%;
+    width: 40px;
+    height: 2px;
+    background: var(--card-border);
+    z-index: 0;
+}
+
+.info-content-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 15px 25px;
+    border-radius: 0 10px 10px 0;
+    width: 350px;
+    margin-left: -5px;
+    clip-path: polygon(15px 0%, 100% 0%, 95% 50%, 100% 100%, 15px 100%, 0% 50%);
+}
+
+/* Colori icone come da screenshot */
+.item-web .info-icon-wrapper { background: #5c78d3; }
+.item-mkt .info-icon-wrapper { background: #4dbbc4; }
+.item-eco .info-icon-wrapper { background: #9b59b6; }
+.item-dfis .info-icon-wrapper { background: #e91e63; }
+.item-ddig .info-icon-wrapper { background: #ff9800; }
+
+.info-icon-wrapper {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 1.2rem;
+    z-index: 2;
+    border: 4px solid var(--base-color);
+}
+
+/* Stile testo a destra */
+.text-card {
+    padding: 30px;
+    background: var(--base-variant);
+    border-radius: 20px;
+}
+
+.text-divider {
+    margin: 20px 0;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--accent-color), transparent);
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .split-container { flex-direction: column; }
+    .vertical-separator { width: 100%; height: 2px; margin: 40px 0; }
+    .infographic-section { flex-direction: column; }
+    .infographic-item::before { display: none; }
+}
