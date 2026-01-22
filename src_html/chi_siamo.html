@@ -14,33 +14,29 @@
 </head>
 
 <body>
-    <div class="top-actions">
-        <button id="theme-switch">
-            <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
-            <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
-        </button>
+<nav id="myNavbar" class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="../immagini/navbar/logo2.png" alt="logo S4L" class="logo-img">
+      <span class="logo-text"></span>
+    </a>
+
+    <div class="nav-menu">
+      <ul>
+        <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+        <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+        <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+        <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+        <li class="theme-switch-container">
+          <button id="theme-switch" aria-label="Cambia tema">
+            <img src="../immagini/navbar/sole.svg" alt="Sole" class="icon-sun">
+            <img src="../immagini/navbar/luna.svg" alt="Luna" class="icon-moon">
+          </button>
+        </li>
+      </ul>
     </div>
-
-    <nav id="myNavbar" class="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">
-                <img src="../immagini/navbar/logo2.png" alt="logo S4L">
-            </a>
-
-            <div class="nav-menu">
-                <ul>
-                    <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
-                    <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
-                    <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
-                    <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
-                </ul>
-            </div>
-
-            <button class="hambourger_menu" aria-label="Apri menu">
-                <i class="fa-solid fa-bars-staggered"></i>
-            </button>
-        </div>
-    </nav>
+    </div>
+</nav>
 <main>
     <h1>L'organizzazione</h1>
     
@@ -118,16 +114,58 @@
     </div>
 </main>
 
-    <footer>
-        <div class="socials-container">
-            <a data-social="PayPal" href="#"><img src="../immagini/social/paypal.svg" alt="PayPal"></a>
-            <a data-social="TikTok" href="#"><img src="../immagini/social/TikTok.svg" alt="TikTok"></a>
-            <a data-social="Instagram" href="#"><img src="../immagini/social/instagram.svg" alt="Instagram"></a>
+<footer>
+  <div class="footer-main-content">
+    
+    <div class="footer-column footer-nav">
+      <a href="contatti.html">Contatti</a>
+      <a href="chi_siamo.html">Chi siamo</a>
+      <a href="sostieni.html">Supportaci</a>
+      <a href="faqs.html">Domande frequenti</a>
+    </div>
+
+    <div class="footer-column footer-branding">
+      <img src="../immagini/navbar/logo2.png" alt="Logo" class="footer-logo">
+      <p class="copyright">© 2025 Studiomatic</p>
+      <div class="legal-links">
+        <a href="regole.html">Regole di Utilizzo</a>
+        <a href="privacy.html">Informativa Privacy</a>
+      </div>
+    </div>
+
+    <div class="footer-column footer-contact">
+      <div class="contact-item">
+        <span>Email</span>
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+      <div class="contact-item">
+        <div class="school-info">
+          <strong>ISITP Manzetti</strong><br>
+          Classe 5A IT<br>
+          A.S. 2025/2026
         </div>
-        <div class="footer-links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="cookie.html">Cookie Policy</a>
-        </div>
-    </footer>
+        <i class="fa-solid fa-building"></i>
+      </div>
+    </div>
+
+  </div>
+    <!-- SOCIALS -->
+  <div class="socials-container">
+
+
+    <a data-social="PayPal" href="https://www.paypal.com/" style="--accent-color: #1e1ef6;">
+      <img src="../immagini/social/paypal.svg" alt="PayPal">
+    </a>
+
+    <a data-social="TikTok" href="https://www.tiktok.com/" style="--accent-color: #d62492;">
+      <img src="../immagini/social/TikTok.svg" alt="TikTok">
+    </a>
+
+    <a data-social="Instagram" href="https://www.instagram.com/s4l_studiomatic?igsh=M3lrN3Nkb3Zibmk1"
+      style="--accent-color: #9316bd;">
+      <img src="../immagini/social/instagram.svg" alt="instagram">
+    </a>
+</footer>
+
 </body>
 </html>

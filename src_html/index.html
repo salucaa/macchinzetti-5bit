@@ -12,34 +12,32 @@
 
 <body>
   <div id="nav-trigger"></div>
-  <!-- AZIONI TOP DESTRA -->
-  <div class="top-actions">
-    <!-- Bottone cambio tema -->
-    <button id="theme-switch">
-      <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
-      <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
+<nav id="myNavbar" class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <img src="../immagini/navbar/logo2.png" alt="logo S4L">
+    </a>
+
+    <div class="nav-menu">
+      <ul>
+        <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+        <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+        <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+        <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+        <li>
+          <button id="theme-switch" class="nav-theme-btn">
+            <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
+            <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <button class="hambourger_menu" aria-label="Apri menu">
+      <i class="fa-solid fa-bars-staggered"></i>
     </button>
   </div>
-  <nav id="myNavbar" class="navbar">
-    <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <img src="../immagini/navbar/logo2.png" alt="logo S4L">
-      </a>
-
-      <div class="nav-menu">
-        <ul>
-          <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
-          <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
-          <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
-          <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
-        </ul>
-      </div>
-
-      <button class="hambourger_menu" aria-label="Apri menu">
-        <i class="fa-solid fa-bars-staggered"></i>
-      </button>
-    </div>
-  </nav>
+</nav>
 
 
   <h1>School 4 Life</h1>
@@ -63,7 +61,45 @@
   <p>Paragrafo</p>
 </body>
 <footer>
-  <!-- SOCIALS -->
+  <div class="footer-main-content">
+    
+    <div class="footer-column footer-nav">
+      <a href="contatti.html">Contatti</a>
+      <a href="chi_siamo.html">Chi siamo</a>
+      <a href="sostieni.html">Supportaci</a>
+      <a href="faqs.html">Domande frequenti</a>
+    </div>
+
+    <div class="footer-column footer-branding">
+      <img src="../immagini/navbar/logo2.png" alt="Logo" class="footer-logo">
+      <p class="copyright">© 2025 Studiomatic</p>
+      <div class="legal-links">
+        <a href="regole.html">Regole di Utilizzo</a>
+        <a href="privacy.html">Informativa Privacy</a>
+      </div>
+      <div class="footer-socials">
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+
+    <div class="footer-column footer-contact">
+      <div class="contact-item">
+        <span>Email</span>
+        <i class="fa-solid fa-envelope"></i>
+      </div>
+      <div class="contact-item">
+        <div class="school-info">
+          <strong>ISITP Manzetti</strong><br>
+          Classe 5A IT<br>
+          A.S. 2025/2026
+        </div>
+        <i class="fa-solid fa-building"></i>
+      </div>
+    </div>
+
+  </div>
+    <!-- SOCIALS -->
   <div class="socials-container">
 
 
@@ -79,11 +115,6 @@
       style="--accent-color: #9316bd;">
       <img src="../immagini/social/instagram.svg" alt="instagram">
     </a>
-
-  </div>
-  <!-- pagine allegate -->
-  <a href="privacy.html">Privacy Policy</a>
-  <a href="cookie.html">Cookie Policy</a>
 </footer>
 
 </html>
