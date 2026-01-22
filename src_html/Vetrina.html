@@ -2,180 +2,179 @@
 <html lang="it">
 
 <head>
-  <link rel="icon" href="../immagini/navbar/logo.png" type="image/svg+xml">
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vetrina - S4L</title>
+
+  <link rel="icon" href="../immagini/navbar/logo.png" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
   <script src="./js/scripts.js" defer></script>
-  <title>Vetrina</title>
+  <script src="./js/accordion.js" defer></script>
+  <script src="./js/hambouger.js" defer></script>
 </head>
 
 <body>
-<nav id="myNavbar" class="navbar">
-  <div class="nav-container">
-    <a href="index.html" class="nav-logo">
-      <img src="../immagini/navbar/logo2.png" alt="logo S4L" class="logo-img">
-      <span class="logo-text"></span>
-    </a>
-        <div class="nav-search">
-            <form class="search-form" onsubmit="return false;">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input class="input search-input" placeholder="Cerca prodotti..." type="text">
-                <button class="reset" type="reset">✕</button>
-            </form>
-        </div>
-    <div class="nav-menu">
-      <ul>
-        <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
-        <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
-        <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
-        <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
-        <li class="theme-switch-container">
-          <button id="theme-switch" aria-label="Cambia tema">
-            <img src="../immagini/navbar/sole.svg" alt="Sole" class="icon-sun">
-            <img src="../immagini/navbar/luna.svg" alt="Luna" class="icon-moon">
-          </button>
-        </li>
-      </ul>
+  <nav id="myNavbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="../immagini/navbar/logo2.png" alt="logo S4L" class="logo-img">
+      </a>
+
+      <div class="nav-search">
+        <form class="search-form" onsubmit="return false;">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input class="input search-input" placeholder="Cerca prodotti..." type="text">
+          <button class="reset" type="reset">✕</button>
+        </form>
+      </div>
+
+      <div class="nav-menu">
+        <ul>
+          <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+          <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+          <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+          <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+          <li class="theme-switch-container">
+            <button id="theme-switch" aria-label="Cambia tema">
+              <img src="../immagini/navbar/sole.svg" alt="Sole" class="icon-sun">
+              <img src="../immagini/navbar/luna.svg" alt="Luna" class="icon-moon">
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <button class="hambourger_menu" aria-label="Apri menu">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
     </div>
-    </div>
-</nav>
+  </nav>
 
+  <main>
+    <h1>Vetrina</h1>
 
-
-
-
-  <!-- CONTENUTO PAGINA -->
-  <h1>Vetrina</h1>
-<div class="view-controls" style="text-align: center; margin: 20px;">
-  <button onclick="setView('grid')" id="btn-grid" class="active">Vista Griglia (4x4)</button>
-  <button onclick="setView('list')" id="btn-list">Vista Lista (Verticale)</button>
-</div>
-
-  <div class="grid-container">
-    <div class="card">
-      <span class="badge disponibile">Disponibile</span>
-      <img src="../immagini/articolo.jpg" alt="penna" class="card-img">
-      <h3 class="card-title">penna</h3>
-      <p>categoria: cancelleria</p>
-      <p class="card-price">€ 24,99</p>
+    <div class="view-controls" style="text-align: center; margin: 20px;">
+      <button onclick="setView('grid')" id="btn-grid" class="active">Vista Griglia (4x4)</button>
+      <button onclick="setView('list')" id="btn-list">Vista Lista (Verticale)</button>
     </div>
 
-    <div class="card">
-      <span class="badge non-disponibile">Esaurito</span>
-      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
-      <h3 class="card-title">gomma</h3>
-      <p class="card-price">€ 5,00</p>
-    </div>
-
-    <div class="card">
-      <span class="badge pochi-rimasti">Pochi rimasti</span>
-      <img src="../immagini/articolo.jpg" alt="chiavetta" class="card-img">
-      <h3 class="card-title">chiavetta</h3>
-      <p class="card-price">€ 15,00</p>
-    </div>
-
-    <div class="card">
-      <span class="badge non-disponibile">Esaurito</span>
-      <img src="../immagini/articolo2.jpeg" alt="matita" class="card-img">
-      <p>categoria: cancelleria</p>
-      <h3 class="card-title">matita</h3>
-      <p class="card-price">€ 5,00</p>
-    </div>
-
-    <div class="card">
-      <span class="badge non-disponibile">Esaurito</span>
-      <img src="../immagini/articolo2.jpeg" alt="fazzoletti" class="card-img">
-      <h3 class="card-title">fazzoletti</h3>
-      <p class="card-price">€ 5,00</p>
-    </div>
-
-    <div class="card">
-      <span class="badge non-disponibile">Esaurito</span>
-      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
-      <p>categoria: cancelleria</p>
-      <h3 class="card-title">protocollo righe / quadretti</h3>
-      <p class="card-price">€ 5,00</p>
-    </div>
+    <div class="grid-container">
+      <div class="card">
+        <span class="badge disponibile">Disponibile</span>
+        <img src="../immagini/articolo.jpg" alt="penna" class="card-img">
+        <h3 class="card-title">Penna</h3>
+        <p>Categoria: Cancelleria</p>
+        <p class="card-price">€ 24,99</p>
+      </div>
 
       <div class="card">
-      <span class="badge non-disponibile">Esaurito</span>
-      <img src="../immagini/articolo2.jpeg" alt="Bianchetto" class="card-img">
-      <p>categoria: cancelleria</p>
-      <h3 class="card-title">Bianchetto</h3>
-      <p class="card-price">€ 5,00</p>
-    </div>
-     <div class="card">
-      <span class="badge non-disponibile">Esaurito</span>
-      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
-      <p>categoria: cancelleria</p>
-      <h3 class="card-title">palle antistress</h3>
-      <p class="card-price">€ 5,00</p>
-    </div>
-    
-  
-  <div id="no-results" style="display: none; text-align: center; padding: 50px; color: var(--secondary-text);">
-    <i class="fa-solid fa-magnifying-glass"
-      style="font-size: 3rem; margin-bottom: 20px; color: var(--accent-color);"></i>
-    <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
-  </div>
-  </div>
-  </div>
-  </div>
+        <span class="badge non-disponibile">Esaurito</span>
+        <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+        <h3 class="card-title">Gomma</h3>
+        <p>Categoria: Cancelleria</p>
+        <p class="card-price">€ 5,00</p>
+      </div>
 
-</body>
-<footer>
-  <div class="footer-main-content">
-    
-    <div class="footer-column footer-nav">
-      <a href="contatti.html">Contatti</a>
-      <a href="chi_siamo.html">Chi siamo</a>
-      <a href="sostieni.html">Supportaci</a>
-      <a href="faqs.html">Domande frequenti</a>
-    </div>
+      <div class="card">
+        <span class="badge pochi-rimasti">Pochi rimasti</span>
+        <img src="../immagini/articolo.jpg" alt="chiavetta" class="card-img">
+        <h3 class="card-title">Chiavetta USB</h3>
+        <p>Categoria: Elettronica</p>
+        <p class="card-price">€ 15,00</p>
+      </div>
 
-    <div class="footer-column footer-branding">
-      <img src="../immagini/navbar/logo2.png" alt="Logo" class="footer-logo">
-      <p class="copyright">© 2025 Studiomatic</p>
-      <div class="legal-links">
-        <a href="regole.html">Regole di Utilizzo</a>
-        <a href="privacy.html">Informativa Privacy</a>
+      <div class="card">
+        <span class="badge non-disponibile">Esaurito</span>
+        <img src="../immagini/articolo2.jpeg" alt="matita" class="card-img">
+        <h3 class="card-title">Matita</h3>
+        <p>Categoria: Cancelleria</p>
+        <p class="card-price">€ 5,00</p>
+      </div>
+
+      <div class="card">
+        <span class="badge non-disponibile">Esaurito</span>
+        <img src="../immagini/articolo2.jpeg" alt="fazzoletti" class="card-img">
+        <h3 class="card-title">Fazzoletti</h3>
+        <p>Categoria: Igiene</p>
+        <p class="card-price">€ 5,00</p>
+      </div>
+
+      <div class="card">
+        <span class="badge non-disponibile">Esaurito</span>
+        <img src="../immagini/articolo2.jpeg" alt="protocollo" class="card-img">
+        <h3 class="card-title">Protocollo Righe / Quadretti</h3>
+        <p>Categoria: Cancelleria</p>
+        <p class="card-price">€ 5,00</p>
+      </div>
+
+      <div class="card">
+        <span class="badge non-disponibile">Esaurito</span>
+        <img src="../immagini/articolo2.jpeg" alt="Bianchetto" class="card-img">
+        <h3 class="card-title">Bianchetto</h3>
+        <p>Categoria: Cancelleria</p>
+        <p class="card-price">€ 5,00</p>
+      </div>
+
+      <div class="card">
+        <span class="badge non-disponibile">Esaurito</span>
+        <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+        <h3 class="card-title">Palle Antistress</h3>
+        <p>Categoria: Gadget</p>
+        <p class="card-price">€ 5,00</p>
+      </div>
+      <div class="card">
+        <span class="badge non-disponibile">Esaurito</span>
+        <img src="../immagini/articolo2.jpeg" alt="pennarello" class="card-img">
+        <h3 class="card-title">pennarello</h3>
+        <p>Categoria: Gadget</p>
+        <p class="card-price">€ 5,00</p>
+      </div>
+
+      <div id="no-results" style="display: none; text-align: center; padding: 50px; color: var(--secondary-text);">
+        <i class="fa-solid fa-magnifying-glass"
+          style="font-size: 3rem; margin-bottom: 20px; color: var(--accent-color);"></i>
+        <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
       </div>
     </div>
+  </main>
 
-    <div class="footer-column footer-contact">
-      <div class="contact-item">
-        <span>Email</span>
-        <i class="fa-solid fa-envelope"></i>
+  <footer>
+    <div class="footer-main-content">
+      <div class="footer-column footer-nav">
+        <a href="contatti.html">Contatti</a>
+        <a href="chi_siamo.html">Chi siamo</a>
+        <a href="sostieni.html">Supportaci</a>
+        <a href="faqs.html">Domande frequenti</a>
       </div>
-      <div class="contact-item">
-        <div class="school-info">
-          <strong>ISITP Manzetti</strong><br>
-          Classe 5A IT<br>
-          A.S. 2025/2026
+
+      <div class="footer-column footer-branding">
+        <a href="index.html">
+          <img src="../immagini/navbar/logo2.png" alt="Logo" class="footer-logo">
+        </a>
+        <p class="copyright">© 2026 Studiomatic</p>
+        <div class="legal-links">
+          <a href="regole.html">Regole di Utilizzo</a>
+          <a href="privacy.html">Informativa Privacy</a>
         </div>
-        <i class="fa-solid fa-building"></i>
+      </div>
+
+      <div class="footer-column footer-contact">
+        <div class="contact-item">
+          <span>Email: info@s4l.it</span>
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="contact-item">
+          <div class="school-info">
+            <strong>ISITP Manzetti</strong><br>
+            Classe 5A IT<br>
+            A.S. 2025/2026
+          </div>
+          <i class="fa-solid fa-building"></i>
+        </div>
       </div>
     </div>
-
-  </div>
-    <!-- SOCIALS -->
-  <div class="socials-container">
-
-
-    <a data-social="PayPal" href="https://www.paypal.com/" style="--accent-color: #1e1ef6;">
-      <img src="../immagini/social/paypal.svg" alt="PayPal">
-    </a>
-
-    <a data-social="TikTok" href="https://www.tiktok.com/" style="--accent-color: #d62492;">
-      <img src="../immagini/social/TikTok.svg" alt="TikTok">
-    </a>
-
-    <a data-social="Instagram" href="https://www.instagram.com/s4l_studiomatic?igsh=M3lrN3Nkb3Zibmk1"
-      style="--accent-color: #9316bd;">
-      <img src="../immagini/social/instagram.svg" alt="instagram">
-    </a>
-</footer>
-
-
+  </footer>
+</body>
 
 </html>
