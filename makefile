@@ -2,6 +2,6 @@
 export PATH := $(HOME)/.cargo/bin:$(PATH)
 
 changelog:
-	git-cliff -o docs/CHANGELOG.md
+	git-cliff -o CHANGELOG.md
 
 .PHONY: changelog
