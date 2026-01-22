@@ -2,83 +2,217 @@
 <html lang="it">
 
 <head>
+  <link rel="icon" href="../immagini/navbar/logo.png" type="image/svg+xml">
   <meta charset="UTF-8">
   <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/vetrina.css">
   <script src="./js/scripts.js" defer></script>
   <title>Vetrina</title>
 </head>
 
 <body>
+<nav id="myNavbar" class="navbar">
+    <div class="nav-container">
+        <a href="index.html" class="nav-logo">
+            <img src="../immagini/navbar/logo2.png" alt="logo S4L">
+            <span class="logo-text"></span>
+        </a>
 
-  <!-- NAVBAR + SWITCH TEMA -->
-  <div class="topnav">
+        <div class="nav-search">
+            <form class="search-form" onsubmit="return false;">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input class="input search-input" placeholder="Cerca prodotti..." type="text">
+                <button class="reset" type="reset">✕</button>
+            </form>
+        </div>
 
+        <div class="nav-menu">
+            <ul>
+                <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+                <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+                <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+                <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+            </ul>
+        </div>
+
+        <button class="hambourger_menu" aria-label="Apri menu">
+            <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+    </div>
+      <div id="nav-trigger"></div>
+    <div class="top-actions">
+    <!-- Bottone cambio tema -->
     <button id="theme-switch">
       <img src="../immagini/navbar/sole.svg" alt="Tema chiaro" class="icon-sun">
       <img src="../immagini/navbar/luna.svg" alt="Tema scuro" class="icon-moon">
     </button>
-
-    <nav>
-      <ul>
-        <li>
-          <a href="School4lLife.html">
-            <img src="./../immagini/navbar/logo.png" alt="logo S4L">
-          </a>
-        </li>
-
-        <li>
-          <a href="Vetrina.html" class="nav-link-btn">
-            <img src="../immagini/navbar/Carello_spesa.svg" alt="Carrello" class="btn-icon">
-            <span>Vetrina</span>
-          </a>
-        </li>
-
-        <li>
-          <a href="./sostieni.html" class="nav-link-btn">
-            <img src="../immagini/navbar/donazioni.svg" alt="Donazioni" class="btn-icon">
-            <span>Sostieni</span>
-          </a>
-        </li>
-
-        <li>
-          <a href="chi_siamo.html" class="nav-link-btn">
-            <img src="../immagini/navbar/omino.png" alt="Chi siamo" class="btn-icon">
-            <span>Chi Siamo</span>
-          </a>
-        </li>
-
-        <li>
-          <a href="faqs.html" class="nav-link-btn">
-            <img src="../immagini/navbar/faqs.svg" alt="FAQS" class="btn-icon">
-            <span>FAQS</span>
-          </a>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- SEARCHBAR -->
-    <input type="text" placeholder="Search..">
-
   </div>
+
+</nav>
+
 
   <!-- CONTENUTO PAGINA -->
   <h1>Vetrina</h1>
+<div class="view-controls" style="text-align: center; margin: 20px;">
+  <button onclick="setView('grid')" id="btn-grid" class="active">Vista Griglia (4x4)</button>
+  <button onclick="setView('list')" id="btn-list">Vista Lista (Verticale)</button>
+</div>
 
   <div class="grid-container">
     <div class="card">
-      <img src="../immagini/articolo.jpg" alt="Nome articolo" class="card-img">
-      <h3 class="card-title">Nome articolo</h3>
+      <span class="badge disponibile">Disponibile</span>
+      <img src="../immagini/articolo.jpg" alt="penna" class="card-img">
+      <h3 class="card-title">penna</h3>
+      <p>categoria: cancelleria</p>
       <p class="card-price">€ 24,99</p>
     </div>
 
     <div class="card">
-      <img src="../immagini/articolo.jpg" alt="Nome articolo" class="card-img">
-      <h3 class="card-title">Nome olly</h3>
-      <p class="card-price">€ lim per f(x) x → infinito</p>
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <h3 class="card-title">gomma</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+    <div class="card">
+      <span class="badge pochi-rimasti">Pochi rimasti</span>
+      <img src="../immagini/articolo.jpg" alt="chiavetta" class="card-img">
+      <h3 class="card-title">chiavetta</h3>
+      <p class="card-price">€ 15,00</p>
+    </div>
+
+    <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="matita" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">matita</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+    <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="fazzoletti" class="card-img">
+      <h3 class="card-title">fazzoletti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+    <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+      <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
+    </div>
+
+     <div class="card">
+      <span class="badge non-disponibile">Esaurito</span>
+      <img src="../immagini/articolo2.jpeg" alt="gomma" class="card-img">
+      <p>categoria: cancelleria</p>
+      <h3 class="card-title">protocollo righr / quadretti</h3>
+      <p class="card-price">€ 5,00</p>
     </div>
   </div>
 
+  
+
+    
+  
+  <div id="no-results" style="display: none; text-align: center; padding: 50px; color: var(--secondary-text);">
+    <i class="fa-solid fa-magnifying-glass"
+      style="font-size: 3rem; margin-bottom: 20px; color: var(--accent-color);"></i>
+    <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
+  </div>
+  </div>
+  </div>
+  </div>
+
 </body>
+<footer>
+  <!-- SOCIALS -->
+  <div class="socials-container">
+
+
+    <a data-social="PayPal" href="https://www.paypal.com/" style="--accent-color: #1e1ef6;">
+      <img src="../immagini/social/paypal.svg" alt="PayPal">
+    </a>
+
+    <a data-social="TikTok" href="https://www.tiktok.com/" style="--accent-color: #d62492;">
+      <img src="../immagini/social/TikTok.svg" alt="TikTok">
+    </a>
+
+    <a data-social="Instagram" href="https://www.instagram.com/s4l_studiomatic?igsh=M3lrN3Nkb3Zibmk1"
+      style="--accent-color: #9316bd;">
+      <img src="../immagini/social/instagram.svg" alt="instagram">
+    </a>
+
+  </div>
+  <!-- pagine allegate -->
+  <a href="privacy.html">Privacy Policy</a>
+  <a href="cookie.html">Cookie Policy</a>
+</footer>
+
+
 
 </html>
