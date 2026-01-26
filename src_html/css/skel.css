@@ -1,0 +1,59 @@
+/* --- CONFIGURAZIONE TEMI --- */
+:root {
+  --base-color: #ffffff;
+  --base-variant: #f4f5f7;
+  --text-color: #111528;
+  --secondary-text: #4a4d5e;
+  --primary-color: #3a435d;
+  --accent-color: #0071ff;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --card-bg: #ffffff;
+  --card-border: #e0e0e0;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  --glow: rgba(0, 113, 255, 0.2);
+}
+
+body.darkmode {
+  --base-color: #0f0f0f;
+  --base-variant: #1a1a1a;
+  --text-color: #e0e0e0;
+  --secondary-text: #b0b0b0;
+  --glass-bg: rgba(15, 15, 15, 0.8);
+  --glass-border: rgba(0, 113, 255, 0.3);
+  --card-bg: #1e1e1e;
+  --card-border: #333333;
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* --- RESET & BASI --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { 
+  font-family: 'Poppins', sans-serif; 
+  background-color: var(--base-color); 
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+/* --- NAVBAR FLOATING --- */
+.navbar {
+  position: fixed;
+  top: 20px; left: 50%;
+  transform: translateX(-50%);
+  width: 90%; max-width: 1200px;
+  height: 70px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  z-index: 1000;
+  display: flex; align-items: center; padding: 0 25px;
+  transition: all 0.4s ease;
+}
+
+.navbar.hidden { transform: translate(-50%, -150%); opacity: 0; }
+
+/* Icone Tema */
+.icon-sun, .icon-moon { width: 22px; cursor: pointer; }
+.darkmode .icon-moon { display: none; }
+body:not(.darkmode) .icon-sun { display: none; }
