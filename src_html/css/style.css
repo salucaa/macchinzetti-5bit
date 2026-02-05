@@ -254,21 +254,6 @@ button {
    SWITCH TEMA
    ============================ */
 
-#theme-switch {
-  height: 50px;
-  width: 50px;
-  padding: 0;
-  border-radius: 50%;
-  background-color: var(--base-variant);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  cursor: pointer;
-  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
-}
 
 #theme-switch svg {
   fill: var(--primary-color);
@@ -888,16 +873,6 @@ input:not(:placeholder-shown) ~ .reset {
   --height-of-input: 40px;
 }
 
-/* il bottone tema non è più fixed */
-#theme-switch {
-  position: static;
-}
-.toggle-icon {
-  margin-left: 8px;
-  font-weight: bold;
-  transition: transform 0.3s ease;
-  user-select: none;
-}
 
 .toggle-icon.open {
   transform: rotate(45deg); /* il + diventa × */
@@ -1503,22 +1478,7 @@ footer {
     justify-content: space-between;
 }
 
-/* Stile del bottone switch */
-#theme-switch {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
 
-#theme-switch img {
-    width: 24px;
-    height: 24px;
-    transition: transform 0.3s ease;
-}
 
 /* Logica per mostrare/nascondere le icone in base al tema */
 /* Esempio: quando il body ha la classe .dark-mode */
@@ -1942,77 +1902,6 @@ body:not(.dark-mode) .icon-moon {
     opacity: 0.3;
 }
 
-/* Stile Infografica (Frecce e Nodi) */
-.infographic-section {
-    display: flex;
-    align-items: center;
-    gap: 60px;
-}
-
-.main-node {
-    width: 220px;
-    height: 220px;
-    background: var(--card-bg);
-    border: 2px solid var(--card-border);
-    border-radius: 50%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    position: relative;
-}
-
-.node-dots { display: flex; gap: 5px; margin-top: 10px; }
-.dot { width: 8px; height: 8px; border-radius: 2px; }
-
-/* Frecce dinamiche con pseudo-elementi */
-.infographic-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    position: relative;
-}
-
-/* Linea di connessione orizzontale */
-.infographic-item::before {
-    content: "";
-    position: absolute;
-    right: 100%;
-    width: 40px;
-    height: 2px;
-    background: var(--card-border);
-    z-index: 0;
-}
-
-.info-content-box {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    padding: 15px 25px;
-    border-radius: 0 10px 10px 0;
-    width: 350px;
-    margin-left: -5px;
-    clip-path: polygon(15px 0%, 100% 0%, 95% 50%, 100% 100%, 15px 100%, 0% 50%);
-}
-
-/* Colori icone come da screenshot */
-.item-web .info-icon-wrapper { background: #5c78d3; }
-.item-mkt .info-icon-wrapper { background: #4dbbc4; }
-.item-eco .info-icon-wrapper { background: #9b59b6; }
-.item-dfis .info-icon-wrapper { background: #e91e63; }
-.item-ddig .info-icon-wrapper { background: #ff9800; }
-
-.info-icon-wrapper {
-    width: 55px;
-    height: 55px;
-    border-radius: 50%;
-    display: grid;
-    place-items: center;
-    color: white;
-    font-size: 1.2rem;
-    z-index: 2;
-    border: 4px solid var(--base-color);
-}
 
 /* ============================
    MODALITÀ LISTA (VERTICALE)
@@ -2065,4 +1954,784 @@ body:not(.dark-mode) .icon-moon {
     margin-bottom: 10px;
     width: 100%;
   }
+}
+
+
+/* 
+*
+*
+ */
+ footer {
+  background-color: #ffffff; /* O il colore scuro se preferisci */
+  padding: 40px 20px;
+  border-top: 1px solid #eee;
+  font-family: sans-serif;
+  color: #001f3f; /* Blu scuro come da immagine */
+}
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 20px;
+}
+
+/* Colonna Sinistra */
+.footer-links a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+/* Colonna Centrale */
+.footer-center {
+  text-align: center;
+}
+
+.footer-logo img {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.copyright {
+  margin: 5px 0;
+  font-weight: bold;
+}
+
+.legal-links a {
+  font-size: 0.9em;
+  margin: 0 10px;
+  text-decoration: none;
+  color: #555;
+}
+
+.social-icons {
+  margin-top: 20px;
+}
+
+.social-icons i {
+  font-size: 24px;
+  margin: 0 10px;
+  color: #5851db; /* Colore esempio per Instagram */
+}
+
+/* Colonna Destra */
+.footer-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end; /* Allinea a destra come l'immagine */
+  text-align: right;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  gap: 10px;
+}
+
+.school-details {
+  font-size: 0.85em;
+  line-height: 1.4;
+}
+/* ============================
+   FOOTER MODERN 3-COLUMNS
+   ============================ */
+footer {
+  background-color: var(--card-bg); /* Sincronizzato con il tuo tema */
+  padding: 60px 20px 30px;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-color);
+  display: flex; /* Sovrascrive il display: column precedente */
+  flex-direction: column;
+  gap: 40px;
+}
+
+.footer-main-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+/* Colonna Sinistra (Link Navigazione) */
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.3s;
+  margin: 0; /* Reset del margine precedente */
+}
+
+.footer-nav a:hover {
+  color: var(--accent-color);
+}
+
+/* Colonna Centrale (Logo e Legali) */
+.footer-branding {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-branding .footer-logo {
+  height: 60px;
+  width: auto;
+}
+
+.copyright {
+  font-weight: bold;
+  margin: 0;
+}
+
+.legal-links {
+  display: flex;
+  gap: 20px;
+}
+
+.legal-links a {
+  font-size: 0.85rem;
+  color: var(--secondary-text);
+}
+
+/* Social nel footer (Semplificati come da immagine) */
+.footer-socials {
+  display: flex;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.footer-socials a {
+  font-size: 1.5rem;
+  color: var(--accent-color);
+  transition: transform 0.3s;
+}
+
+.footer-socials a:hover {
+  transform: translateY(-3px);
+}
+
+/* Colonna Destra (Contatti e Scuola) */
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  text-align: right;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-item i {
+  color: var(--text-color);
+  font-size: 1.2rem;
+}
+
+.school-info {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--secondary-text);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-main-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+  
+  .footer-nav, .footer-contact {
+    align-items: center;
+    text-align: center;
+  }
+}
+/* Rimuovi o modifica il vecchio stile di #theme-switch */
+#theme-switch {
+  position: relative; /* Non più fixed */
+  top: auto;
+  right: auto;
+  background: var(--base-variant);
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: 0.3s;
+  margin-left: 15px; /* Distanza dagli altri link */
+}
+
+/* Effetto hover per il bottone tema */
+#theme-switch:hover {
+  background: var(--accent-color);
+  transform: scale(1.1);
+}
+
+/* Icone del tema nella nav */
+#theme-switch img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Assicuriamoci che la lista della nav allinei tutto verticalmente */
+.nav-menu ul {
+  display: flex;
+  align-items: center; /* Centra verticalmente link e bottone */
+  gap: 10px;
+  list-style: none;
+}
+/* --- Aggiunte per i nuovi reparti --- */
+
+/* Direzione: Posizionata in alto */
+.item-dir::before {
+    border-top: 2px solid var(--accent-color);
+    border-top-left-radius: 40px;
+    top: 50%;
+    height: 180px; /* Più alta per raggiungere il top */
+}
+.item-dir .info-icon-wrapper { background: #f1c40f; } /* Giallo Oro */
+
+/* Logistica: Posizionata tra Economia e Design Fisico */
+.item-log::before {
+    border-bottom: 2px solid var(--accent-color);
+    border-bottom-left-radius: 40px;
+    bottom: 50%;
+    height: 30px; 
+}
+.item-log .info-icon-wrapper { background: #e67e22; } /* Arancione scuro */
+
+/* --- Correzione e Pulizia --- */
+
+/* Rimuovi la ripetizione del media query e semplifica */
+@media (max-width: 768px) {
+    .infographic-section {
+        flex-direction: column;
+        gap: 40px;
+        padding: 20px;
+    }
+    .infographic-item::before {
+        display: none; /* Nasconde le linee su mobile per chiarezza */
+    }
+    .main-node-wrapper {
+        flex: none;
+    }
+    .info-content-box {
+        max-width: 100%;
+        clip-path: none; /* Rimuove la freccia per leggibilità su piccoli schermi */
+        border-radius: 15px;
+    }
+}
+/* Colori e altezze per i nuovi elementi */
+.item-dir .info-icon-wrapper { background: #f1c40f; }
+.item-log .info-icon-wrapper { background: #e67e22; }
+
+/* Linea Direzione (Molto in alto) */
+.item-dir::before {
+    border-top: 2px solid var(--accent-color);
+    border-top-left-radius: 40px;
+    top: 50%;
+    height: 180px; 
+}
+
+/* Linea Logistica (In basso) */
+.item-log::before {
+    border-bottom: 2px solid var(--accent-color);
+    border-bottom-left-radius: 40px;
+    bottom: 50%;
+    height: 60px;
+}
+
+/* Linea Design (Molto in basso) */
+.item-ddig::before {
+    border-bottom: 2px solid var(--accent-color);
+    border-bottom-left-radius: 40px;
+    bottom: 50%;
+    height: 120px;
+}
+/* Rimuovi sfondo grigio e centra tutto */
+.infographic-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 250px 1fr; /* Sinistra, Centro (S4L), Destra */
+    grid-template-rows: auto auto auto;
+    gap: 40px;
+    align-items: center;
+    justify-items: center;
+    background-color: transparent; /* Rimosso il grigio */
+    padding: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Posizionamento Grid */
+.item-dir    { grid-column: 2; grid-row: 1; }
+.item-web    { grid-column: 1; grid-row: 2; justify-self: end; }
+.main-node-center { grid-column: 2; grid-row: 2; }
+.item-mkt    { grid-column: 3; grid-row: 2; justify-self: start; }
+.item-eco    { grid-column: 1; grid-row: 3; justify-self: end; }
+.item-log    { grid-column: 3; grid-row: 3; justify-self: start; }
+.item-design { grid-column: 2; grid-row: 4; margin-top: 20px; }
+
+/* Stile degli elementi */
+.grid-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Specchia i box a sinistra per far puntare l'icona verso il centro */
+.item-web, .item-eco {
+    flex-direction: row; 
+}
+
+.info-content-box {
+    background: var(--card-bg, #fff);
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-width: 250px;
+}
+
+.main-node {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid var(--accent-color, #0071ff);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 0 40px rgba(0,0,0,0.1);
+}
+/* --- CONFIGURAZIONE NEON --- */
+:root {
+    --neon-blue: #00d2ff;
+    --neon-yellow: #f1c40f;
+    --neon-purple: #9b59b6;
+    --neon-orange: #e67e22;
+    --neon-pink: #e91e63;
+}
+
+/* Container Trasparente */
+.infographic-grid-container {
+    background: transparent !important;
+    padding: 100px 50px;
+}
+
+/* Stile Icone (Loghi) */
+.info-icon-wrapper {
+    width: 65px;
+    height: 65px;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* --- EFFETTO HOVER NEON --- */
+.grid-item:hover .info-icon-wrapper {
+    transform: scale(1.2);
+    box-shadow: 0 0 15px currentColor, 0 0 30px currentColor;
+    border-color: white;
+}
+
+.grid-item:hover .info-content-box {
+    border-color: currentColor;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05); /* Effetto vetro */
+}
+
+/* Colori Neon Specifici */
+.item-dir { color: var(--neon-yellow); }
+.item-web { color: var(--neon-blue); }
+.item-mkt { color: var(--neon-blue); }
+.item-eco { color: var(--neon-purple); }
+.item-log { color: var(--neon-orange); }
+.item-design { color: var(--neon-pink); }
+
+/* --- FRECCE DI COLLEGAMENTO --- */
+.connector-line {
+    width: 40px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.3;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Punta della freccia */
+.connector-line::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    top: -4px;
+}
+
+/* Orientamento frecce */
+.item-web .connector-line::after, .item-eco .connector-line::after {
+    right: 0; transform: rotate(45deg); /* Punta verso il centro (destra) */
+}
+.item-mkt .connector-line::after, .item-log .connector-line::after {
+    left: 0; transform: rotate(-135deg); /* Punta verso il centro (sinistra) */
+}
+
+.grid-item:hover .connector-line {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+}
+
+/* --- LOGHI VERSO L'ESTERNO --- */
+/* A sinistra, mettiamo l'icona a destra del testo (già fatto nel tuo HTML) */
+/* A destra, mettiamo l'icona a sinistra del testo */
+.item-mkt, .item-log {
+    flex-direction: row; 
+}
+.item-web, .item-eco {
+    flex-direction: row; 
+}
+
+/* Direzione e Design (Verticali) */
+.item-dir { flex-direction: column-reverse; }
+.item-design { flex-direction: column; }
+/* --- ANIMAZIONE DI ENTRATA --- */
+@keyframes neonPulse {
+    0% { box-shadow: 0 0 5px currentColor; }
+    50% { box-shadow: 0 0 20px currentColor; }
+    100% { box-shadow: 0 0 5px currentColor; }
+}
+
+/* --- CONNETTORI (FRECCE) --- */
+.connector-line {
+    width: 60px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.2;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+/* Punta della freccia */
+.connector-line::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    top: -5px;
+}
+
+/* Direzione delle punte verso il centro */
+.item-web .connector-line::after, .item-eco .connector-line::after {
+    right: 0; transform: rotate(45deg);
+}
+.item-mkt .connector-line::after, .item-log .connector-line::after {
+    left: 0; transform: rotate(-135deg);
+}
+
+/* Frecce Verticali (Alto/Basso) */
+.connector-line.vertical {
+    width: 2px;
+    height: 40px;
+}
+.item-dir .connector-line::after { bottom: 0; left: -5px; transform: rotate(135deg); }
+.item-design .connector-line::after { top: 0; left: -5px; transform: rotate(-45deg); }
+
+/* --- EFFETTO HOVER --- */
+.grid-item:hover {
+    cursor: pointer;
+}
+
+.grid-item:hover .info-icon-wrapper {
+    transform: scale(1.15);
+    background: white; /* L'icona diventa bianca per far risaltare il neon */
+    color: inherit;
+    animation: neonPulse 1.5s infinite;
+}
+
+.grid-item:hover .connector-line {
+    opacity: 1;
+    width: 80px; /* La linea si allunga verso il centro */
+}
+
+/* Glassmorphism sui box */
+.info-content-box {
+    backdrop-filter: blur(5px);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+:root {
+    --neon-yellow: #f1c40f;
+    --neon-blue: #00d2ff;
+    --neon-purple: #9b59b6;
+    --neon-orange: #e67e22;
+    --neon-pink: #e91e63;
+}
+
+/* Container principale trasparente */
+.infographic-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 250px 1fr;
+    gap: 40px;
+    background: transparent !important;
+    padding: 80px 20px;
+    align-items: center;
+}
+
+/* Stile base Icone (Loghi) */
+.info-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--card-bg, #fff);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+}
+
+/* --- EFFETTI NEON HOVER --- */
+.grid-item:hover .info-icon-wrapper {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+    color: white !important;
+    background: currentColor;
+}
+
+.grid-item:hover .info-content-box {
+    border-color: currentColor;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+/* Colori assegnati ai reparti */
+.item-dir { color: var(--neon-yellow); grid-column: 2; grid-row: 1; }
+.item-web { color: var(--neon-blue); grid-column: 1; grid-row: 2; justify-self: end; }
+.item-mkt { color: var(--neon-blue); grid-column: 3; grid-row: 2; justify-self: start; }
+.item-eco { color: var(--neon-purple); grid-column: 1; grid-row: 3; justify-self: end; }
+.item-log { color: var(--neon-orange); grid-column: 3; grid-row: 3; justify-self: start; }
+.item-design { color: var(--neon-pink); grid-column: 2; grid-row: 4; }
+
+/* --- FRECCE / LINEE DI COLLEGAMENTO --- */
+.connector-line {
+    width: 50px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.2;
+    transition: 0.3s;
+    position: relative;
+}
+
+.connector-line::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    top: -4px;
+}
+
+/* Puntano verso il centro */
+.item-web .connector-line::after, .item-eco .connector-line::after { right: 0; transform: rotate(45deg); }
+.item-mkt .connector-line::after, .item-log .connector-line::after { left: 0; transform: rotate(-135deg); }
+
+.grid-item:hover .connector-line {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+}
+
+/* Nodo Centrale S4L */
+.main-node {
+    width: 200px;
+    height: 200px;
+    border: 4px solid var(--neon-blue);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: white;
+}
+
+
+
+
+/* ============================
+   STRUTTURA PER FOOTER ATTACCATO AL FONDO
+   ============================ */
+
+/* 1. Necessario per calcolare l'altezza */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* 2. Trasforma il body in un contenitore flex verticale */
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 3. Spinge il footer verso il basso */
+main {
+  flex: 1 0 auto;
+}
+
+/* ============================
+   FOOTER (STILE AGGIORNATO)
+   ============================ */
+footer {
+  flex-shrink: 0; /* Impedisce al footer di rimpicciolirsi */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+  text-align: center;
+  padding: 40px;
+  margin-top: 50px;
+  border-top: 1px solid var(--card-border);
+  background-color: var(--card-bg); /* Assicura che copra il fondo */
+}
+
+/* Centra i social all'interno del footer */
+.socials-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+footer a {
+  color: var(--secondary-text);
+  text-decoration: none;
+  margin: 0 10px;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: var(--accent-color);
+}
+
+
+
+ /* --- HAMBURGER MENU --- */
+
+/* Nascondi il pulsante su desktop */
+.hambourger_menu {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+@media (max-width: 768px) {
+    /* Mostra il pulsante hamburger */
+    .hambourger_menu {
+        display: block;
+    }
+
+    /* Trasforma il menu in un pannello a comparsa */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%; /* Inizia fuori dallo schermo */
+        width: 70%;
+        height: 100vh;
+        background: var(--card-bg);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: 0.3s ease-in-out;
+        z-index: 1000;
+        padding-top: 80px; /* Spazio per la navbar */
+    }
+
+    /* Quando il menu è attivo, scorre dentro lo schermo */
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .nav-menu ul li {
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Overlay opzionale per oscurare lo sfondo quando il menu è aperto */
+    .nav-overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 999;
+    }
+    
+    .nav-overlay.active {
+        display: block;
+    }
+}
+.slider {
+  overflow: hidden;
+  width: 100%;
+}
+
+.slide-track {
+  display: flex;
+  width: calc(250px * 20); /* Regola in base al numero di slide */
+  animation: scroll 40s linear infinite;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(calc(-250px * 10)); } /* Metà delle slide totali */
 }

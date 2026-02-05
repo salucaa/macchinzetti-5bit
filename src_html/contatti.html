@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contatti - S4L</title>
+  
+  <link rel="icon" href="../immagini/navbar/logo.png" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <script src="./js/scripts.js" defer></script>
+  <script src="./js/hambouger.js" defer></script>
+</head>
+
+<body>
+  <nav id="myNavbar" class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo">
+        <img src="../immagini/navbar/logo2.png" alt="logo S4L" class="logo-img">
+      </a>
+
+      <div class="nav-menu">
+        <ul>
+          <li><a href="Vetrina.html" class="nav-link"><i class="fa-solid fa-store"></i>Vetrina</a></li>
+          <li><a href="sostieni.html" class="nav-link"><i class="fa-solid fa-heart"></i>Sostieni</a></li>
+          <li><a href="chi_siamo.html" class="nav-link"><i class="fa-solid fa-users"></i>Chi Siamo</a></li>
+          <li><a href="faqs.html" class="nav-link"><i class="fa-solid fa-circle-question"></i>FAQS</a></li>
+          <li class="theme-switch-container">
+            <button id="theme-switch" aria-label="Cambia tema">
+              <img src="../immagini/navbar/sole.svg" alt="Sole" class="icon-sun">
+              <img src="../immagini/navbar/luna.svg" alt="Luna" class="icon-moon">
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <button class="hambourger_menu" aria-label="Apri menu">
+        <i class="fa-solid fa-bars-staggered"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main class="contact-section">
+    <h1>Contattaci</h1>
+    <p>Hai domande, suggerimenti o problemi tecnici? Siamo qui per aiutarti!</p>
+
+    <div class="contact-grid">
+      <a href="tel:+390165000000" class="contact-card">
+        <i class="fa-solid fa-phone"></i>
+        <h3>Telefono</h3>
+        <p>+39 0165 000 000</p>
+      </a>
+
+      <a href="mailto:info@school4life.it" class="contact-card">
+        <i class="fa-solid fa-envelope"></i>
+        <h3>Email</h3>
+        <p>info@school4life.it</p>
+      </a>
+
+      <a href="https://www.instagram.com/s4l_studiomatic" target="_blank" class="contact-card">
+        <i class="fa-brands fa-instagram"></i>
+        <h3>Instagram</h3>
+        <p>@s4l_studiomatic</p>
+      </a>
+    </div>
+
+    <div class="form-container">
+      <h3>Inviaci un messaggio</h3>
+      <form action="../code/contact_handler.php" method="POST">
+        <div class="form-group">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Il tuo nome" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="esempio@email.com" required>
+        </div>
+        <div class="form-group">
+          <label for="messaggio">Messaggio</label>
+          <textarea id="messaggio" name="messaggio" rows="5" placeholder="Come possiamo aiutarti?" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Invia Messaggio</button>
+      </form>
+    </div>
+  </main>
+
+ <footer>
+    <div class="footer-main-content">
+      <div class="footer-column footer-nav">
+        <a href="contatti.html">Contatti</a>
+        <a href="chi_siamo.html">Chi siamo</a>
+        <a href="sostieni.html">Supportaci</a>
+        <a href="faqs.html">Domande frequenti</a>
+      </div>
+
+      <div class="footer-column footer-branding">
+        <a href="index.html">
+          <img src="../immagini/navbar/logo2.png" alt="Logo" class="footer-logo">
+        </a>
+        <p class="copyright">© 2026 Studiomatic</p>
+        <div class="legal-links">
+          <a href="regole.html">Regole di Utilizzo</a>
+          <a href="privacy.html">Informativa Privacy</a>
+        </div>
+      </div>
+
+      <div class="footer-column footer-contact">
+        <div class="contact-item">
+          <span>Email: info@s4l.it</span>
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="contact-item">
+          <div class="school-info">
+            <strong>ISITP Manzetti</strong><br>
+            Classe 5A IT<br>
+            A.S. 2025/2026
+          </div>
+          <i class="fa-solid fa-building"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>

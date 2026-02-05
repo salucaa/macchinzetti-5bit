@@ -1,15 +1,34 @@
-function hamburger() {
-  const navbar = document.getElementById("myNavbar");
-  const icon = document.querySelector(".hambourger_menu i");
+document.addEventListener('DOMContentLoaded', () => {
+    const hamburger = document.querySelector('.hambourger_menu');
+    const navMenu = document.querySelector('.nav-menu');
+    const body = document.body;
 
-  if (!navbar || !icon) return;
+    // Toggle menu al click
+    hamburger.addEventListener('click', () => {
+        const isActive = navMenu.classList.toggle('active');
+        
+        // Blocca lo scroll del body quando il menu è aperto
+        body.style.overflow = isActive ? 'hidden' : '';
 
-  const open = navbar.classList.toggle("responsive");
+        // Cambia l'icona da barre a X
+        const icon = hamburger.querySelector('i');
+        if (isActive) {
+            icon.classList.remove('fa-bars-staggered');
+            icon.classList.add('fa-xmark');
+            hamburger.style.transform = 'rotate(90deg)';
+        } else {
+            icon.classList.remove('fa-xmark');
+            icon.classList.add('fa-bars-staggered');
+            hamburger.style.transform = 'rotate(0deg)';
+        }
+    });
 
-  icon.classList.toggle("fa-bars", !open);
-  icon.classList.toggle("fa-xmark", open);
-}
-document.addEventListener("DOMContentLoaded", () => {
-  const btn = document.querySelector(".hambourger_menu");
-  if (btn) btn.addEventListener("click", hamburger);
+    // Chiudi il menu cliccando su un link (utile per navigazione interna)
+    const navLinks = document.querySelectorAll('.nav-link');
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            navMenu.classList.remove('active');
+            body.style.overflow = '';
+        });
+    });
 });

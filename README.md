@@ -54,7 +54,7 @@ Ci siamo suddivisi in **6 reparti diversi**, ognuno con specifiche responsabilit
 ### Web Development 👨‍💻​
 Progetta, sviluppa e mantiene il sito web e le applicazioni digitali.  
 
-- Jorge Alejandro Ramos Ramos  
+- Jorge alejandro Ramos  
 - Andrea Luca  
 - Samuele Viviano  
 
