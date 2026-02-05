@@ -1,78 +1,72 @@
+import { useState } from 'react'
 import Articolo from '../../immagini/articolo.jpg'
 import Articolo2 from '../../immagini/articolo2.jpeg'
-import PaypalIcon from '../../immagini/social/paypal.svg'
-import TikTokIcon from '../../immagini/social/TikTok.svg'
-import InstagramIcon from '../../immagini/social/instagram.svg'
-import { Link } from 'react-router-dom'
+import Footer from '../components/Footer'
+
+const prodotti = [
+  { nome: 'Penna', categoria: 'Cancelleria', prezzo: '€ 24,99', img: Articolo, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Chiavetta USB', categoria: 'Elettronica', prezzo: '€ 15,00', img: Articolo, badge: 'pochi-rimasti', badgeText: 'Pochi rimasti' },
+  { nome: 'Matita', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Fazzoletti', categoria: 'Igiene', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Protocollo Righe / Quadretti', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Bianchetto', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Palle Antistress', categoria: 'Gadget', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Pennarello', categoria: 'Gadget', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+]
 
 export default function Vetrina() {
+  const [searchText, setSearchText] = useState('')
+  const [viewMode, setViewMode] = useState('grid')
+
+  const filtered = prodotti.filter(p => {
+    const s = searchText.toLowerCase().trim()
+    if (!s) return true
+    return p.nome.toLowerCase().includes(s) || p.categoria.toLowerCase().includes(s)
+  })
+
   return (
     <>
-      <h1>Vetrina</h1>
-      <div className="grid-container">
-        <div className="card">
-          <span className="badge disponibile">Disponibile</span>
-          <img src={Articolo} alt="penna" className="card-img" />
-          <h3 className="card-title">penna</h3>
-          <p>categoria: cancelleria</p>
-          <p className="card-price">€ 24,99</p>
-        </div>
-        <div className="card">
-          <span className="badge non-disponibile">Esaurito</span>
-          <img src={Articolo2} alt="gomma" className="card-img" />
-          <h3 className="card-title">gomma</h3>
-          <p className="card-price">€ 5,00</p>
-        </div>
-        <div className="card">
-          <span className="badge pochi-rimasti">Pochi rimasti</span>
-          <img src={Articolo} alt="chiavetta" className="card-img" />
-          <h3 className="card-title">chiavetta</h3>
-          <p className="card-price">€ 15,00</p>
-        </div>
-        <div className="card">
-          <span className="badge non-disponibile">Esaurito</span>
-          <img src={Articolo2} alt="matita" className="card-img" />
-          <p>categoria: cancelleria</p>
-          <h3 className="card-title">matita</h3>
-          <p className="card-price">€ 5,00</p>
-        </div>
-        <div className="card">
-          <span className="badge non-disponibile">Esaurito</span>
-          <img src={Articolo2} alt="fazzoletti" className="card-img" />
-          <h3 className="card-title">fazzoletti</h3>
-          <p className="card-price">€ 5,00</p>
-        </div>
-        <div className="card">
-          <span className="badge non-disponibile">Esaurito</span>
-          <img src={Articolo2} alt="gomma" className="card-img" />
-          <p>categoria: cancelleria</p>
-          <h3 className="card-title">protocollo righr / quadretti</h3>
-          <p className="card-price">€ 5,00</p>
-        </div>
-      </div>
-      <div id="no-results" style={{ display: 'none', textAlign: 'center', padding: '50px', color: 'var(--secondary-text)' }}>
-        <i className="fa-solid fa-magnifying-glass" style={{ fontSize: '3rem', marginBottom: '20px', color: 'var(--accent-color)' }}></i>
-        <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
-      </div>
-      <footer>
-        <div className="socials-container">
-          <a data-social="PayPal" href="https://www.paypal.com/" style={{ ['--accent-color']: '#1e1ef6' }}>
-            <img src={PaypalIcon} alt="PayPal" />
-          </a>
-          <a data-social="TikTok" href="https://www.tiktok.com/" style={{ ['--accent-color']: '#d62492' }}>
-            <img src={TikTokIcon} alt="TikTok" />
-          </a>
-          <a
-            data-social="Instagram"
-            href="https://www.instagram.com/s4l_studiomatic?igsh=M3lrN3Nkb3Zibmk1"
-            style={{ ['--accent-color']: '#9316bd' }}
+      <main>
+        <h1>Vetrina</h1>
+
+        <div className="view-controls" style={{ textAlign: 'center', margin: '20px' }}>
+          <button
+            id="btn-grid"
+            className={viewMode === 'grid' ? 'active' : ''}
+            onClick={() => setViewMode('grid')}
           >
-            <img src={InstagramIcon} alt="instagram" />
-          </a>
+            Vista Griglia (4x4)
+          </button>
+          <button
+            id="btn-list"
+            className={viewMode === 'list' ? 'active' : ''}
+            onClick={() => setViewMode('list')}
+          >
+            Vista Lista (Verticale)
+          </button>
         </div>
-        <Link to="/privacy">Privacy Policy</Link>
-        <Link to="/cookies">Cookie Policy</Link>
-      </footer>
+
+        <div className={`grid-container${viewMode === 'list' ? ' list-view' : ''}`}>
+          {filtered.map((p, i) => (
+            <div className="card" key={i}>
+              <span className={`badge ${p.badge}`}>{p.badgeText}</span>
+              <img src={p.img} alt={p.nome} className="card-img" />
+              <h3 className="card-title">{p.nome}</h3>
+              <p>Categoria: {p.categoria}</p>
+              <p className="card-price">{p.prezzo}</p>
+            </div>
+          ))}
+        </div>
+
+        {filtered.length === 0 && (
+          <div style={{ textAlign: 'center', padding: '50px', color: 'var(--secondary-text)' }}>
+            <i className="fa-solid fa-magnifying-glass" style={{ fontSize: '3rem', marginBottom: '20px', color: 'var(--accent-color)' }}></i>
+            <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
+          </div>
+        )}
+      </main>
+      <Footer />
     </>
   )
 }

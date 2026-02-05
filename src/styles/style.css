@@ -2034,3 +2034,537 @@ body:not(.dark-mode) .icon-moon {
     .infographic-section { flex-direction: column; }
     .infographic-item::before { display: none; }
 }
+
+/* ============================
+   HERO SECTION (HOME)
+   ============================ */
+
+.hero {
+  text-align: center;
+  padding: 100px 20px 40px;
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  color: var(--accent-color);
+  margin-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.welcome-text {
+  font-size: 1.2rem;
+  color: var(--secondary-text);
+}
+
+/* ============================
+   CONTENT GRID (HOME)
+   ============================ */
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 30px;
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 25px;
+}
+
+.main-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.material-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.material-list li {
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-weight: 500;
+  background: var(--base-variant);
+}
+
+.material-list i {
+  color: var(--accent-color);
+  margin-right: 10px;
+}
+
+.info-group {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.info-card:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-5px);
+}
+
+@media (max-width: 900px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero { padding-top: 120px; }
+}
+
+/* ============================
+   CONTACT GRID (CONTATTI)
+   ============================ */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin: 30px 0;
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 30px 20px;
+  background: var(--base-color);
+  border: 1px solid var(--card-border);
+  border-radius: 15px;
+  text-decoration: none;
+  color: var(--text-color);
+  transition: 0.3s ease;
+  text-align: center;
+}
+
+.contact-card i {
+  font-size: 2rem;
+  color: var(--accent-color);
+}
+
+.contact-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 113, 255, 0.15);
+  border-color: var(--accent-color);
+}
+
+.form-container {
+  margin-top: 40px;
+}
+
+.form-container h3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ============================
+   LEGAL SECTION (Privacy, Cookie, Regole)
+   ============================ */
+
+.legal-section {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 40px 20px;
+}
+
+.legal-section h1 {
+  margin-top: 60px;
+}
+
+.legal-section section {
+  background: transparent;
+  padding: 20px 0;
+}
+
+.legal-section ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.legal-section ul li {
+  margin-bottom: 10px;
+}
+
+/* ============================
+   FOOTER MODERN 3-COLUMNS
+   ============================ */
+
+footer {
+  background-color: var(--card-bg);
+  padding: 60px 20px 30px;
+  border-top: 1px solid var(--card-border);
+  color: var(--text-color);
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.footer-main-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+.footer-column {
+  flex: 1;
+  min-width: 250px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.footer-nav a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.3s;
+  margin: 0;
+}
+
+.footer-nav a:hover {
+  color: var(--accent-color);
+}
+
+.footer-branding {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.footer-branding .footer-logo {
+  height: 60px;
+  width: auto;
+}
+
+.copyright {
+  font-weight: bold;
+  margin: 0;
+}
+
+.legal-links {
+  display: flex;
+  gap: 20px;
+}
+
+.legal-links a {
+  font-size: 0.85rem;
+  color: var(--secondary-text);
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  text-align: right;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-item i {
+  color: var(--text-color);
+  font-size: 1.2rem;
+}
+
+.school-info {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--secondary-text);
+}
+
+@media (max-width: 768px) {
+  .footer-main-content {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 40px;
+  }
+  .footer-nav, .footer-contact {
+    align-items: center;
+    text-align: center;
+  }
+}
+
+/* ============================
+   INFOGRAPHIC GRID (CHI SIAMO)
+   ============================ */
+
+:root {
+    --neon-yellow: #f1c40f;
+    --neon-blue: #00d2ff;
+    --neon-purple: #9b59b6;
+    --neon-orange: #e67e22;
+    --neon-pink: #e91e63;
+}
+
+.infographic-grid-container {
+    display: grid;
+    grid-template-columns: 1fr 250px 1fr;
+    gap: 40px;
+    background: transparent !important;
+    padding: 80px 20px;
+    align-items: center;
+    justify-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.item-dir    { grid-column: 2; grid-row: 1; color: var(--neon-yellow); }
+.item-web    { grid-column: 1; grid-row: 2; justify-self: end; color: var(--neon-blue); }
+.main-node-center { grid-column: 2; grid-row: 2; }
+.item-mkt    { grid-column: 3; grid-row: 2; justify-self: start; color: var(--neon-blue); }
+.item-eco    { grid-column: 1; grid-row: 3; justify-self: end; color: var(--neon-purple); }
+.item-log    { grid-column: 3; grid-row: 3; justify-self: start; color: var(--neon-orange); }
+.item-design { grid-column: 2; grid-row: 4; color: var(--neon-pink); }
+
+.grid-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.item-dir { flex-direction: column-reverse; }
+.item-design { flex-direction: column; }
+
+.infographic-grid-container .info-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--card-bg);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 5;
+}
+
+.infographic-grid-container .info-content-box {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-width: 250px;
+    clip-path: none;
+    margin-left: 0;
+    max-width: none;
+    width: auto;
+}
+
+.connector-line {
+    width: 50px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.2;
+    transition: 0.3s;
+    position: relative;
+}
+
+.connector-line::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    top: -4px;
+}
+
+.item-web .connector-line::after, .item-eco .connector-line::after { right: 0; transform: rotate(45deg); }
+.item-mkt .connector-line::after, .item-log .connector-line::after { left: 0; transform: rotate(-135deg); }
+
+.connector-line.vertical {
+    width: 2px;
+    height: 40px;
+}
+
+.item-dir .connector-line::after { bottom: 0; left: -5px; transform: rotate(135deg); }
+.item-design .connector-line::after { top: 0; left: -5px; transform: rotate(-45deg); }
+
+.item-dir .info-icon-wrapper { background: var(--neon-yellow); color: white; }
+.item-log .info-icon-wrapper { background: var(--neon-orange); color: white; }
+.item-design .info-icon-wrapper { background: var(--neon-pink); color: white; }
+
+@keyframes neonPulse {
+    0% { box-shadow: 0 0 5px currentColor; }
+    50% { box-shadow: 0 0 20px currentColor; }
+    100% { box-shadow: 0 0 5px currentColor; }
+}
+
+.grid-item:hover { cursor: pointer; }
+
+.grid-item:hover .info-icon-wrapper {
+    transform: scale(1.2);
+    box-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+    color: white !important;
+    background: currentColor;
+}
+
+.grid-item:hover .info-content-box {
+    border-color: currentColor;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.grid-item:hover .connector-line {
+    opacity: 1;
+    box-shadow: 0 0 10px currentColor;
+}
+
+@media (max-width: 768px) {
+    .infographic-grid-container {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    .item-dir, .item-web, .main-node-center, .item-mkt, .item-eco, .item-log, .item-design {
+        grid-column: 1;
+        grid-row: auto;
+        justify-self: center;
+    }
+    .grid-item { flex-direction: column !important; }
+    .connector-line { display: none; }
+}
+
+/* ============================
+   LIST VIEW (VETRINA)
+   ============================ */
+
+.grid-container.list-view {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 900px;
+}
+
+.grid-container.list-view .card {
+  flex-direction: row;
+  text-align: left;
+  padding: 15px;
+  width: 100%;
+  height: auto;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.grid-container.list-view .card-img {
+  width: 150px;
+  height: 120px;
+  margin-bottom: 0;
+  margin-right: 20px;
+}
+
+.grid-container.list-view .card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.grid-container.list-view .badge {
+  top: 10px;
+  left: 10px;
+}
+
+@media (max-width: 600px) {
+  .grid-container.list-view .card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .grid-container.list-view .card-img {
+    margin-right: 0;
+    margin-bottom: 10px;
+    width: 100%;
+  }
+}
+
+/* ============================
+   VIEW CONTROLS
+   ============================ */
+
+.view-controls button {
+  margin: 0 5px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.view-controls button.active {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+/* ============================
+   HAMBURGER MOBILE MENU
+   ============================ */
+
+@media (max-width: 768px) {
+    .hambourger_menu {
+        display: block;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: var(--card-bg);
+        box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+        transition: 0.3s ease-in-out;
+        z-index: 1000;
+        padding-top: 80px;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-menu ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .nav-menu ul li {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* ============================
+   STRUTTURA FOOTER AL FONDO
+   ============================ */
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+footer {
+  flex-shrink: 0;
+}

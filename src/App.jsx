@@ -6,6 +6,8 @@ import Sostieni from './pages/Sostieni.jsx'
 import FAQs from './pages/FAQs.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Cookies from './pages/Cookies.jsx'
+import Contatti from './pages/Contatti.jsx'
+import Regole from './pages/Regole.jsx'
 import Navbar from './components/Navbar.jsx'
 
 export default function App() {
@@ -20,6 +22,8 @@ export default function App() {
         <Route path="/faqs" element={<FAQs />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/cookies" element={<Cookies />} />
+        <Route path="/contatti" element={<Contatti />} />
+        <Route path="/regole" element={<Regole />} />
       </Routes>
     </>
   )
