@@ -1,15 +1,19 @@
 import { useState } from 'react'
-import Articolo from '../../immagini/articolo.jpg'
+import Articolo1 from '../../immagini/articolo1.jpeg'
 import Articolo2 from '../../immagini/articolo2.jpeg'
+import Articolo3 from '../../immagini/articolo3.jpeg'
+import Articolo4 from '../../immagini/articolo4.jpeg'
+import Articolo5 from '../../immagini/articolo5.jpeg'
+import Articolo6 from '../../immagini/articolo6.jpeg'
 import Footer from '../components/Footer'
 
 const prodotti = [
-  { nome: 'Penna', categoria: 'Cancelleria', prezzo: '€ 24,99', img: Articolo, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Chiavetta USB', categoria: 'Elettronica', prezzo: '€ 15,00', img: Articolo, badge: 'pochi-rimasti', badgeText: 'Pochi rimasti' },
-  { nome: 'Matita', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Penna', categoria: 'Cancelleria', prezzo: '€ 24,99', img: Articolo4, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo1, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Chiavetta USB', categoria: 'Elettronica', prezzo: '€ 15,00', img: Articolo5, badge: 'pochi-rimasti', badgeText: 'Pochi rimasti' },
+  { nome: 'Matita', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo3, badge: 'non-disponibile', badgeText: 'Esaurito' },
   { nome: 'Fazzoletti', categoria: 'Igiene', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Protocollo Righe / Quadretti', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Protocollo Righe / Quadretti', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo6, badge: 'non-disponibile', badgeText: 'Esaurito' },
   { nome: 'Bianchetto', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
   { nome: 'Palle Antistress', categoria: 'Gadget', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
   { nome: 'Pennarello', categoria: 'Gadget', prezzo: '€ 5,00', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
