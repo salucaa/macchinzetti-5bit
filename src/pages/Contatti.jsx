@@ -2,7 +2,7 @@ import Footer from '../components/Footer'
 
 export default function Contatti() {
   return (
-    <>
+    <div className="page-wrapper">
       <main className="contact-section">
         <h1>Contattaci</h1>
         <p>Hai domande, suggerimenti o problemi tecnici? Siamo qui per aiutarti!</p>
@@ -47,6 +47,6 @@ export default function Contatti() {
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

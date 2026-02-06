@@ -2,7 +2,7 @@ import Footer from '../components/Footer'
 
 export default function Cookies() {
   return (
-    <>
+    <div className="page-wrapper">
       <main className="legal-section">
         <h1>Cookie Policy</h1>
 
@@ -67,6 +67,6 @@ export default function Cookies() {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

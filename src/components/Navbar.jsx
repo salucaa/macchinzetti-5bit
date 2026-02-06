@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useNavigate, useLocation } from 'react-router-dom'
 import Logo2 from '../../immagini/navbar/logo2.png'
 import SunIcon from '../../immagini/navbar/sole.svg'
 import MoonIcon from '../../immagini/navbar/luna.svg'
 
 export default function Navbar() {
+  const navigate = useNavigate()
   const location = useLocation()
-  const showSearch = location.pathname === '/vetrina'
   const navRef = useRef(null)
   const topActionsRef = useRef(null)
   const [hamburgerOpen, setHamburgerOpen] = useState(false)
+  const [searchText, setSearchText] = useState('')
 
   useEffect(() => {
     const body = document.body
@@ -90,15 +91,28 @@ export default function Navbar() {
             <img src={Logo2} alt="logo S4L" />
             <span className="logo-text"></span>
           </Link>
-          {showSearch && (
-            <div className="nav-search">
-              <form className="search-form" onSubmit={(e) => e.preventDefault()}>
-                <i className="fa-solid fa-magnifying-glass search-icon"></i>
-                <input className="input search-input" placeholder="Cerca prodotti..." type="text" />
-                <button className="reset" type="reset">✕</button>
-              </form>
-            </div>
-          )}
+          <div className="nav-search">
+            <form className="search-form" onSubmit={(e) => {
+              e.preventDefault()
+              if (searchText.trim()) {
+                navigate(`/vetrina?q=${encodeURIComponent(searchText.trim())}`)
+              }
+            }}>
+              <i className="fa-solid fa-magnifying-glass search-icon"></i>
+              <input
+                className="input search-input"
+                placeholder="Cerca prodotti..."
+                type="text"
+                value={searchText}
+                onChange={(e) => setSearchText(e.target.value)}
+              />
+              {searchText && (
+                <button className="reset" type="button" onClick={() => setSearchText('')}>
+                  <i className="fa-solid fa-xmark"></i>
+                </button>
+              )}
+            </form>
+          </div>
           <div className="nav-menu">
             <ul>
               <li><Link to="/vetrina" className="nav-link"><i className="fa-solid fa-store"></i>Vetrina</Link></li>

@@ -2,7 +2,7 @@ import Footer from '../components/Footer'
 
 export default function ChiSiamo() {
   return (
-    <>
+    <div className="page-wrapper">
       <main>
         <h1>L'organizzazione</h1>
 
@@ -70,6 +70,6 @@ export default function ChiSiamo() {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

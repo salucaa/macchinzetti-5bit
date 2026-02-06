@@ -29,7 +29,7 @@ export default function FAQs() {
   }
 
   return (
-    <>
+    <div className="page-wrapper">
       <main className="faq-section">
         <h1>Domande Frequenti (FAQS)</h1>
         <div className="faq-container">
@@ -47,6 +47,6 @@ export default function FAQs() {
         </div>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

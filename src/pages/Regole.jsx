@@ -2,7 +2,7 @@ import Footer from '../components/Footer'
 
 export default function Regole() {
   return (
-    <>
+    <div className="page-wrapper">
       <main className="legal-section">
         <header>
           <h1>Informativa sulla Privacy</h1>
@@ -35,6 +35,6 @@ export default function Regole() {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import Articolo1 from '../../immagini/articolo1.jpeg'
 import Articolo2 from '../../immagini/articolo2.jpeg'
 import Articolo3 from '../../immagini/articolo3.jpeg'
@@ -20,8 +21,14 @@ const prodotti = [
 ]
 
 export default function Vetrina() {
-  const [searchText, setSearchText] = useState('')
+  const [searchParams] = useSearchParams()
+  const [searchText, setSearchText] = useState(searchParams.get('q') || '')
   const [viewMode, setViewMode] = useState('grid')
+
+  useEffect(() => {
+    const q = searchParams.get('q')
+    if (q) setSearchText(q)
+  }, [searchParams])
 
   const filtered = prodotti.filter(p => {
     const s = searchText.toLowerCase().trim()
@@ -30,7 +37,7 @@ export default function Vetrina() {
   })
 
   return (
-    <>
+    <div className="page-wrapper">
       <main>
         <h1>Vetrina</h1>
 
@@ -71,6 +78,6 @@ export default function Vetrina() {
         )}
       </main>
       <Footer />
-    </>
+    </div>
   )
 }

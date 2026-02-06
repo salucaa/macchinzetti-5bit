@@ -11,7 +11,7 @@ export default function Sostieni() {
     : BASE_PAYPAL_URL
 
   return (
-    <>
+    <div className="page-wrapper">
       <main className="contact-section">
         <h1>Supporta S4L - Studiomatic</h1>
         <p>Il tuo contributo ci aiuta a mantenere attive le macchinette e a inserire prodotti sempre nuovi.</p>
@@ -73,6 +73,6 @@ export default function Sostieni() {
         </form>
       </main>
       <Footer />
-    </>
+    </div>
   )
 }
