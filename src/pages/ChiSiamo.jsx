@@ -1,73 +1,111 @@
-import Footer from '../components/Footer'
+import React from 'react';
+import Footer from '../components/Footer';
 
 export default function ChiSiamo() {
+  const teams = [
+    { id: '01', icon: 'fa-code', title: 'WEB DEVELOPMENT', members: 'J. Alejandro Ramos, Andrea Luca, Samuele Viviano' },
+    { id: '02', icon: 'fa-bullhorn', title: 'MARKETING', members: 'G. Pierucci, H. Lillaz, A. Franchi' },
+    { id: '03', icon: 'fa-chart-line', title: 'ECONOMIA', members: 'O. Mouthaj, Yannis Quendoz' },
+    { id: '04', icon: 'fa-drafting-compass', title: 'DESIGN FISICO', members: 'Marta Raffa, Davide Nicotera' },
+    { id: '05', icon: 'fa-pen-nib', title: 'DESIGN DIGITALE', members: 'C. Menegazzi, Matteo Casella' },
+  ];
+
   return (
+<<<<<<< HEAD
     <div className="page-wrapper">
       <main>
         <h1>L'organizzazione</h1>
+=======
+    <>
+      <main className="org-page-container">
+        <div className="split-layout">
+          
+          {/* SINISTRA: L'Organigramma Grafico */}
+          <section className="graphic-side">
+            <div className="sticky-wrapper">
+              
+              {/* Titolo decorativo lato grafico */}
+              <div className="graphic-header">
+                <h3>S4L</h3>
+                <span>ORGANIZATION</span>
+              </div>
+>>>>>>> 9935c61 (mega commit)
 
-        <section className="infographic-grid-container">
-          <div className="grid-item item-dir">
-            <div className="info-content-box">
-              <h4>Direzione</h4>
-              <p>Hervé Lillaz (Pres.), Lorenzo Baleani (Vice)</p>
-            </div>
-            <div className="info-icon-wrapper"><i className="fa-solid fa-user-tie"></i></div>
-            <div className="connector-line vertical"></div>
-          </div>
+              <div className="infographic-container">
+                {/* La linea curva tratteggiata */}
+                <div className="curved-line-bg"></div>
 
-          <div className="grid-item item-web">
-            <div className="info-content-box">
-              <h4>Web Development</h4>
-              <p>J. Alejandro Ramos, Andrea Luca, Samuele Viviano</p>
-            </div>
-            <div className="info-icon-wrapper"><i className="fa-solid fa-code"></i></div>
-            <div className="connector-line"></div>
-          </div>
+                <div className="nodes-list">
+                  {teams.map((team, index) => (
+                    <div key={team.id} className="node-row">
+                      {/* Il cerchio numerato sulla curva */}
+                      <div className="node-circle">
+                        <span className="node-number">{team.id}</span>
+                      </div>
+                      
+                      {/* Linea di connessione orizzontale */}
+                      <div className="connector-line"></div>
+                      
+                      {/* Card del Team */}
+                      <div className="team-card">
+                        <div className="card-header">
+                          <i className={`fa-solid ${team.icon}`}></i>
+                          <h4>{team.title}</h4>
+                        </div>
+                        <p>{team.members}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
 
-          <div className="main-node-center">
-            <div className="main-node">
-              <h2>S4L</h2>
-              <p>L'ORGANIZZAZIONE</p>
             </div>
-          </div>
+          </section>
 
-          <div className="grid-item item-mkt">
-            <div className="connector-line"></div>
-            <div className="info-icon-wrapper"><i className="fa-solid fa-bullhorn"></i></div>
-            <div className="info-content-box">
-              <h4>Marketing</h4>
-              <p>G. Pierucci, H. Lillaz, A. Franchi, O. Mouthaj</p>
-            </div>
-          </div>
+          {/* DESTRA: Contenuto Testuale */}
+          <section className="text-side">
+            <div className="text-content">
+              <h1>Chi Siamo</h1>
+              <p className="lead-text">
+                Benvenuti in <strong>School4Life</strong>. Il nostro modello organizzativo è ispirato 
+                alla crescita continua e all'interconnessione tra i reparti.
+              </p>
 
-          <div className="grid-item item-eco">
-            <div className="info-content-box">
-              <h4>Economia</h4>
-              <p>O. Mouthaj, L. Baleani, Y. Quendoz, C. Menegazzi</p>
-            </div>
-            <div className="info-icon-wrapper"><i className="fa-solid fa-chart-line"></i></div>
-            <div className="connector-line"></div>
-          </div>
+              <div className="text-block">
+                <h3>La nostra Struttura</h3>
+                <p>
+                  Come puoi vedere dal grafico a sinistra, ogni team è un nodo essenziale. 
+                  Dallo sviluppo web al marketing, ogni numero rappresenta un passaggio fondamentale 
+                  nella creazione del valore.
+                </p>
+              </div>
 
-          <div className="grid-item item-log">
-            <div className="connector-line"></div>
-            <div className="info-icon-wrapper"><i className="fa-solid fa-truck-fast"></i></div>
-            <div className="info-content-box">
-              <h4>Logistica</h4>
-              <p>Alex Franchi, Marta Raffa, Andrea Luca</p>
-            </div>
-          </div>
+              <div className="text-block">
+                <h3>Integrazione e Sviluppo</h3>
+                <p>
+                  Non esistono compartimenti stagni. Il flusso di lavoro parte dall'ideazione (Design), 
+                  passa per la fattibilità (Economia) e si concretizza nella realizzazione (Web & Fisico), 
+                  supportata dalla logistica e comunicata dal Marketing.
+                </p>
+                <p>
+                  Scrivendo qui, il testo scorrerà mentre la struttura a sinistra rimarrà 
+                  sempre visibile come riferimento visivo.
+                </p>
+              </div>
+              
+              {/* Spazio extra per dimostrare lo scroll */}
+              <div className="text-block" style={{marginTop: '50px'}}>
+                <h3>Visione Futura</h3>
+                <p>
+                  Il nostro obiettivo è espandere questi nodi, creando nuove connessioni 
+                  e integrando nuove competenze nel prossimo futuro.
+                </p>
+              </div>
 
-          <div className="grid-item item-design">
-            <div className="connector-line vertical"></div>
-            <div className="info-icon-wrapper"><i className="fa-solid fa-pen-nib"></i></div>
-            <div className="info-content-box">
-              <h4>Design</h4>
-              <p>M. Raffa, D. Nicotera, M. Casella, C. Menegazzi</p>
             </div>
-          </div>
-        </section>
+          </section>
+
+        </div>
       </main>
       <Footer />
     </div>

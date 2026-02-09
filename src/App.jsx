@@ -12,8 +12,9 @@ import Navbar from './components/Navbar.jsx'
 
 export default function App() {
   return (
-    <>
+    <div className="app-wrapper">
       <Navbar />
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/vetrina" element={<Vetrina />} />
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/contatti" element={<Contatti />} />
         <Route path="/regole" element={<Regole />} />
       </Routes>
-    </>
+    </div>
   )
 }
+

@@ -2735,3 +2735,271 @@ footer a:hover {
   0% { transform: translateX(0); }
   100% { transform: translateX(calc(-250px * 10)); } /* Metà delle slide totali */
 }
+
+
+
+
+
+/* organigramma */
+
+:root {
+  --bg-dark: #121212;
+  --node-bg: #1e1e24;
+}
+
+.org-page {
+  background-color: var(--bg-dark);
+  color: white;
+  padding: 50px 20px;
+  min-height: 100vh;
+}
+
+.org-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* NODO CENTRALE */
+.main-node {
+  background: var(--node-bg);
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #333;
+  flex-shrink: 0;
+  box-shadow: 0 0 40px rgba(0,0,0,0.5);
+}
+
+.color-dots {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.color-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+/* TEAM ROWS */
+.teams-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.team-row {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Linea di connessione obliqua (solo desktop) */
+.connector-line {
+  width: 50px;
+  height: 2px;
+  background: #333;
+  margin-right: -10px;
+}
+
+/* Cerchio Icona */
+.icon-circle {
+  width: 60px;
+  height: 60px;
+  background: var(--node-bg);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  z-index: 2;
+  border: 2px solid #333;
+  flex-shrink: 0;
+}
+
+/* Card a freccia */
+.team-card {
+  padding: 15px 25px;
+  margin-left: -10px;
+  border-radius: 0 8px 8px 0;
+  clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+  width: 100%;
+  max-width: 400px;
+  padding-right: 40px;
+}
+
+.team-card h4 {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+}
+
+.team-card .divider {
+  height: 1px;
+  background: rgba(255,255,255,0.3);
+  margin: 8px 0;
+}
+
+.team-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .org-container {
+    flex-direction: column; /* Impila tutto verticalmente */
+    gap: 40px;
+  }
+
+  .connector-line {
+    display: none; /* Nascondi le linee su mobile per pulizia */
+  }
+  
+  .team-row {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .team-card {
+    max-width: 100%;
+    clip-path: none; /* Rimuovi la freccia su mobile per dare più spazio al testo */
+    border-radius: 8px;
+  }
+}
+.page-wrapper {
+  background-color: #121212;
+  color: white;
+  min-height: 100vh;
+  padding: 40px 0;
+}
+
+.content-split-container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* --- SEZIONE ORGANIGRAMMA --- */
+.org-side {
+  flex: 1; /* Prende metà spazio */
+  display: flex;
+  justify-content: center;
+}
+
+.org-sticky-wrapper {
+  position: sticky;
+  top: 40px; /* Rimane visibile mentre scorri il testo */
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: fit-content;
+}
+
+.main-node-circle {
+  width: 220px;
+  height: 220px;
+  background: #1e1e24;
+  border-radius: 50%;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.nodes-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.node-item {
+  display: flex;
+  align-items: center;
+}
+
+.connector {
+  width: 30px;
+  height: 2px;
+  background: #333;
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  background: #1e1e24;
+  border: 2px solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  margin-left: -10px;
+}
+
+.label-card {
+  padding: 10px 20px;
+  min-width: 200px;
+  margin-left: -10px;
+  clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.label-card strong { font-size: 0.85rem; text-transform: uppercase; }
+.label-card small { font-size: 0.75rem; opacity: 0.8; }
+
+/* --- SEZIONE TESTO --- */
+.text-side {
+  flex: 1; /* L'altra metà dello spazio */
+  padding: 20px;
+  border-left: 1px solid #333;
+}
+
+.text-side h1 { font-size: 3rem; margin-bottom: 20px; color: #fff; }
+.description-block { margin-bottom: 40px; }
+.description-block h3 { color: #5D78DE; margin-bottom: 10px; }
+.description-block p { line-height: 1.6; color: #ccc; }
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .content-split-container {
+    flex-direction: column; /* Organigramma sopra, testo sotto */
+    align-items: center;
+  }
+  
+  .org-sticky-wrapper {
+    position: relative;
+    top: 0;
+    flex-direction: column; /* Anche l'organigramma diventa verticale */
+  }
+
+  .text-side {
+    border-left: none;
+    border-top: 1px solid #333;
+    width: 100%;
+  }
+  
+  .label-card {
+    clip-path: none; /* Card rettangolari più semplici su mobile */
+    border-radius: 8px;
+  }
+}

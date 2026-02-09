@@ -28,7 +28,7 @@
 
   --glass-bg: rgba(255, 255, 255, 0.08);
   /* CAMBIATO: Bordo blu scuro o trasparente invece di giallo */
-  --glass-border: rgba(0, 113, 255, 0.4);
+  --glass-border:   #FFD700;
 --nav-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
   --card-bg: #1e2025;
   --card-border: #3a435d;
@@ -42,7 +42,7 @@
 .org-dept:hover, .sub-dept:hover {
   transform: translateY(-10px);
   /* CAMBIATO: Bagliore blu professionale */
-  box-shadow: 0 15px 45px rgba(0, 113, 255, 0.2);
+  box-shadow: 0 15px 45px #FFD700;
 }
 
 /* ============================
@@ -2925,3 +2925,1656 @@ main {
 footer {
   flex-shrink: 0;
 }
+/* organigramma */
+.org-container {
+  padding: 40px 20px;
+  background: #f8f9fa;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.org-wrapper {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Card Styling */
+.info-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  position: relative;
+  min-width: 200px;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+}
+
+.info-card h4 {
+  margin: 10px 0 5px;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.info-card p {
+  font-size: 0.9rem;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Icone */
+.icon-badge {
+  width: 40px;
+  height: 40px;
+  background: #007bff;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+}
+
+/* Direzione Special Style */
+.info-card.special {
+  border: 2px solid #007bff;
+  background: linear-gradient(145deg, #ffffff, #e6f0ff);
+}
+
+/* Il Cerchio Centrale */
+.main-hub {
+  margin: 20px 0;
+}
+
+.hub-circle {
+  width: 100px;
+  height: 100px;
+  background: #222;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+/* Grid dei dipartimenti */
+.departments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 30px;
+}
+
+/* Connettore verticale semplice */
+.connector-vertical {
+  width: 2px;
+  height: 40px;
+  background: #ccc;
+}
+.page-wrapper {
+  background-color: #121212;
+  color: white;
+  min-height: 100vh;
+  padding: 40px 0;
+}
+
+.content-split-container {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 40px;
+  padding: 0 20px;
+}
+
+/* --- SEZIONE ORGANIGRAMMA --- */
+.org-side {
+  flex: 1; /* Prende metà spazio */
+  display: flex;
+  justify-content: center;
+}
+
+.org-sticky-wrapper {
+  position: sticky;
+  top: 40px; /* Rimane visibile mentre scorri il testo */
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  height: fit-content;
+}
+
+.main-node-circle {
+  width: 220px;
+  height: 220px;
+  background: #1e1e24;
+  border-radius: 50%;
+  border: 1px solid #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0,0,0,0.5);
+}
+
+.nodes-column {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.node-item {
+  display: flex;
+  align-items: center;
+}
+
+.connector {
+  width: 30px;
+  height: 2px;
+  background: #333;
+}
+
+.icon-box {
+  width: 50px;
+  height: 50px;
+  background: #1e1e24;
+  border: 2px solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  margin-left: -10px;
+}
+
+.label-card {
+  padding: 10px 20px;
+  min-width: 200px;
+  margin-left: -10px;
+  clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+  display: flex;
+  flex-direction: column;
+}
+
+.label-card strong { font-size: 0.85rem; text-transform: uppercase; }
+.label-card small { font-size: 0.75rem; opacity: 0.8; }
+
+/* --- SEZIONE TESTO --- */
+.text-side {
+  flex: 1; /* L'altra metà dello spazio */
+  padding: 20px;
+  border-left: 1px solid #333;
+}
+
+.text-side h1 { font-size: 3rem; margin-bottom: 20px; color: #fff; }
+.description-block { margin-bottom: 40px; }
+.description-block h3 { color: #5D78DE; margin-bottom: 10px; }
+.description-block p { line-height: 1.6; color: #ccc; }
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .content-split-container {
+    flex-direction: column; /* Organigramma sopra, testo sotto */
+    align-items: center;
+  }
+  
+  .org-sticky-wrapper {
+    position: relative;
+    top: 0;
+    flex-direction: column; /* Anche l'organigramma diventa verticale */
+  }
+
+  .text-side {
+    border-left: none;
+    border-top: 1px solid #333;
+    width: 100%;
+  }
+  
+  .label-card {
+    clip-path: none; /* Card rettangolari più semplici su mobile */
+    border-radius: 8px;
+  }
+}
+
+
+.chi-siamo-page {
+  background-color: #0f0f12; /* Nero ancora più profondo */
+  color: #e0e0e0;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+}
+
+.split-layout {
+  display: flex;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  gap: 40px;
+}
+
+/* --- ORGANIGRAMMA STYLE --- */
+.org-visual-section {
+  flex: 1.2;
+  display: flex;
+  justify-content: center;
+}
+
+.org-container-fixed {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: fit-content;
+}
+
+/* Hub Centrale */
+.main-hub {
+  width: 240px;
+  height: 240px;
+  background: #1a1a20;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #333;
+  box-shadow: 0 0 50px rgba(0,0,0,0.6);
+  flex-shrink: 0;
+}
+
+.hub-inner h2 { font-size: 2.5rem; margin-bottom: 5px; color: #fff; letter-spacing: 2px; }
+.hub-inner span { font-size: 0.7rem; color: #888; letter-spacing: 1.5px; }
+
+.dot-indicator { display: flex; gap: 4px; justify-content: center; margin-top: 12px; }
+.dot-indicator i { width: 8px; height: 8px; border-radius: 2px; }
+
+/* Righe e Connettori */
+.nodes-wrapper { display: flex; flex-direction: column; gap: 18px; }
+
+.org-row { display: flex; align-items: center; position: relative; }
+
+.line-connector {
+  width: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, #333, #555);
+}
+
+.icon-wrapper {
+  width: 54px;
+  height: 54px;
+  background: #1a1a20;
+  border: 2px solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  z-index: 2;
+  margin-left: -5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* La card a freccia (Clip Path) */
+.team-tag {
+  padding: 12px 25px 12px 20px;
+  margin-left: -10px;
+  min-width: 240px;
+  /* Taglio a freccia preciso */
+  clip-path: polygon(0% 0%, 92% 0%, 100% 50%, 92% 100%, 0% 100%);
+  transition: transform 0.2s ease;
+}
+
+.team-tag:hover { transform: translateX(8px); }
+
+.team-tag h4 { 
+  margin: 0; 
+  font-size: 0.85rem; 
+  font-weight: 700; 
+  color: #fff; 
+  letter-spacing: 0.5px; 
+}
+
+.team-tag p { 
+  margin: 4px 0 0; 
+  font-size: 0.75rem; 
+  opacity: 0.9; 
+  color: #fff;
+}
+
+/* --- SEZIONE TESTO --- */
+.info-text-section {
+  flex: 1;
+  padding-left: 40px;
+  border-left: 1px solid #222;
+}
+
+.text-content h1 { font-size: 3.5rem; margin-bottom: 25px; font-weight: 800; }
+.intro-text { font-size: 1.15rem; line-height: 1.6; color: #bbb; margin-bottom: 40px; }
+.section-block { margin-bottom: 30px; }
+.section-block h3 { color: #5D78DE; margin-bottom: 12px; font-size: 1.4rem; }
+.section-block p { color: #999; line-height: 1.5; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .split-layout { flex-direction: column; align-items: center; }
+  .org-container-fixed { position: static; flex-direction: column; gap: 30px; }
+  .info-text-section { border-left: none; padding-left: 0; text-align: center; border-top: 1px solid #222; padding-top: 40px; }
+  .line-connector { display: none; }
+}
+.chi-siamo-container {
+  background-color: #0d0d0f; /* Sfondo scuro profondo come mockup */
+  color: white;
+  min-height: 100vh;
+  padding: 80px 20px;
+}
+
+.content-wrapper {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+/* --- ORGANIGRAMMA --- */
+
+
+.sticky-org {
+  position: sticky;
+  top: 120px;
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.central-hub {
+  width: 260px;
+  height: 260px;
+  background: radial-gradient(circle, #1e1e24 0%, #16161a 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #2a2a2a;
+  box-shadow: 0 0 40px rgba(0,0,0,0.8);
+  flex-shrink: 0;
+}
+
+.hub-content h2 { font-size: 2.8rem; margin: 0; letter-spacing: 3px; }
+.hub-content p { font-size: 0.7rem; color: #777; margin: 5px 0; letter-spacing: 2px; }
+
+.dot-bar { display: flex; gap: 4px; justify-content: center; }
+.dot-bar span { width: 8px; height: 8px; border-radius: 2px; }
+
+/* Nodi e Linee */
+.nodes-container { display: flex; flex-direction: column; gap: 20px; }
+
+.org-node {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* La linea che esce dal cerchio */
+.connector-path {
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, #2a2a2a, #444);
+}
+
+.icon-circle {
+  width: 58px;
+  height: 58px;
+  background: #16161a;
+  border: 2px solid;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  z-index: 2;
+  margin-left: -10px;
+}
+
+/* Card a Freccia */
+.info-tag {
+  padding: 14px 30px 14px 20px;
+  margin-left: -12px;
+  min-width: 260px;
+  /* Effetto punta di freccia */
+  clip-path: polygon(0% 0%, 92% 0%, 100% 50%, 92% 100%, 0% 100%);
+  box-shadow: 10px 0 20px rgba(0,0,0,0.2);
+}
+
+.info-tag h4 { margin: 0; font-size: 0.9rem; font-weight: 800; color: #fff; }
+.info-tag p { margin: 4px 0 0; font-size: 0.75rem; color: rgba(255,255,255,0.9); }
+
+/* --- TESTO A DESTRA --- */
+.text-column { flex: 1; border-left: 1px solid #222; padding-left: 50px; }
+.text-column h1 { font-size: 3.5rem; margin-bottom: 20px; }
+.main-desc { font-size: 1.2rem; color: #aaa; line-height: 1.6; margin-bottom: 40px; }
+.info-block { margin-bottom: 30px; }
+.info-block h3 { color: #5D78DE; margin-bottom: 10px; }
+.info-block p { color: #888; line-height: 1.5; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .content-wrapper { flex-direction: column; align-items: center; }
+  .text-column { border-left: none; padding-left: 0; text-align: center; }
+  .sticky-org { position: static; flex-direction: column; }
+  .connector-path { display: none; }
+}
+/* Rimuovi il bianco dai blocchi che hai creato */
+.visual-column, 
+.text-column, 
+.org-visual-section, 
+.info-text-section,
+.text-inner {
+    background: transparent !important; /* Questo elimina i rettangoli bianchi degli screenshot */
+}
+
+/* Assicurati che il contenitore globale sia nero */
+.chi-siamo-container, .chi-siamo-page {
+    background-color: #0d0d0f !important;
+    color: white;
+}
+
+/* Se il bianco persiste, potrebbe essere il wrapper del layout split */
+.content-wrapper, .split-layout, .content-split-container {
+    background: transparent !important;
+}
+
+
+
+/* dark polo gang */
+/* Quando il tema è chiaro (default) */
+.chi-siamo-container {
+  background-color: #f4f4f4; /* O il bianco che preferisci */
+  color: #121212;
+}
+
+.visual-column, .text-column {
+  background-color: #ffffff; /* Il rettangolo bianco che vedi negli screenshot */
+}
+
+/* --- IL FIX PER LA DARK MODE --- */
+
+/* Applica lo sfondo nero profondo al container principale */
+body.darkmode .chi-siamo-container {
+  background-color: #0d0d0f !important;
+  color: #ffffff;
+}
+
+/* Rendi trasparenti le colonne così si vede lo sfondo del container */
+body.darkmode .visual-column, 
+body.darkmode .text-column {
+  background-color: transparent !important;
+  border-left: 1px solid #222; /* Una linea sottile per dividere */
+}
+
+/* Assicurati che il testo a destra diventi leggibile */
+body.darkmode .text-column h1,
+body.darkmode .text-column h3 {
+  color: #ffffff;
+}
+
+body.darkmode .text-column p {
+  color: #aaaaaa;
+}
+/* Connettore orizzontale */
+.connector-path {
+  background: #ccc; /* Colore Light Mode */
+}
+
+body.darkmode .connector-path {
+  background: #333; /* Colore Dark Mode */
+}
+
+/* Il cerchio S4L */
+body.darkmode .central-hub {
+  background: #1a1a20;
+  border-color: #2a2a2a;
+}
+
+
+
+/* ---------------------------------- */
+/* --- DEFINIZIONE COLORI (Light Mode Default) --- */
+:root {
+  --bg-page: #ffffff;
+  --text-primary: #121212;
+  --text-secondary: #555555;
+  --accent-color: #0056b3; /* Blu scuro professionale */
+  --accent-light: #e3f2fd; /* Blu chiarissimo per sfondi card */
+  --line-color: #0056b3;
+  --card-bg: #f8f9fa;
+  --shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* --- DARK MODE (Nero e Giallo) --- */
+body.darkmode {
+  --bg-page: #303030; /* Nero assoluto */
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --accent-color: #FFD700; /* Giallo Oro */
+  --accent-light: #1a1a1a; /* Grigio scuro per le card */
+  --line-color: #FFD700;
+  --card-bg: #111111;
+  --shadow: 0 5px 20px rgba(255, 215, 0, 0.1);
+}
+
+/* Reset Layout Base */
+.org-page-container {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  padding: 40px 20px;
+}
+
+.split-layout {
+  display: flex;
+  max-width: 1400px;
+  margin: 0 auto;
+  gap: 60px;
+}
+
+/* --- LATO SINISTRO (Grafico) --- */
+.graphic-side {
+  flex: 1;
+  /* Rende trasparente il contenitore per mostrare il nero/bianco di fondo */
+  background: transparent !important; 
+}
+
+.sticky-wrapper {
+  position: sticky;
+  top: 100px; /* Rimane fisso durante lo scroll */
+  padding-left: 20px;
+}
+
+.graphic-header h3 {
+  font-size: 2rem;
+  margin: 0;
+  color: var(--text-primary);
+  letter-spacing: 2px;
+}
+
+.graphic-header span {
+  font-size: 0.8rem;
+  color: var(--accent-color);
+  letter-spacing: 3px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+/* Contenitore dell'infografica */
+.infographic-container {
+  position: relative;
+  margin-top: 40px;
+  padding-left: 50px; /* Spazio per la curva */
+}
+
+/* La linea curva tratteggiata (semi-cerchio) */
+.curved-line-bg {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 60px;
+  border-left: 3px dashed var(--line-color);
+  border-top: 3px dashed var(--line-color);
+  border-bottom: 3px dashed var(--line-color);
+  border-radius: 60px 0 0 60px; /* Crea la forma a C */
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Lista dei nodi */
+.nodes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.node-row {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+/* Cerchio Numerato (01, 02...) */
+.node-circle {
+  width: 50px;
+  height: 50px;
+  background-color: var(--text-primary); /* Contrasto forte */
+  color: var(--bg-page); /* Inverte il colore per il numero */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.1rem;
+  border: 3px solid var(--accent-color);
+  z-index: 2;
+  /* Posizioniamo il cerchio esattamente sulla linea curva */
+  position: absolute;
+  left: -75px; 
+}
+
+/* Linea di connessione orizzontale */
+.connector-line {
+  width: 40px;
+  height: 2px;
+  background-color: var(--accent-color);
+  margin-left: -25px; /* Si collega al cerchio */
+  margin-right: 15px;
+}
+
+/* La Card Orizzontale (Stile immagine di riferimento) */
+.team-card {
+  flex: 1;
+  background-color: var(--accent-color); /* Sfondo colorato pieno */
+  color: #fff; /* Testo sempre bianco sulle card colorate? */
+  /* Oppure seguiamo il tema: */
+  background-color: var(--card-bg);
+  border: 1px solid var(--accent-color);
+  border-radius: 50px; /* Bordo molto arrotondato stile pillola */
+  padding: 15px 30px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+  min-width: 300px;
+}
+
+/* Styling specifico per Dark Mode sulle card per contrasto */
+body.darkmode .team-card {
+  background: #111; /* Scuro */
+  border: 1px solid var(--accent-color); /* Bordo Giallo */
+  color: var(--text-primary);
+}
+
+body.darkmode .team-card h4 {
+  color: var(--accent-color); /* Titolo Giallo */
+}
+
+/* Styling Light Mode */
+body:not(.darkmode) .team-card {
+  background: var(--accent-color); /* Card Blu Piena */
+  color: white;
+  border: none;
+}
+body:not(.darkmode) .team-card p {
+  color: rgba(255,255,255, 0.9);
+}
+body:not(.darkmode) .node-circle {
+  background: white;
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+.team-card:hover {
+  transform: translateX(10px);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 5px;
+}
+
+.card-header h4 {
+  margin: 0;
+  text-transform: uppercase;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.team-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  padding-left: 30px; /* Allinea col testo del titolo, non icona */
+  opacity: 0.9;
+}
+
+/* --- LATO DESTRO (Testo) --- */
+.text-side {
+  flex: 1;
+  background: transparent !important;
+  padding-top: 20px;
+}
+
+.text-content h1 {
+  font-size: 3.5rem;
+  color: var(--text-primary);
+  margin-bottom: 30px;
+}
+
+.lead-text {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 40px;
+}
+
+.text-block {
+  margin-bottom: 40px;
+}
+
+.text-block h3 {
+  color: var(--accent-color);
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.text-block h3::before {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 8px;
+  background: var(--accent-color);
+  border-radius: 50%;
+}
+
+.text-block p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 1024px) {
+  .split-layout {
+    flex-direction: column;
+  }
+  
+  .sticky-wrapper {
+    position: static;
+  }
+  
+  .graphic-side {
+    margin-bottom: 40px;
+    display: flex;
+    justify-content: center;
+  }
+  
+  .curved-line-bg {
+    /* Su mobile trasformiamo la curva in una linea dritta verticale semplice */
+    border-radius: 0;
+    border-top: none;
+    border-bottom: none;
+    border-left: 2px dashed var(--line-color);
+    left: 25px;
+  }
+  
+  .node-circle {
+    left: -50px; /* Aggiustamento mobile */
+  }
+}
+/* --- Modifiche per rimuovere lo sfondo nero --- */
+
+/* Rendi trasparenti i contenitori dell'organigramma */
+.graphic-side,
+.sticky-wrapper,
+.infographic-container {
+  background: transparent !important;
+}
+
+/* Assicura che la trasparenza si applichi anche in dark mode */
+body.darkmode .graphic-side,
+body.darkmode .sticky-wrapper,
+body.darkmode .infographic-container {
+  background: transparent !important;
+  border: none !important; /* Rimuovi eventuali bordi che potrebbero apparire */
+}
+
+
+
+
+/* ------------------------------------------------ */
+/* ============================
+   NAVBAR CONTAINER & LAYOUT
+   ============================ */
+
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1200px;
+  height: 70px;
+  background: var(--glass-bg); /* Assicurati di avere questa variabile o usa un colore rgba */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  z-index: 1000;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0 20px;
+}
+
+/* Container interno flessibile */
+.nav-container {
+  display: flex;
+  justify-content: space-between; /* Spinge gli elementi ai lati */
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative; /* Necessario per centrare il logo */
+}
+
+/* 1. HAMBURGER (SINISTRA) */
+.hambourger_menu {
+  display: none; /* Nascosto su desktop */
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  cursor: pointer;
+  z-index: 10;
+  padding: 5px;
+}
+
+/* 2. LOGO (CENTRO) */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  z-index: 10;
+}
+
+.nav-logo img {
+  height: 40px;
+  width: auto;
+}
+
+/* 3. AZIONI (DESTRA - Search + Tema) */
+.nav-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 10;
+}
+
+/* ============================
+   THEME SWITCH (Integrato)
+   ============================ */
+/* Rimuoviamo il position: fixed per farlo stare nella navbar */
+#theme-switch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: var(--base-variant, rgba(0,0,0,0.05));
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#theme-switch:hover {
+  background-color: rgba(0,0,0,0.1);
+}
+
+.darkmode #theme-switch {
+  background-color: rgba(255,255,255,0.1);
+}
+
+#theme-switch img {
+  width: 20px;
+  height: 20px;
+}
+
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+/* Logica icone */
+body.darkmode .icon-sun { display: block; }
+body.darkmode .icon-moon { display: none; }
+
+/* ============================
+   MENU DESKTOP
+   ============================ */
+.nav-menu ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: 0.3s;
+}
+
+.nav-link:hover {
+  color: var(--accent-color);
+}
+
+/* ============================
+   RESPONSIVE (Mobile/Tablet)
+   ============================ */
+@media (max-width: 992px) {
+  
+  /* Mostra Hamburger a sinistra */
+  .hambourger_menu {
+    display: block;
+  }
+
+  /* Nascondi il menu desktop classico */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Parte da sinistra */
+    width: 70%; /* Larghezza cassetto */
+    height: 100vh;
+    background: var(--card-bg, #fff);
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    transition: 0.3s ease-in-out;
+    z-index: 999; /* Sotto la navbar ma sopra il contenuto */
+    display: flex;
+    flex-direction: column;
+    padding-top: 100px; /* Spazio per non finire sotto la navbar */
+  }
+  
+  /* Fix Dark Mode per il menu mobile */
+  body.darkmode .nav-menu {
+    background: #1a1a1a;
+  }
+
+  .nav-menu.active {
+    left: 0; /* Entra in scena */
+  }
+
+  .nav-menu ul {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  /* POSIZIONAMENTO CRUCIALE LOGO AL CENTRO */
+  .nav-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Nascondi elementi non necessari su mobile se vuoi */
+  .logo-text {
+    display: none;
+  }
+}
+
+
+/* ---------------------------------------------------------------- */
+/* ============================
+   NAVBAR CONTAINER & LAYOUT
+   ============================ */
+
+/* La barra principale */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%); /* Centra la navbar stessa nella pagina */
+  width: 90%;
+  max-width: 1200px;
+  height: 70px;
+  
+  /* Stile Vetro */
+  background: rgba(255, 255, 255, 0.8); 
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  
+  z-index: 1000;
+  transition: all 0.4s ease;
+  padding: 0 20px; /* Spazio interno laterale */
+}
+
+/* Nascondi navbar allo scroll (gestito da JS) */
+.navbar.hidden {
+  transform: translate(-50%, -100px); /* Sale verso l'alto */
+  opacity: 0;
+}
+
+/* Il contenitore interno che gestisce l'allineamento */
+.nav-container {
+  display: flex;
+  justify-content: space-between; /* Spinge A (sx) e C (dx) agli estremi */
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative; /* FONDAMENTALE per il logo assoluto */
+}
+
+/* ============================
+   1. SINISTRA: HAMBURGER
+   ============================ */
+.hambourger_menu {
+  display: flex; /* Sempre visibile come richiesto */
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-primary, #333);
+  cursor: pointer;
+  z-index: 20; /* Sopra al menu a tendina */
+  padding: 10px;
+  transition: color 0.3s;
+}
+
+.hambourger_menu:hover {
+  color: var(--accent-color, #0056b3);
+}
+
+/* ============================
+   2. CENTRO: LOGO (Absolute)
+   ============================ */
+.nav-logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%); /* Centratura matematica perfetta */
+  display: flex;
+  align-items: center;
+  z-index: 20;
+}
+
+.nav-logo img {
+  height: 40px; /* Regola la dimensione del logo */
+  width: auto;
+}
+
+/* ============================
+   3. DESTRA: AZIONI (Tema + Search)
+   ============================ */
+.nav-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 15px; /* Spazio tra search e bottone tema */
+  z-index: 20;
+}
+
+/* Bottone Tema Switch */
+#theme-switch {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.1);
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#theme-switch:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+#theme-switch img {
+  width: 22px;
+  height: 22px;
+}
+
+/* Gestione icone Sole/Luna */
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+body.darkmode .icon-sun { display: block; }
+body.darkmode .icon-moon { display: none; }
+
+/* Barra di Ricerca (Opzionale) */
+.nav-search {
+  display: flex;
+  align-items: center;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  background: rgba(0,0,0,0.05);
+  border-radius: 20px;
+  padding: 5px 10px;
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 120px; /* Larghezza fissa per non schiacciare il logo */
+  font-size: 0.9rem;
+}
+
+.search-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+/* ============================
+   MENU A TENDINA (Overlay)
+   ============================ */
+/* Il menu è nascosto di default e appare cliccando l'hamburger */
+.nav-menu {
+  position: fixed;
+  top: 0;
+  left: -100%; /* Fuori schermo a sinistra */
+  width: 300px; /* Larghezza del cassetto */
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  box-shadow: 10px 0 30px rgba(0,0,0,0.1);
+  transition: left 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+  z-index: 10; /* Sotto al bottone hamburger ma sopra il sito */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-menu.active {
+  left: 0; /* Entra nello schermo */
+}
+
+.nav-menu ul {
+  list-style: none;
+  padding: 0;
+  text-align: center;
+}
+
+.nav-menu ul li {
+  margin: 25px 0;
+}
+
+.nav-menu a {
+  text-decoration: none;
+  font-size: 1.5rem;
+  color: #333;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.nav-menu a:hover {
+  color: var(--accent-color, #0056b3);
+}
+
+/* ============================
+   DARK MODE OVERRIDES
+   ============================ */
+body.darkmode .navbar {
+  background: rgba(20, 20, 20, 0.8);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+body.darkmode .hambourger_menu {
+  color: #fff;
+}
+
+body.darkmode .nav-menu {
+  background: rgba(20, 20, 20, 0.98);
+}
+
+body.darkmode .nav-menu a {
+  color: #fff;
+}
+
+body.darkmode .search-form {
+  background: rgba(255,255,255,0.1);
+}
+
+body.darkmode .search-input {
+  color: #fff;
+}
+
+body.darkmode #theme-switch {
+  border-color: rgba(255,255,255,0.2);
+}
+
+/* ============================
+   RESPONSIVE (Mobile)
+   ============================ */
+@media (max-width: 768px) {
+  .search-input {
+    width: 80px; /* Riduci search su schermi piccoli */
+  }
+  
+  .nav-menu {
+    width: 100%; /* Menu a tutto schermo su mobile */
+  }
+}
+
+/* ------------------------------------------------------------- */
+/* ============================
+   STILI BASE (NAVBAR CONTAINER)
+   ============================ */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 1400px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  padding: 0 25px;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative; /* Necessario per il logo assoluto */
+}
+
+/* --- LOGO SEMPRE AL CENTRO (Assoluto) --- */
+.nav-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+.nav-logo img { height: 40px; width: auto; }
+
+/* --- GRUPPO DI DESTRA (Sempre visibile) --- */
+.nav-actions-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 20;
+}
+
+/* --- THEME SWITCH --- */
+#theme-switch {
+  width: 35px; height: 35px; border-radius: 50%; border: none;
+  background: rgba(0,0,0,0.05); cursor: pointer; display: grid; place-items: center;
+}
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+body.darkmode .icon-sun { display: block; }
+body.darkmode .icon-moon { display: none; }
+
+/* ============================
+   COMPORTAMENTO DESKTOP (> 992px)
+   ============================ */
+@media (min-width: 993px) {
+  
+  /* Nascondi l'hamburger su PC */
+  .hambourger_menu {
+    display: none; 
+  }
+
+  /* Mostra i link orizzontalmente a sinistra */
+  .nav-menu ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .nav-menu a {
+    text-decoration: none;
+    color: var(--text-color, #333);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .nav-menu a:hover { color: var(--accent-color, #0056b3); }
+  
+  /* Dark mode fix desktop */
+  body.darkmode .nav-menu a { color: #fff; }
+}
+
+/* ============================
+   COMPORTAMENTO MOBILE (< 992px)
+   ============================ */
+@media (max-width: 992px) {
+
+  /* Mostra Hamburger a sinistra */
+  .hambourger_menu {
+    display: block;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 50; /* Sopra a tutto */
+    color: var(--text-color, #333);
+  }
+  
+  body.darkmode .hambourger_menu { color: #fff; }
+
+  /* Nascondi i link e trasformali in Drawer */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Fuori schermo */
+    width: 100%; /* Tutto schermo */
+    height: 100vh;
+    background: rgba(255,255,255,0.98);
+    backdrop-filter: blur(20px);
+    transition: 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 40; /* Sotto l'hamburger ma sopra il resto */
+  }
+
+  /* Classe attiva aggiunta da React */
+  .nav-menu.active {
+    left: 0;
+  }
+
+  .nav-menu ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+  }
+
+  .nav-menu a {
+    font-size: 1.5rem;
+    color: #333;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  
+  /* Dark mode fix mobile menu */
+  body.darkmode .nav-menu { background: rgba(10,10,10,0.98); }
+  body.darkmode .nav-menu a { color: #fff; }
+}
+/* ------------------------------------------------------------------ */
+/* --- LAYOUT GENERALE NAVBAR --- */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  max-width: 1400px;
+  height: 70px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  padding: 0 20px;
+}
+
+.navbar.hidden {
+  transform: translate(-50%, -150%);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* --- LOGO CENTRALE (Sempre Assoluto) --- */
+.nav-logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+}
+.nav-logo img { height: 40px; width: auto; }
+
+/* --- LATO DESTRO (Sempre visibile) --- */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  z-index: 20;
+}
+
+/* Stili bottone tema */
+#theme-switch {
+  width: 35px; height: 35px; border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.1); background: transparent;
+  cursor: pointer; display: grid; place-items: center;
+}
+.icon-sun { display: none; }
+.icon-moon { display: block; }
+
+/* =========================================
+   VERSIONE DESKTOP (Schermi grandi)
+   ========================================= */
+@media (min-width: 992px) {
+  
+  /* Nascondi l'hamburger */
+  .hambourger_menu {
+    display: none;
+  }
+
+  /* Mostra i link in riga a sinistra */
+  .nav-links {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.3s;
+  }
+
+  /* Hover effect desktop */
+  .nav-links li a:hover {
+    color: #0056b3; /* Colore accento */
+  }
+
+  /* Dark mode desktop */
+  body.darkmode .nav-links li a { color: #fff; }
+  body.darkmode .nav-links li a:hover { color: #FFD700; }
+}
+
+/* =========================================
+   VERSIONE MOBILE (Schermi piccoli)
+   ========================================= */
+@media (max-width: 991px) {
+
+  /* Mostra Hamburger */
+  .hambourger_menu {
+    display: block;
+    background: transparent; border: none; font-size: 1.5rem; cursor: pointer;
+    z-index: 50; color: #333;
+  }
+
+  /* Nascondi i link normali e trasformali in Drawer */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: -100%; /* Nascosto a sinistra */
+    width: 100%;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.98);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+    transition: 0.4s ease;
+    z-index: 40; /* Sotto hamburger, sopra contenuto */
+  }
+
+  /* Quando l'hamburger è cliccato */
+  .nav-links.mobile-active {
+    left: 0;
+  }
+
+  .nav-links li a {
+    font-size: 1.5rem;
+    color: #333;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  
+  /* Dark mode Mobile */
+  body.darkmode .hambourger_menu { color: #fff; }
+  body.darkmode .nav-links { background: #111; }
+  body.darkmode .nav-links li a { color: #fff; }
+}
+
+/* --- DARK MODE GENERALE --- */
+body.darkmode .navbar {
+  background: rgba(20, 20, 20, 0.9);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+body.darkmode .icon-sun { display: block; }
+body.darkmode .icon-moon { display: none; }
+body.darkmode #theme-switch { border-color: rgba(255,255,255,0.2); }
+
+
+/* --------------------------------------------------- */
+/* ============================
+   NAVBAR CONTAINER
+   ============================ */
+.navbar {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 95%;
+  max-width: 1400px;
+  height: 70px;
+  
+  /* Sfondo sfocato chiaro */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  
+  /* --- MODIFICA QUI: Bordo Grigio per Light Mode --- */
+  border: 1px solid rgba(0, 0, 0, 0.15); /* Ora il bordo si vede! */
+  box-shadow: 0 5px 20px rgba(0,0,0,0.05); /* Un'ombra leggera aiuta a staccarla */
+  
+  border-radius: 20px;
+  z-index: 1000;
+  transition: all 0.4s ease;
+  padding: 0 20px;
+}
+
+/* Nascondi allo scroll (se usata) */
+.navbar.hidden {
+  transform: translate(-50%, -150%);
+}
+
+/* ============================
+   DARK MODE OVERRIDES
+   ============================ */
+body.darkmode .navbar {
+  /* Sfondo sfocato scuro */
+  background: rgba(20, 20, 20, 0.85);
+  
+  /* --- MODIFICA QUI: Bordo Bianco per Dark Mode --- */
+  border: 1px solid rgba(255, 255, 255, 0.2); 
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* ------------------------------------------------------- */
+/* ==============================================
+   FIX EMERGENZA ORGANIGRAMMA
+   ============================================== */
+
+/* 1. Forza il testo a essere scuro (per vederlo sui disegnini chiari) */
+.chi-siamo-container, 
+.org-container,
+.page-wrapper {
+  color: #121212 !important; /* Testo nero */
+}
+
+/* 2. Rendi visibili le linee di connessione (che prima erano bianche o grigio chiaro) */
+.connector-path,
+.line-connector,
+.connector-vertical,
+.connector {
+  background: #333 !important; /* Linee scure ben visibili */
+  background-color: #333 !important;
+}
+
+/* 3. Assicurati che il contenitore non sia nascosto */
+.org-visual-section, 
+.graphic-side, 
+.sticky-wrapper,
+.org-sticky-wrapper {
+  opacity: 1 !important;
+  visibility: visible !important;
+  z-index: 10; /* Assicura che stia sopra lo sfondo ma sotto la navbar */
+}
+
+/* 4. Sistema i titoli che potrebbero essere rimasti bianchi */
+.text-column h1, 
+.text-side h1,
+.hub-content h2 {
+  color: #000 !important;
+  text-shadow: 0 2px 10px rgba(255,255,255, 0.5); /* Alone bianco per leggere meglio */
+}
+
+/* 5. Eccezione: Mantieni bianco il testo dentro le CARD colorate o nel cerchio nero */
+.team-card, 
+.info-card, 
+.central-hub,
+.main-hub,
+.hub-circle {
+  color: #fff !important; /* Qui il testo deve rimanere bianco */
+}
+
+.team-card h4, 
+.info-card h4 {
+  color: #fff !important;
+}
+
+/* ==============================================
+   FINE FIX
+   ============================================== */

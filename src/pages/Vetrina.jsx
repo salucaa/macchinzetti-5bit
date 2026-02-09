@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useState, useEffect } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Articolo1 from '../../immagini/articolo1.jpeg'
@@ -6,10 +7,18 @@ import Articolo3 from '../../immagini/articolo3.jpeg'
 import Articolo4 from '../../immagini/articolo4.jpeg'
 import Articolo5 from '../../immagini/articolo5.jpeg'
 import Articolo6 from '../../immagini/articolo6.jpeg'
+=======
+import { useState } from 'react'
+import Articolo1 from '../../immagini/articoli/cartoncinoWeb.jpeg' // Corretto
+import Articolo2 from '../../immagini/articoli/articolo1.jpeg' // Cambiato da .jpg a .jpeg
+import Articolo3 from '../../immagini/articoli/articolo2.jpeg' // Corretto
+import Articolo4 from '../../immagini/articoli/articolo1.jpeg' // Corretto (esiste anche .jpg, ma .jpeg è più sicuro)
+import Articolo5 from '../../immagini/articoli/articolo5.jpeg' // Corretto
+import Articolo6 from '../../immagini/articoli/articolo6.jpeg' // Corretto
+>>>>>>> 9935c61 (mega commit)
 import Footer from '../components/Footer'
-
 const prodotti = [
-  { nome: 'Penna', categoria: 'Cancelleria', prezzo: '€ 24,99', img: Articolo4, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Penna', categoria: 'Cancelleria', prezzo: '€ 24,99', img: Articolo1, badge: 'disponibile', badgeText: 'Disponibile' },
   { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo1, badge: 'non-disponibile', badgeText: 'Esaurito' },
   { nome: 'Chiavetta USB', categoria: 'Elettronica', prezzo: '€ 15,00', img: Articolo5, badge: 'pochi-rimasti', badgeText: 'Pochi rimasti' },
   { nome: 'Matita', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo3, badge: 'non-disponibile', badgeText: 'Esaurito' },

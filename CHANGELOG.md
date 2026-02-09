@@ -21,6 +21,7 @@ Tutti i cambiamenti degni di nota a questo progetto saranno documentati in quest
 
 - **2026-01-19**: Modifica Changelog.md (a643df6)
 - **2026-01-21**: Coretto navbar (b30ed06)
+- **2026-01-22**: Problema makefile e gitcliff (a367ed7)
 
 ### <!-- 10 -->💼 Other
 
