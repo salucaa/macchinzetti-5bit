@@ -8,10 +8,34 @@ import Volantino4 from '../../immagini/volantini/volantino4.jpg'
 import Volantino5 from '../../immagini/volantini/volantino5.jpg'
 import Footer from '../components/Footer'
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 30 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, delay: i * 0.1, ease: 'easeOut' },
+  }),
+}
+
+const stats = [
+  { icon: 'fa-box-open', number: '9+', label: 'Prodotti' },
+  { icon: 'fa-calendar-check', number: '2', label: 'Anni di attività' },
+  { icon: 'fa-user-group', number: '25+', label: 'Studenti coinvolti' },
+  { icon: 'fa-school', number: '5B', label: 'Classe IT' },
+]
+
+const features = [
+  { icon: 'fa-pen-ruler', title: 'Cancelleria', desc: 'Penne, matite, gomme e fogli protocollo sempre disponibili quando ne hai bisogno.' },
+  { icon: 'fa-location-dot', title: 'Piano Terra', desc: 'Trovi la macchinetta nella caffetteria del piano terra, comoda e accessibile a tutti.' },
+  { icon: 'fa-coins', title: 'Gettoni', desc: 'Acquista i gettoni dagli studenti responsabili e usali per i tuoi acquisti alla macchinetta.' },
+  { icon: 'fa-heart', title: 'Sostieni il progetto', desc: 'Ogni acquisto sostiene la cooperativa scolastica e i progetti futuri della classe.' },
+]
+
 export default function Home() {
   return (
     <>
       <main>
+        {/* === HERO === */}
         <section className="hero">
           <div className="hero-bg" style={{ backgroundImage: `url(${HeroBg})` }}></div>
           <div className="hero-overlay"></div>
@@ -72,71 +96,91 @@ export default function Home() {
           </div>
         </section>
 
+        {/* === STATS === */}
         <section className="stats-strip">
-          <div className="stat-item">
-            <span className="stat-number">9+</span>
-            <span className="stat-label">Prodotti</span>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-item">
-            <span className="stat-number">2</span>
-            <span className="stat-label">Anni di attività</span>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-item">
-            <span className="stat-number">25+</span>
-            <span className="stat-label">Studenti coinvolti</span>
-          </div>
-          <div className="stat-divider"></div>
-          <div className="stat-item">
-            <span className="stat-number">5B</span>
-            <span className="stat-label">Classe IT</span>
-          </div>
+          {stats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              className="stat-item"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              custom={i}
+            >
+              <div className="stat-icon">
+                <i className={`fa-solid ${stat.icon}`}></i>
+              </div>
+              <span className="stat-number">{stat.number}</span>
+              <span className="stat-label">{stat.label}</span>
+            </motion.div>
+          ))}
         </section>
 
+        {/* === COME FUNZIONA === */}
         <section className="home-section">
           <div className="section-header">
-            <span className="section-tag">Come funziona</span>
-            <h2 className="section-title">Tutto ciò che ti serve, in un unico posto</h2>
-            <p className="section-desc">Il distributore automatico della scuola, gestito interamente dagli studenti della cooperativa School 4 Life</p>
+            <motion.span
+              className="section-tag"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+            >Come funziona</motion.span>
+            <motion.h2
+              className="section-title"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >Tutto ciò che ti serve, in un unico posto</motion.h2>
+            <motion.p
+              className="section-desc"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              custom={1}
+            >Il distributore automatico della scuola, gestito interamente dagli studenti della cooperativa School 4 Life</motion.p>
           </div>
 
           <div className="features-grid">
-            <div className="feature-card">
-              <div className="feature-icon-wrap">
-                <i className="fa-solid fa-pen-ruler"></i>
-              </div>
-              <h3>Cancelleria</h3>
-              <p>Penne, matite, gomme e fogli protocollo sempre disponibili quando ne hai bisogno.</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon-wrap">
-                <i className="fa-solid fa-location-dot"></i>
-              </div>
-              <h3>Piano Terra</h3>
-              <p>Trovi la macchinetta nella caffetteria del piano terra, comoda e accessibile a tutti.</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon-wrap">
-                <i className="fa-solid fa-coins"></i>
-              </div>
-              <h3>Gettoni</h3>
-              <p>Acquista i gettoni dagli studenti responsabili e usali per i tuoi acquisti alla macchinetta.</p>
-            </div>
-            <div className="feature-card">
-              <div className="feature-icon-wrap">
-                <i className="fa-solid fa-heart"></i>
-              </div>
-              <h3>Sostieni il progetto</h3>
-              <p>Ogni acquisto sostiene la cooperativa scolastica e i progetti futuri della classe.</p>
-            </div>
+            {features.map((feat, i) => (
+              <motion.div
+                key={feat.title}
+                className="feature-card"
+                variants={fadeUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                custom={i}
+                whileHover={{ y: -8, transition: { duration: 0.2 } }}
+              >
+                <div className="feature-icon-wrap">
+                  <i className={`fa-solid ${feat.icon}`}></i>
+                </div>
+                <h3>{feat.title}</h3>
+                <p>{feat.desc}</p>
+              </motion.div>
+            ))}
           </div>
         </section>
 
+        {/* === VOLANTINI === */}
         <section className="home-section slider-section">
           <div className="section-header">
-            <span className="section-tag">La nostra storia</span>
-            <h2 className="section-title">I nostri volantini</h2>
+            <motion.span
+              className="section-tag"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+            >La nostra storia</motion.span>
+            <motion.h2
+              className="section-title"
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >I nostri volantini</motion.h2>
           </div>
           <div className="slider">
             <div className="slide-track">
@@ -154,11 +198,31 @@ export default function Home() {
           </div>
         </section>
 
+        {/* === CTA === */}
         <section className="home-cta-banner">
           <div className="cta-banner-content">
-            <h2>Pronto a scoprire i nostri prodotti?</h2>
-            <p>Dai un'occhiata alla vetrina e trova tutto ciò di cui hai bisogno per la scuola.</p>
-            <Link to="/vetrina" className="btn-primary">Vai alla Vetrina <i className="fa-solid fa-arrow-right"></i></Link>
+            <motion.h2
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+            >Pronto a scoprire i nostri prodotti?</motion.h2>
+            <motion.p
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              custom={1}
+            >Dai un'occhiata alla vetrina e trova tutto ciò di cui hai bisogno per la scuola.</motion.p>
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              custom={2}
+            >
+              <Link to="/vetrina" className="btn-primary">Vai alla Vetrina <i className="fa-solid fa-arrow-right"></i></Link>
+            </motion.div>
           </div>
         </section>
       </main>

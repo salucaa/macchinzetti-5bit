@@ -84,9 +84,9 @@ export default function Navbar() {
             </button>
 
             <ul className={`nav-links${hamburgerOpen ? ' mobile-active' : ''}`}>
+              <li><Link to="/chi-siamo" className="nav-link" onClick={closeMenu}><i className="fa-solid fa-users"></i> Chi Siamo</Link></li>
               <li><Link to="/vetrina" className="nav-link" onClick={closeMenu}><i className="fa-solid fa-store"></i> Vetrina</Link></li>
               <li><Link to="/sostieni" className="nav-link" onClick={closeMenu}><i className="fa-solid fa-heart"></i> Sostieni</Link></li>
-              <li><Link to="/chi-siamo" className="nav-link" onClick={closeMenu}><i className="fa-solid fa-users"></i> Chi Siamo</Link></li>
               <li><Link to="/faqs" className="nav-link" onClick={closeMenu}><i className="fa-solid fa-circle-question"></i> FAQS</Link></li>
             </ul>
 

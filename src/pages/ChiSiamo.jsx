@@ -86,7 +86,6 @@ export default function ChiSiamo() {
               transition={{ duration: 0.6, type: 'spring', stiffness: 150, damping: 12 }}
             >
               <img src={Logo2} alt="S4L" className="org-hub-logo" />
-              <span className="org-hub-label">School4Life</span>
             </motion.div>
 
             {/* Linee SVG */}

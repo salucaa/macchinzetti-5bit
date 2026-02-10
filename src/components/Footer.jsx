@@ -3,40 +3,73 @@ import Logo2 from '../../immagini/navbar/logo2.png'
 
 export default function Footer() {
   return (
-    <footer>
-      <div className="footer-main-content">
-        <div className="footer-column footer-nav">
-          <Link to="/contatti">Contatti</Link>
-          <Link to="/chi-siamo">Chi siamo</Link>
-          <Link to="/sostieni">Supportaci</Link>
-          <Link to="/faqs">Domande frequenti</Link>
-        </div>
+    <footer className="site-footer">
+      <div className="footer-grid">
 
-        <div className="footer-column footer-branding">
+        {/* Colonna 1: Logo + descrizione */}
+        <div className="footer-col footer-brand">
           <Link to="/">
-            <img src={Logo2} alt="Logo" className="footer-logo" />
+            <img src={Logo2} alt="School4Life" className="footer-logo" />
           </Link>
-          <p className="copyright">&copy; 2026 School4Life</p>
-          <div className="legal-links">
-            <Link to="/regole">Regole di Utilizzo</Link>
-            <Link to="/privacy">Informativa Privacy</Link>
+          <p className="footer-desc">
+            La cooperativa scolastica dell'ISITP Manzetti. Cancelleria, igiene e gadget gestiti dagli studenti.
+          </p>
+          <div className="footer-socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <i className="fa-brands fa-instagram"></i>
+            </a>
+            <a href="mailto:info@s4l.it" aria-label="Email">
+              <i className="fa-solid fa-envelope"></i>
+            </a>
           </div>
         </div>
 
-        <div className="footer-column footer-contact">
-          <div className="contact-item">
-            <span>Email: info@s4l.it</span>
-            <i className="fa-solid fa-envelope"></i>
-          </div>
-          <div className="contact-item">
-            <div className="school-info">
-              <strong>ISITP Manzetti</strong><br />
-              Classe 5A IT<br />
-              A.S. 2025/2026
-            </div>
-            <i className="fa-solid fa-building"></i>
-          </div>
+        {/* Colonna 2: Collegamenti rapidi */}
+        <div className="footer-col">
+          <h3 className="footer-heading">Collegamenti Rapidi</h3>
+          <ul className="footer-list">
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/chi-siamo">Chi Siamo</Link></li>
+            <li><Link to="/vetrina">Vetrina</Link></li>
+            <li><Link to="/sostieni">Sostieni</Link></li>
+            <li><Link to="/contatti">Contatti</Link></li>
+          </ul>
         </div>
+
+        {/* Colonna 3: Categorie */}
+        <div className="footer-col">
+          <h3 className="footer-heading">Categorie</h3>
+          <ul className="footer-list">
+            <li><Link to="/vetrina">Cancelleria</Link></li>
+            <li><Link to="/vetrina">Igiene</Link></li>
+            <li><Link to="/vetrina">Elettronica</Link></li>
+            <li><Link to="/vetrina">Gadget</Link></li>
+          </ul>
+        </div>
+
+        {/* Colonna 4: Info */}
+        <div className="footer-col">
+          <h3 className="footer-heading">Info</h3>
+          <p className="footer-info-text">
+            <strong>ISITP Manzetti</strong><br />
+            Classe 5B IT<br />
+            A.S. 2025/2026
+          </p>
+          <p className="footer-info-text">
+            <i className="fa-solid fa-envelope"></i> info@s4l.it
+          </p>
+        </div>
+
+      </div>
+
+      {/* Bottom bar */}
+      <div className="footer-bottom">
+        <div className="footer-legal">
+          <Link to="/privacy">Privacy Policy</Link>
+          <Link to="/cookies">Cookie Policy</Link>
+          <Link to="/regole">Regole di Utilizzo</Link>
+        </div>
+        <p className="footer-copy">&copy; {new Date().getFullYear()} School4Life. Tutti i diritti riservati.</p>
       </div>
     </footer>
   )

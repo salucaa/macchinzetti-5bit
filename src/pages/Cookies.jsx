@@ -1,26 +1,44 @@
+import { motion } from 'framer-motion'
 import Footer from '../components/Footer'
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 25 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, delay: i * 0.1, ease: 'easeOut' },
+  }),
+}
 
 export default function Cookies() {
   return (
     <div className="page-wrapper">
       <main className="legal-section">
-        <h1>Cookie Policy</h1>
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >Cookie Policy</motion.h1>
 
-        <p>
+        <motion.p
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
           Questo sito utilizza cookie per migliorare l'esperienza di navigazione
           degli utenti e per raccogliere informazioni sull'uso del sito.
-        </p>
+        </motion.p>
 
-        <section>
+        <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0}>
           <h2>Cosa sono i cookie</h2>
           <p>
             I cookie sono piccoli file di testo che i siti visitati inviano al
             dispositivo dell'utente, dove vengono memorizzati per poi essere
             ritrasmessi agli stessi siti alla visita successiva.
           </p>
-        </section>
+        </motion.section>
 
-        <section>
+        <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1}>
           <h2>Tipologie di cookie utilizzati</h2>
 
           <h3>Cookie tecnici</h3>
@@ -36,9 +54,9 @@ export default function Cookies() {
             video o statistiche) che possono installare cookie sul dispositivo
             dell'utente.
           </p>
-        </section>
+        </motion.section>
 
-        <section>
+        <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2}>
           <h2>Gestione dei cookie</h2>
           <p>
             L'utente può decidere se accettare o meno i cookie direttamente dal proprio
@@ -52,9 +70,9 @@ export default function Cookies() {
             <li><strong>Safari:</strong> Preferenze → Privacy</li>
             <li><strong>Edge:</strong> Impostazioni → Cookie e autorizzazioni sito</li>
           </ul>
-        </section>
+        </motion.section>
 
-        <section>
+        <motion.section variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={3}>
           <h2>Modifiche a questa Cookie Policy</h2>
           <p>
             Il titolare del sito si riserva il diritto di modificare la presente Cookie
@@ -64,7 +82,7 @@ export default function Cookies() {
           <p>
             Ultimo aggiornamento: <strong>Gennaio 2026</strong>
           </p>
-        </section>
+        </motion.section>
       </main>
       <Footer />
     </div>

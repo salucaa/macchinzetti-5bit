@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
 import Footer from '../components/Footer'
 
 const faqData = [
@@ -21,6 +22,20 @@ const faqData = [
   },
 ]
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 25 },
+  visible: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.4, delay: i * 0.08, ease: 'easeOut' },
+  }),
+}
+
+const answerVariant = {
+  collapsed: { height: 0, opacity: 0, marginTop: 0 },
+  expanded: { height: 'auto', opacity: 1, marginTop: 10, transition: { duration: 0.35, ease: 'easeOut' } },
+}
+
 export default function FAQs() {
   const [activeIndex, setActiveIndex] = useState(null)
 
@@ -31,18 +46,45 @@ export default function FAQs() {
   return (
     <div className="page-wrapper">
       <main className="faq-section">
-        <h1>Domande Frequenti (FAQS)</h1>
+        <motion.h1
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+        >Domande Frequenti (FAQS)</motion.h1>
         <div className="faq-container">
           {faqData.map((faq, i) => (
-            <div className={`faq-item${activeIndex === i ? ' active' : ''}`} key={i}>
+            <motion.div
+              className={`faq-item${activeIndex === i ? ' active' : ''}`}
+              key={i}
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              custom={i}
+            >
               <button className="faq-question" onClick={() => toggleFaq(i)}>
                 {faq.domanda}
-                <span className={`toggle-icon${activeIndex === i ? ' open' : ''}`}>+</span>
+                <motion.span
+                  className="toggle-icon"
+                  animate={{ rotate: activeIndex === i ? 45 : 0 }}
+                  transition={{ duration: 0.25 }}
+                >+</motion.span>
               </button>
-              <div className="faq-answer">
-                <p>{faq.risposta}</p>
-              </div>
-            </div>
+              <AnimatePresence>
+                {activeIndex === i && (
+                  <motion.div
+                    className="faq-answer"
+                    variants={answerVariant}
+                    initial="collapsed"
+                    animate="expanded"
+                    exit="collapsed"
+                    style={{ overflow: 'hidden' }}
+                  >
+                    <p>{faq.risposta}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </motion.div>
           ))}
         </div>
       </main>

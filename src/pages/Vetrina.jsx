@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import Articolo1 from '../../immagini/articoli/articolo1.jpeg'
 import Articolo2 from '../../immagini/articoli/articolo2.jpeg'
 import Articolo3 from '../../immagini/articoli/articolo3.jpeg'
-import Articolo4 from '../../immagini/articoli/articolo4.jpeg'
 import Articolo5 from '../../immagini/articoli/articolo5.jpeg'
 import Articolo6 from '../../immagini/articoli/articolo6.jpeg'
 import Footer from '../components/Footer'
+
 const prodotti = [
   { nome: 'Penna', categoria: 'Cancelleria', prezzo: '€ 24,99', img: Articolo1, badge: 'disponibile', badgeText: 'Disponibile' },
   { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '€ 5,00', img: Articolo1, badge: 'non-disponibile', badgeText: 'Esaurito' },
@@ -29,11 +29,13 @@ export default function Vetrina() {
     if (q) setSearchText(q)
   }, [searchParams])
 
-  const filtered = prodotti.filter(p => {
+  const filtered = useMemo(() => {
     const s = searchText.toLowerCase().trim()
-    if (!s) return true
-    return p.nome.toLowerCase().includes(s) || p.categoria.toLowerCase().includes(s)
-  })
+    if (!s) return prodotti
+    return prodotti.filter(p =>
+      p.nome.toLowerCase().includes(s) || p.categoria.toLowerCase().includes(s)
+    )
+  }, [searchText])
 
   return (
     <div className="page-wrapper">
@@ -59,9 +61,13 @@ export default function Vetrina() {
 
         <div className={`grid-container${viewMode === 'list' ? ' list-view' : ''}`}>
           {filtered.map((p, i) => (
-            <div className="card" key={i}>
+            <div
+              className="card card-animate"
+              key={p.nome}
+              style={{ animationDelay: `${i * 0.04}s` }}
+            >
               <span className={`badge ${p.badge}`}>{p.badgeText}</span>
-              <img src={p.img} alt={p.nome} className="card-img" />
+              <img src={p.img} alt={p.nome} className="card-img" loading="lazy" />
               <h3 className="card-title">{p.nome}</h3>
               <p>Categoria: {p.categoria}</p>
               <p className="card-price">{p.prezzo}</p>
@@ -71,7 +77,7 @@ export default function Vetrina() {
 
         {filtered.length === 0 && (
           <div style={{ textAlign: 'center', padding: '50px', color: 'var(--secondary-text)' }}>
-            <i className="fa-solid fa-magnifying-glass" style={{ fontSize: '3rem', marginBottom: '20px', color: 'var(--accent-color)' }}></i>
+            <i className="fa-solid fa-magnifying-glass" style={{ fontSize: '3rem', marginBottom: '20px', display: 'block', color: 'var(--accent-color)' }}></i>
             <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
           </div>
         )}
