@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import Logo2 from '../../immagini/navbar/logo2.png'
+import Logo2 from '../../immagini/navbar/logo2.png'     // Logo Giallo (per Dark Mode)
+import Logo2Blu from '../../immagini/navbar/logo2Blu.png' // Logo Blu (per Light Mode)
 import SunIcon from '../../immagini/navbar/sole.svg'
 import MoonIcon from '../../immagini/navbar/luna.svg'
 
@@ -9,10 +10,18 @@ export default function Navbar() {
   const navRef = useRef(null)
   const [hamburgerOpen, setHamburgerOpen] = useState(false)
   const [searchText, setSearchText] = useState('')
+  
+  // 1. Aggiungiamo uno stato per il tema (default 'light')
+  const [theme, setTheme] = useState('light')
 
   useEffect(() => {
-    if (localStorage.getItem('theme') === 'dark') {
+    // 2. Controlliamo il localStorage al caricamento per settare lo stato corretto
+    const savedTheme = localStorage.getItem('theme')
+    if (savedTheme === 'dark') {
       document.body.classList.add('darkmode')
+      setTheme('dark')
+    } else {
+      setTheme('light')
     }
 
     const onScroll = () => {
@@ -29,12 +38,15 @@ export default function Navbar() {
 
   const toggleTheme = () => {
     const body = document.body
+    // 3. Aggiorniamo sia la classe del body che lo stato React
     if (body.classList.contains('darkmode')) {
       body.classList.remove('darkmode')
       localStorage.setItem('theme', 'light')
+      setTheme('light') // Passa al logo Blu
     } else {
       body.classList.add('darkmode')
       localStorage.setItem('theme', 'dark')
+      setTheme('dark') // Passa al logo Giallo
     }
   }
 
@@ -47,9 +59,13 @@ export default function Navbar() {
       <nav id="myNavbar" className="navbar" ref={navRef}>
         <div className="nav-container">
 
-          {/* SINISTRA: Logo */}
+          {/* SINISTRA: Logo Dinamico */}
           <Link to="/" className="nav-logo">
-            <img src={Logo2} alt="logo S4L" />
+            {/* 4. Logica condizionale: Se è dark usa Logo2, altrimenti Logo2Blu */}
+            <img 
+              src={theme === 'dark' ? Logo2 : Logo2Blu} 
+              alt="logo S4L" 
+            />
           </Link>
 
           {/* CENTRO: Barra di ricerca */}
@@ -78,7 +94,6 @@ export default function Navbar() {
 
           {/* DESTRA: Link + Tema */}
           <div className="nav-right">
-            {/* Hamburger (solo mobile) */}
             <button className="hambourger_menu" onClick={() => setHamburgerOpen(!hamburgerOpen)}>
               <i className={`fa-solid ${hamburgerOpen ? 'fa-xmark' : 'fa-bars'}`}></i>
             </button>
