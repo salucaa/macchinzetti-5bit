@@ -1,4 +1,5 @@
-import { Routes, Route } from 'react-router-dom'
+import { useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Vetrina from './pages/Vetrina.jsx'
 import ChiSiamo from './pages/ChiSiamo.jsx'
@@ -10,9 +11,16 @@ import Contatti from './pages/Contatti.jsx'
 import Regole from './pages/Regole.jsx'
 import Navbar from './components/Navbar.jsx'
 
+function ScrollToTop() {
+  const { pathname } = useLocation()
+  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  return null
+}
+
 export default function App() {
   return (
     <div className="app-wrapper">
+      <ScrollToTop />
       <Navbar />
 
       <Routes>
