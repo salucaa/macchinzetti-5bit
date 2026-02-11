@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import HeroBg from '../../immagini/volantini/volantino4.jpg'
-import Volantino1 from '../../immagini/volantini/volantino1.jpg'
+import Volantino1 from '../../immagini/articoli/cartoncinoWebBianco.png'
 import Volantino2 from '../../immagini/volantini/volantino2.jpg'
 import Volantino3 from '../../immagini/volantini/volantino3.jpg'
 import Volantino4 from '../../immagini/volantini/volantino4.jpg'
-import Volantino5 from '../../immagini/volantini/volantino5.jpg'
+import Volantino5 from '../../immagini/articoli/cartoncinoWeb.png'
 import Footer from '../components/Footer'
 
 const fadeUp = {
