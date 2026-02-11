@@ -1,21 +1,40 @@
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Logo2 from '../../immagini/navbar/logo2.png'
+// CORREZIONE QUI: Il nome del file deve corrispondere esattamente a quello nella cartella
+import Logo2Blu from '../../immagini/navbar/logo2Blu.png' 
 
 export default function Footer() {
+  const [isDarkMode, setIsDarkMode] = useState(false)
+
+  useEffect(() => {
+    const checkTheme = () => {
+      setIsDarkMode(document.body.classList.contains('darkmode'))
+    }
+
+    checkTheme() 
+    window.addEventListener('themeChange', checkTheme)
+    return () => window.removeEventListener('themeChange', checkTheme)
+  }, [])
+
   return (
     <footer className="site-footer">
       <div className="footer-grid">
 
-        {/* Colonna 1: Logo + descrizione */}
+        {/* Colonna 1: Logo Dinamico */}
         <div className="footer-col footer-brand">
           <Link to="/">
-            <img src={Logo2} alt="School4Life" className="footer-logo" />
+            <img 
+              src={isDarkMode ? Logo2 : Logo2Blu} 
+              alt="School4Life" 
+              className="footer-logo" 
+            />
           </Link>
           <p className="footer-desc">
             La cooperativa scolastica dell'ISITP Manzetti. Cancelleria, igiene e gadget gestiti dagli studenti.
           </p>
           <div className="footer-socials">
-            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <a href="https://www.instagram.com/s4l_studiomatic?igsh=b3pocHVmaGlhbDhm&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i className="fa-brands fa-instagram"></i>
             </a>
             <a href="mailto:info@s4l.it" aria-label="Email">
@@ -62,7 +81,6 @@ export default function Footer() {
 
       </div>
 
-      {/* Bottom bar */}
       <div className="footer-bottom">
         <div className="footer-legal">
           <Link to="/privacy">Privacy Policy</Link>
@@ -73,4 +91,4 @@ export default function Footer() {
       </div>
     </footer>
   )
-}
+} 
