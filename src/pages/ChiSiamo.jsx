@@ -178,6 +178,25 @@ export default function ChiSiamo() {
           </div>
         </section>
 
+        {/* === 5A LINK === */}
+        <section className="partner-section">
+          <motion.div
+            className="partner-card"
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+          >
+            <i className="fa-solid fa-link"></i>
+            <p>
+              Scopri anche il progetto della <strong>classe 5A IT</strong>:
+            </p>
+            <a href="https://www.studio-matic.org" target="_blank" rel="noopener noreferrer" className="partner-link">
+              www.studio-matic.org <i className="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+          </motion.div>
+        </section>
+
         {/* === CTA === */}
         <section className="home-cta-banner">
           <div className="cta-banner-content">

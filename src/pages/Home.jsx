@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import HeroBg from '../../immagini/volantini/volantino4.jpg'
@@ -21,7 +22,7 @@ const stats = [
   { icon: 'fa-box-open', number: '9+', label: 'Prodotti' },
   { icon: 'fa-calendar-check', number: '2', label: 'Anni di attività' },
   { icon: 'fa-user-group', number: '25+', label: 'Studenti coinvolti' },
-  { icon: 'fa-school', number: '5B', label: 'Classe IT' },
+  { icon: 'fa-school', number: '5A-5B', label: 'Classi IT' },
 ]
 
 const features = [
@@ -30,6 +31,54 @@ const features = [
   { icon: 'fa-coins', title: 'Gettoni', desc: 'Acquista i gettoni dagli studenti responsabili e usali per i tuoi acquisti alla macchinetta.' },
   { icon: 'fa-heart', title: 'Sostieni il progetto', desc: 'Ogni acquisto sostiene la cooperativa scolastica e i progetti futuri della classe.' },
 ]
+
+const volantini = [
+  { src: Volantino1, alt: 'Volantino 1' },
+  { src: Volantino2, alt: 'Volantino 2' },
+  { src: Volantino3, alt: 'Volantino 3' },
+  { src: Volantino4, alt: 'Volantino 4' },
+  { src: Volantino5, alt: 'Volantino 5' },
+]
+
+function VolantiniCarousel() {
+  const [lightboxImg, setLightboxImg] = useState(null)
+  const allSlides = [...volantini, ...volantini]
+
+  return (
+    <section className="home-section slider-section">
+      <div className="section-header">
+        <motion.span
+          className="section-tag"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >La nostra storia</motion.span>
+        <motion.h2
+          className="section-title"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >I nostri volantini</motion.h2>
+      </div>
+      <div className="slider">
+        <div className="slide-track">
+          {allSlides.map((v, i) => (
+            <div className="slide" key={i} onClick={() => setLightboxImg(v.src)}>
+              <img src={v.src} alt={v.alt} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {lightboxImg && (
+        <div className="volantino-lightbox" onClick={() => setLightboxImg(null)}>
+          <img src={lightboxImg} alt="Volantino ingrandito" />
+        </div>
+      )}
+    </section>
+  )
+}
 
 export default function Home() {
   return (
@@ -166,37 +215,8 @@ export default function Home() {
         </section>
 
         {/* === VOLANTINI === */}
-        <section className="home-section slider-section">
-          <div className="section-header">
-            <motion.span
-              className="section-tag"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-            >La nostra storia</motion.span>
-            <motion.h2
-              className="section-title"
-              variants={fadeUp}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-            >I nostri volantini</motion.h2>
-          </div>
-          <div className="slider">
-            <div className="slide-track">
-              <div className="slide"><img src={Volantino1} alt="Volantino 1" /></div>
-              <div className="slide"><img src={Volantino2} alt="Volantino 2" /></div>
-              <div className="slide"><img src={Volantino3} alt="Volantino 3" /></div>
-              <div className="slide"><img src={Volantino4} alt="Volantino 4" /></div>
-              <div className="slide"><img src={Volantino5} alt="Volantino 5" /></div>
-              <div className="slide"><img src={Volantino1} alt="Volantino 1" /></div>
-              <div className="slide"><img src={Volantino2} alt="Volantino 2" /></div>
-              <div className="slide"><img src={Volantino3} alt="Volantino 3" /></div>
-              <div className="slide"><img src={Volantino4} alt="Volantino 4" /></div>
-              <div className="slide"><img src={Volantino5} alt="Volantino 5" /></div>
-            </div>
-          </div>
-        </section>
+        <VolantiniCarousel />
+
 
         {/* === CTA === */}
         <section className="home-cta-banner">

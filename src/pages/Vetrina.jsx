@@ -29,10 +29,16 @@ const prodotti = [
   { nome: 'Pennarello', categoria: 'Gadget', prezzo: '5', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
 ]
 
+const categorie = ['Tutte', ...new Set(prodotti.map(p => p.categoria))]
+const maxPrezzo = Math.max(...prodotti.map(p => Number(p.prezzo)))
+
 export default function Vetrina() {
   const [searchParams] = useSearchParams()
   const [searchText, setSearchText] = useState(searchParams.get('q') || '')
   const [viewMode, setViewMode] = useState('grid')
+  const [selectedCategory, setSelectedCategory] = useState('Tutte')
+  const [prezzoMax, setPrezzoMax] = useState(maxPrezzo)
+  const [lightboxImg, setLightboxImg] = useState(null)
 
   useEffect(() => {
     const q = searchParams.get('q')
@@ -40,17 +46,54 @@ export default function Vetrina() {
   }, [searchParams])
 
   const filtered = useMemo(() => {
-    const s = searchText.toLowerCase().trim()
-    if (!s) return prodotti
-    return prodotti.filter(p =>
-      p.nome.toLowerCase().includes(s) || p.categoria.toLowerCase().includes(s)
-    )
-  }, [searchText])
+    return prodotti.filter(p => {
+      const s = searchText.toLowerCase().trim()
+      const matchSearch = !s || p.nome.toLowerCase().includes(s) || p.categoria.toLowerCase().includes(s)
+      const matchCategory = selectedCategory === 'Tutte' || p.categoria === selectedCategory
+      const matchPrice = Number(p.prezzo) <= prezzoMax
+      return matchSearch && matchCategory && matchPrice
+    })
+  }, [searchText, selectedCategory, prezzoMax])
 
   return (
     <div className="page-wrapper">
       <main>
         <h1>Vetrina</h1>
+
+        <div className="filters-section">
+          <div className="filter-group">
+            <h4><i className="fa-solid fa-tags"></i> Categoria</h4>
+            <div className="filter-chips">
+              {categorie.map(cat => (
+                <button
+                  key={cat}
+                  className={`filter-chip${selectedCategory === cat ? ' active' : ''}`}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="filter-group">
+            <h4><i className="fa-solid fa-coins"></i> Prezzo max: {prezzoMax} gettoni</h4>
+            <div className="price-filter">
+              <input
+                type="range"
+                min="0"
+                max={maxPrezzo}
+                value={prezzoMax}
+                onChange={e => setPrezzoMax(Number(e.target.value))}
+                className="price-slider"
+              />
+              <div className="price-labels">
+                <span>0</span>
+                <span>{maxPrezzo}</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
         <div className="view-controls" style={{ textAlign: 'center', margin: '20px' }}>
           <button
@@ -58,14 +101,14 @@ export default function Vetrina() {
             className={viewMode === 'grid' ? 'active' : ''}
             onClick={() => setViewMode('grid')}
           >
-            Vista Griglia (4x4)
+            Vista Griglia
           </button>
           <button
             id="btn-list"
             className={viewMode === 'list' ? 'active' : ''}
             onClick={() => setViewMode('list')}
           >
-            Vista Lista (Verticale)
+            Vista Lista
           </button>
         </div>
 
@@ -77,34 +120,15 @@ export default function Vetrina() {
               style={{ animationDelay: `${i * 0.04}s` }}
             >
               <span className={`badge ${p.badge}`}>{p.badgeText}</span>
-              <img src={p.img} alt={p.nome} className="card-img" loading="lazy" />
-              <h3 className="card-title">{p.nome}</h3>
-              <p>Categoria: {p.categoria}</p>
-              
-              {/* SEZIONE PREZZO MODIFICATA: GETTONE + VALORE */}
-              <div className="card-price" style={{ 
-                display: 'flex', 
-                alignItems: 'center', 
-                justifyContent: 'center', 
-                gap: '8px',
-                marginTop: '10px',
-                fontWeight: 'bold',
-                fontSize: '1.2rem',
-                color: '#d4af37' // Colore oro simile al gettone
-              }}>
-                <img 
-                  src={GettoneImg} 
-                  alt="Token" 
-                  style={{ 
-                    width: '28px', 
-                    height: '28px', 
-                    objectFit: 'contain',
-                    filter: 'drop-shadow(1px 1px 2px rgba(0,0,0,0.3))' // Ombra leggera per il metallo
-                  }} 
-                />
-                <span>{p.prezzo}</span>
+              <img src={p.img} alt={p.nome} className="card-img card-img-clickable" loading="lazy" onClick={() => setLightboxImg(p.img)} />
+              <div className="card-info">
+                <h3 className="card-title">{p.nome}</h3>
+                <span className="card-category"><i className="fa-solid fa-tag"></i> {p.categoria}</span>
+                <div className="card-price">
+                  <img src={GettoneImg} alt="Gettone" className="gettone-icon" />
+                  <span>{p.prezzo}</span>
+                </div>
               </div>
-              {/* FINE SEZIONE PREZZO */}
 
             </div>
           ))}
@@ -114,6 +138,11 @@ export default function Vetrina() {
           <div style={{ textAlign: 'center', padding: '50px', color: 'var(--secondary-text)' }}>
             <i className="fa-solid fa-magnifying-glass" style={{ fontSize: '3rem', marginBottom: '20px', display: 'block', color: 'var(--accent-color)' }}></i>
             <p>Ops! Non abbiamo trovato nessun prodotto corrispondente alla tua ricerca.</p>
+          </div>
+        )}
+        {lightboxImg && (
+          <div className="volantino-lightbox" onClick={() => setLightboxImg(null)}>
+            <img src={lightboxImg} alt="Prodotto ingrandito" />
           </div>
         )}
       </main>

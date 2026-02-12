@@ -82,7 +82,7 @@ export default function Cookies() {
             <p>Il titolare del sito si riserva il diritto di modificare la presente Cookie Policy in qualunque momento.</p>
             <div className="legal-update-badge">
               <i className="fa-solid fa-calendar"></i>
-              Ultimo aggiornamento: <strong>Gennaio 2026</strong>
+              Ultimo aggiornamento: <strong>Febbraio 2026</strong>
             </div>
           </motion.div>
         </div>

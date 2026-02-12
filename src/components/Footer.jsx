@@ -74,6 +74,9 @@ export default function Footer() {
             Classe 5B IT<br />
             A.S. 2025/2026
           </p>
+          <a href="https://www.studio-matic.org" target="_blank" rel="noopener noreferrer" className="footer-partner-link">
+            <i className="fa-solid fa-globe"></i> Classe 5A - studio-matic.org
+          </a>
           <p className="footer-info-text">
             <i className="fa-solid fa-envelope"></i> info@s4l.it
           </p>

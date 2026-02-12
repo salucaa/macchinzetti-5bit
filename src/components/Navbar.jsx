@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import Logo2 from '../../immagini/navbar/logo2.png'     // Logo Giallo (per Dark Mode)
-import Logo2Blu from '../../immagini/navbar/logo2Blu.png' // Logo Blu (per Light Mode)
+import Logo2 from '../../immagini/navbar/logo2.png'         // Desktop: Dark Mode
+import Logo2Blu from '../../immagini/navbar/logo2Blu.png'   // Desktop: Light Mode
+import LogoMobile from '../../immagini/navbar/logo.png'     // Mobile: Dark Mode
+import LogoMobileBlu from '../../immagini/navbar/logo2-blu.png' // Mobile: Light Mode
 import SunIcon from '../../immagini/navbar/sole.svg'
 import MoonIcon from '../../immagini/navbar/luna.svg'
 
@@ -92,7 +94,8 @@ export default function Navbar() {
 
           {/* Logo dinamico - centered on mobile */}
           <Link to="/" className="nav-logo" onClick={closeMenu}>
-            <img src={theme === 'dark' ? Logo2 : Logo2Blu} alt="logo S4L" />
+            <img src={theme === 'dark' ? Logo2 : Logo2Blu} alt="logo S4L" className="logo-desktop" />
+            <img src={theme === 'dark' ? LogoMobile : LogoMobileBlu} alt="logo S4L" className="logo-mobile" />
           </Link>
 
           {/* Search - desktop only */}
