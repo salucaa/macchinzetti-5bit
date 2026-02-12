@@ -36,20 +36,20 @@ export default function Contatti() {
         >Hai domande, suggerimenti o problemi tecnici? Siamo qui per aiutarti!</motion.p>
 
         <div className="contact-grid">
-          <motion.a href="tel:+390165000000" className="contact-card"
+          <motion.a href="tel:+393921400064" className="contact-card"
             variants={cardPop} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={0}
             whileHover={{ y: -8, boxShadow: '0 12px 30px rgba(0,113,255,0.15)', transition: { duration: 0.2 } }}>
             <i className="fa-solid fa-phone"></i>
             <h3>Telefono</h3>
-            <p>+39 0165 000 000</p>
+            <p>+39 392 140 0064</p>
           </motion.a>
 
-          <motion.a href="mailto:info@school4life.it" className="contact-card"
+          <motion.a href="mailto:school4lifes4l@gmail.com" className="contact-card"
             variants={cardPop} initial="hidden" whileInView="visible" viewport={{ once: true }} custom={1}
             whileHover={{ y: -8, boxShadow: '0 12px 30px rgba(0,113,255,0.15)', transition: { duration: 0.2 } }}>
             <i className="fa-solid fa-envelope"></i>
             <h3>Email</h3>
-            <p>info@school4life.it</p>
+            <p>school4lifes4l@gmail.com</p>
           </motion.a>
 
           <motion.a href="https://www.instagram.com/s4l_studiomatic" target="_blank" rel="noopener noreferrer" className="contact-card"

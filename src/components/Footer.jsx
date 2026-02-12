@@ -37,7 +37,7 @@ export default function Footer() {
             <a href="https://www.instagram.com/s4l_studiomatic?igsh=b3pocHVmaGlhbDhm&utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <i className="fa-brands fa-instagram"></i>
             </a>
-            <a href="mailto:info@s4l.it" aria-label="Email">
+            <a href="mailto:school4lifes4l@gmail.com" aria-label="Email">
               <i className="fa-solid fa-envelope"></i>
             </a>
           </div>
