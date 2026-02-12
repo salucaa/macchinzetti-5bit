@@ -6649,7 +6649,7 @@ body.darkmode .mobile-search-form input::placeholder { color: rgba(255,255,255,0
 @media (max-width: 768px) {
   nav.navbar {
     width: 94%;
-    left: 48%;
+    left: 50%;
     height: 56px;
     top: 10px;
     padding: 0 12px;

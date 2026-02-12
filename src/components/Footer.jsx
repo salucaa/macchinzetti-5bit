@@ -78,7 +78,7 @@ export default function Footer() {
             <i className="fa-solid fa-globe"></i> Classe 5A - studio-matic.org
           </a>
           <p className="footer-info-text">
-            <i className="fa-solid fa-envelope"></i> info@s4l.it
+            <i className="fa-solid fa-envelope"></i> school4lifes4l@gmail.com
           </p>
         </div>
 

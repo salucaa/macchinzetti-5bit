@@ -19,14 +19,14 @@ const prodotti = [
   // Ho rimosso il gettone come prodotto in vendita se deve essere la valuta, 
   // oppure puoi lanpmsciarlo se si può comprare. Qui lascio i prodotti standard:
   { nome: 'Penna', categoria: 'Cancelleria', prezzo: '2', img: Articolo1, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '2', img: Articolo4, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Chiavetta USB', categoria: 'Elettronica', prezzo: '10', img: Articolo5, badge: 'pochi-rimasti', badgeText: 'Pochi rimasti' },
-  { nome: 'Matita', categoria: 'Cancelleria', prezzo: '2', img: Articolo, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Fazzoletti', categoria: 'Igiene', prezzo: '1', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Fogli Protocollo Righe/Quadretti', categoria: 'Cancelleria', prezzo: '1', img: Articolo6, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Bianchetto', categoria: 'Cancelleria', prezzo: '3', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Pennarello', categoria: 'Cancelleria', prezzo: '3', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
-  { nome: 'Post-It', categoria: 'Gadget', prezzo: '2', img: Articolo2, badge: 'non-disponibile', badgeText: 'Esaurito' },
+  { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '2', img: Articolo4, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Chiavetta USB', categoria: 'Elettronica', prezzo: '10', img: Articolo5, badge: 'non-disponibile', badgeText: 'Non Disponibile' },
+  { nome: 'Matita', categoria: 'Cancelleria', prezzo: '2', img: Articolo, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Fazzoletti', categoria: 'Igiene', prezzo: '1', img: Articolo2, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Fogli Protocollo Righe/Quadretti', categoria: 'Cancelleria', prezzo: '1', img: Articolo6, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Bianchetto', categoria: 'Cancelleria', prezzo: '3', img: Articolo2, badge: 'non-disponibile', badgeText: 'Non Disponibile' },
+  { nome: 'Pennarello', categoria: 'Cancelleria', prezzo: '3', img: Articolo2, badge: 'disponibile', badgeText: 'Disponibile' },
+  { nome: 'Post-It', categoria: 'Gadget', prezzo: '2', img: Articolo2, badge: 'disponibile', badgeText: 'Disponibile' },
 ]
 
 const categorie = ['Tutte', ...new Set(prodotti.map(p => p.categoria))]
