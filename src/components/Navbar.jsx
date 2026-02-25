@@ -122,7 +122,7 @@ export default function Navbar() {
             <li><Link to="/chi-siamo"><i className="fa-solid fa-users"></i> Chi Siamo</Link></li>
             <li><Link to="/vetrina"><i className="fa-solid fa-store"></i> Vetrina</Link></li>
             <li><Link to="/sostieni"><i className="fa-solid fa-heart"></i> Sostieni</Link></li>
-            <li><Link to="/faqs"><i className="fa-solid fa-circle-question"></i> FAQS</Link></li>
+            <li><Link to="/contatti"><i className="fa-solid fa-envelope"></i> Contatti</Link></li>
           </ul>
 
           {/* Theme toggle - on the RIGHT */}
@@ -144,7 +144,7 @@ export default function Navbar() {
           <li><Link to="/vetrina" onClick={closeMenu}><i className="fa-solid fa-store"></i> Vetrina</Link></li>
           <li><Link to="/chi-siamo" onClick={closeMenu}><i className="fa-solid fa-users"></i> Chi Siamo</Link></li>
           <li><Link to="/sostieni" onClick={closeMenu}><i className="fa-solid fa-heart"></i> Sostieni</Link></li>
-          <li><Link to="/faqs" onClick={closeMenu}><i className="fa-solid fa-circle-question"></i> FAQS</Link></li>
+          <li><Link to="/contatti" onClick={closeMenu}><i className="fa-solid fa-envelope"></i> Contatti</Link></li>
         </ul>
 
         <form className="mobile-search-form" onSubmit={handleSearch}>
