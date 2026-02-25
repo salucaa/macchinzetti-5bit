@@ -14,20 +14,10 @@ import Articolo6 from '../../immagini/articoli/articolo6.png'
 import GettoneImg from '../../immagini/articoli/gettone.png' 
 
 import Footer from '../components/Footer'
+import { prodotti as prodottiBase } from '../data/prodotti'
 
-const prodotti = [
-  // Ho rimosso il gettone come prodotto in vendita se deve essere la valuta, 
-  // oppure puoi lanpmsciarlo se si può comprare. Qui lascio i prodotti standard:
-  { nome: 'Penna', categoria: 'Cancelleria', prezzo: '2', img: Articolo1, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Gomma', categoria: 'Cancelleria', prezzo: '2', img: Articolo4, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Chiavetta USB', categoria: 'Elettronica', prezzo: '10', img: Articolo5, badge: 'non-disponibile', badgeText: 'Non Disponibile' },
-  { nome: 'Matita', categoria: 'Cancelleria', prezzo: '2', img: Articolo, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Fazzoletti', categoria: 'Igiene', prezzo: '1', img: Articolo2, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Fogli Protocollo Righe/Quadretti', categoria: 'Cancelleria', prezzo: '1', img: Articolo6, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Bianchetto', categoria: 'Cancelleria', prezzo: '3', img: Articolo2, badge: 'non-disponibile', badgeText: 'Non Disponibile' },
-  { nome: 'Pennarello', categoria: 'Cancelleria', prezzo: '3', img: Articolo2, badge: 'disponibile', badgeText: 'Disponibile' },
-  { nome: 'Post-It', categoria: 'Gadget', prezzo: '2', img: Articolo2, badge: 'disponibile', badgeText: 'Disponibile' },
-]
+const imgs = [Articolo1, Articolo4, Articolo5, Articolo, Articolo2, Articolo6, Articolo2, Articolo2, Articolo2]
+const prodotti = prodottiBase.map((p, i) => ({ ...p, img: imgs[i] }))
 
 const categorie = ['Tutte', ...new Set(prodotti.map(p => p.categoria))]
 const maxPrezzo = Math.max(...prodotti.map(p => Number(p.prezzo)))
